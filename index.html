@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우주랩 | 매출을 만드는 랜딩페이지, 9.9만 원부터</title>
+<meta name="description" content="우주랩(WOOJU LAB) — 소상공인·자영업자 맞춤 랜딩페이지 제작. 한 장짜리 소개형 9.9만 원부터. 모바일 반응형·카톡전화 연결·실시간 문의 접수까지.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="우주랩">
+<meta property="og:title" content="우주랩 | 매출을 만드는 랜딩페이지, 9.9만 원부터">
+<meta property="og:description" content="한 장짜리 소개형 9.9만 원부터. 모바일 반응형·카톡전화 연결·실시간 문의 알림까지. 평균 3일 완성.">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0A0D14">
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css');
+
+:root{
+  --ink:#0A0D14;
+  --ink-2:#111725;
+  --ink-3:#1B2334;
+  --paper:#FFFFFF;
+  --soft:#F4F6FA;
+  --soft-2:#EDF1F7;
+  --line:#E4E9F2;
+  --text:#141A28;
+  --muted:#5F6B80;
+  --muted-2:#8A94A6;
+  --blue:#2F5BFF;
+  --blue-dark:#1E43D8;
+  --blue-soft:#EAF0FF;
+  --kakao:#FEE500;
+  --mint:#0FB98A;
+  --rose:#E8557E;
+  --radius:20px;
+  --shadow:0 18px 50px rgba(16,24,40,.08);
+  --max:1180px;
+  font-synthesis-weight:none;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+section[id]{scroll-margin-top:76px}
+body{
+  margin:0;background:var(--paper);color:var(--text);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  font-size:16px;line-height:1.6;letter-spacing:-.01em;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- header ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;height:68px;display:flex;align-items:center;
+  transition:background .25s ease,box-shadow .25s ease,height .25s ease,color .25s ease;color:#fff}
+.topbar .container{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.03em;white-space:nowrap}
+.brand-en{font-size:10.5px;font-weight:700;letter-spacing:.16em;opacity:.62;margin-left:1px}
+@media (max-width:420px){.brand-en{display:none}}
+.logo-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#4C79FF,#2140D8);color:#fff;font-size:15px;font-weight:900;
+  box-shadow:0 6px 18px rgba(47,91,255,.45);letter-spacing:0}
+.nav{display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.82)}
+.nav a:hover{color:#fff}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 18px;border-radius:999px;
+  background:var(--blue);color:#fff!important;font-size:14px;font-weight:700;box-shadow:0 8px 22px rgba(47,91,255,.35);
+  transition:transform .18s ease,background .18s ease}
+.nav-cta:hover{background:#3E66FF;transform:translateY(-1px)}
+.topbar.scrolled{background:rgba(255,255,255,.9);backdrop-filter:saturate(160%) blur(14px);box-shadow:0 1px 0 var(--line),0 10px 30px rgba(16,24,40,.06);color:var(--text)}
+.topbar.scrolled .nav{color:var(--muted)}
+.topbar.scrolled .nav a:hover{color:var(--text)}
+.topbar.scrolled .logo-mark{box-shadow:0 6px 16px rgba(47,91,255,.3)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--ink);color:#fff;padding:128px 0 74px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;width:820px;height:820px;right:-260px;top:-340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,91,255,.48),rgba(47,91,255,0) 62%);filter:blur(8px);z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 20%,#000 20%,transparent 78%);
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 20%,#000 20%,transparent 78%)}
+.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:52px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#D9E2FF;font-size:13px;font-weight:600;letter-spacing:-.01em}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#6DF2B4;box-shadow:0 0 0 4px rgba(109,242,180,.16)}
+.hero h1{margin:22px 0 0;font-size:clamp(38px,4.5vw,62px);line-height:1.14;letter-spacing:-.045em;font-weight:800}
+.hero h1 .hl{display:inline-block;background:linear-gradient(135deg,#3E66FF,#1E43D8);color:#fff;
+  padding:1px 14px 7px;border-radius:12px;box-shadow:0 14px 34px rgba(47,91,255,.36);
+  margin-top:6px;letter-spacing:-.05em}
+.hero-sub{margin-top:20px;max-width:520px;color:rgba(237,242,255,.72);font-size:clamp(14.5px,1.25vw,17px);line-height:1.7;text-wrap:pretty}
+.hero-sub b{color:#fff;font-weight:700;white-space:nowrap}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 26px;border:0;border-radius:14px;
+  font-size:16px;font-weight:800;letter-spacing:-.02em;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 14px 34px rgba(47,91,255,.4)}
+.btn-primary:hover{background:#3E66FF;transform:translateY(-2px);box-shadow:0 18px 40px rgba(47,91,255,.5)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.hero-trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:13px;color:rgba(233,239,255,.62)}
+.hero-trust span{display:inline-flex;align-items:center;gap:6px}
+.hero-trust svg{color:#7C9BFF;flex:none}
+
+/* hero device */
+.device-wrap{position:relative;padding:0 0 18px 6px}
+.desk{position:relative;border-radius:16px;overflow:hidden;background:#fff;color:var(--text);
+  box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14);transform:perspective(1400px) rotateY(-4deg) rotateX(1.5deg)}
+.chrome{height:34px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#F1F3F8;border-bottom:1px solid #E3E7EF}
+.chrome i{width:8px;height:8px;border-radius:50%;background:#CBD2DF;display:block}
+.chrome .url{flex:1;height:20px;border-radius:5px;background:#fff;border:1px solid #E3E7EF;display:flex;align-items:center;padding:0 8px;font-size:9px;color:#8A94A6;gap:4px}
+.desk-body{padding:14px 16px 16px;background:linear-gradient(180deg,#FFF 0%,#FBF6F7 100%)}
+.d-nav{display:flex;align-items:center;justify-content:space-between;font-size:9.5px;color:#6B7280}
+.d-logo{font-weight:900;letter-spacing:.14em;font-size:11px;color:#2A2230}
+.d-menu{display:flex;gap:12px;font-weight:600}
+.d-menu b{color:#B0577A}
+.d-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px;align-items:start}
+.d-eyebrow{font-size:8.5px;font-weight:800;color:#C15A80;letter-spacing:.06em}
+.d-h{margin-top:5px;font-size:20px;font-weight:900;line-height:1.28;letter-spacing:-.04em;color:#241C28}
+.d-p{margin-top:6px;font-size:9px;color:#7C7383;line-height:1.55}
+.d-btns{display:flex;gap:5px;margin-top:9px}
+.d-btn{height:25px;padding:0 10px;border-radius:6px;font-size:9px;font-weight:800;display:inline-flex;align-items:center}
+.d-btn.naver{background:#03C75A;color:#fff}
+.d-btn.kakao{background:var(--kakao);color:#3A2E00}
+.d-price{background:#fff;border:1px solid #F0E2E8;border-radius:10px;padding:9px 10px;box-shadow:0 8px 18px rgba(190,120,150,.12)}
+.d-price .pt{font-size:8px;font-weight:800;color:#9B7E8C;letter-spacing:.08em;margin-bottom:5px}
+.d-row{display:flex;justify-content:space-between;font-size:8.5px;padding:3.5px 0;border-bottom:1px dashed #F3E7EC;color:#4A4351}
+.d-row:last-child{border:0}
+.d-row span:last-child{font-weight:800;color:#C15A80}
+.d-shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.shot{height:66px;border-radius:8px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:6px}
+.shot span{position:relative;z-index:1;font-size:7px;font-weight:800;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.35);padding:2px 5px;border-radius:3px}
+.shot.before{background:linear-gradient(135deg,#D9CFD7,#B9A7B4)}
+.shot.after{background:linear-gradient(135deg,#F7C9D8,#E79AB6 55%,#C97A9A)}
+.toast-card{position:absolute;right:-2px;bottom:0;display:flex;align-items:center;gap:9px;background:#fff;color:var(--text);
+  padding:11px 14px;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.28);font-size:11.5px;font-weight:700;white-space:nowrap;
+  animation:floaty 5s ease-in-out infinite}
+.toast-card .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(15,185,138,.15)}
+.toast-card small{display:block;font-size:9.5px;font-weight:500;color:var(--muted-2);margin-top:1px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* ---------- shared section ---------- */
+.sec{padding:96px 0;position:relative}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--blue)}
+.sec-head{max-width:720px;margin:0 auto 46px;text-align:center}
+.sec-head.left{margin:0 0 40px;text-align:left}
+.sec-head h2{margin-top:14px;font-size:clamp(26px,3.2vw,42px);line-height:1.24;letter-spacing:-.04em;font-weight:800}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:15.5px;line-height:1.7;text-wrap:pretty}
+.sec-head h2 .accent{color:var(--blue)}
+
+/* ---------- industry tabs ---------- */
+.examples{background:var(--paper);padding-top:76px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.tab{display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 20px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;color:var(--muted);font-size:14.5px;font-weight:700;cursor:pointer;transition:all .2s ease;white-space:nowrap}
+.tab .em{font-size:17px;line-height:1}
+.tab:hover{border-color:#C9D4EA;color:var(--text);transform:translateY(-1px)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 12px 28px rgba(10,13,20,.18)}
+.tab[aria-selected="true"] .em{transform:scale(1.08)}
+.panel-wrap{background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:34px 40px;overflow:hidden}
+.panel{display:none;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center;min-height:0}
+.panel.active{display:grid;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel-copy .tagline{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--blue);background:#fff;border:1px solid #DCE4F5;padding:6px 12px;border-radius:999px}
+.panel-copy h3{margin-top:16px;font-size:clamp(22px,2.4vw,31px);line-height:1.3;letter-spacing:-.04em;font-weight:800}
+.panel-copy > p{margin-top:12px;color:var(--muted);font-size:14.5px;line-height:1.75;max-width:430px;text-wrap:pretty}
+.feats{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.feats li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;font-weight:600;color:#26303F}
+.feats .ck{width:22px;height:22px;border-radius:7px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex:none;margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.chips span{font-size:12px;font-weight:700;color:#5B6B87;background:#fff;border:1px solid #E1E8F5;padding:5px 10px;border-radius:8px}
+.panel-cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:14.5px;font-weight:800;color:var(--blue)}
+.panel-cta:hover{gap:12px}
+.mini-note{display:flex;gap:9px;align-items:flex-start;margin-top:22px;background:#fff;border:1px solid #E2E8F4;border-radius:12px;
+  padding:12px 14px;max-width:398px;font-size:12.5px;line-height:1.55;color:#5B6B87;font-weight:500}
+.mini-note svg{color:var(--blue);flex:none;margin-top:2px}
+.panel-visual{display:flex;flex-direction:column;align-items:center;gap:12px}
+.visual-label{font-size:11px;font-weight:800;letter-spacing:.18em;color:#9AA5B8}
+
+/* phone */
+.phone{position:relative;width:314px;height:620px;border-radius:46px;background:#0B0F17;padding:10px;
+  box-shadow:0 34px 70px rgba(18,28,50,.28),0 0 0 1px rgba(10,13,20,.06)}
+.phone::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:104px;height:22px;border-radius:0 0 14px 14px;background:#0B0F17;z-index:5}
+.phone::after{content:"";position:absolute;inset:-26px;border-radius:60px;z-index:-1;opacity:.5;
+  background:radial-gradient(60% 50% at 50% 40%,var(--glow,rgba(47,91,255,.35)),transparent 70%)}
+.screen{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#fff;color:#181D29;font-size:11px}
+.mkbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:12px 18px 0;font-size:9px;font-weight:700;color:#3B4252}
+.mkbar .r{display:flex;gap:4px;align-items:center;opacity:.75}
+.mkbar .r i{display:block;width:3px;height:8px;border-radius:1px;background:#3B4252}
+.mkbar .r i:nth-child(2){height:11px}
+.mkbar .r i:nth-child(3){height:6px}
+.mkhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;border-bottom:1px solid #F0F2F6}
+.mkhead .lg{font-weight:900;font-size:12.5px;letter-spacing:.02em}
+.mkhead .mn{display:flex;gap:10px;font-size:9px;color:#8A93A4;font-weight:700;align-items:center}
+.mkhead .mn .burger{width:14px;height:10px;border-top:1.6px solid #8A93A4;border-bottom:1.6px solid #8A93A4;display:block}
+.mkhero{padding:14px 16px 15px}
+.mkeyebrow{font-size:8.5px;font-weight:800;letter-spacing:.1em}
+.mkh{margin-top:5px;font-size:19px;font-weight:900;line-height:1.28;letter-spacing:-.022em;word-spacing:.1em}
+.mksub{margin-top:7px;font-size:9.5px;line-height:1.55;color:#6D7688}
+.mkbtns{display:flex;gap:6px;margin-top:11px}
+.mkbtn{flex:1;height:31px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:-.02em}
+.mkbtn.naver{background:#03C75A;color:#fff}
+.mkbtn.kakao{background:var(--kakao);color:#3A2E00}
+.mkbtn.line{background:#fff;border:1px solid #DDE3EE;color:#33405A}
+.mkbtn.dark{background:#141A28;color:#fff}
+.mkbtn.blue{background:#2F5BFF;color:#fff}
+.mkbtn.coral{background:#E8557E;color:#fff}
+.mksection{padding:0 16px 40px}
+.mklabel{display:flex;align-items:center;justify-content:space-between;padding:10px 0 7px;border-top:1px solid #F0F2F6}
+.mklabel b{font-size:9.5px;font-weight:900;letter-spacing:-.01em}
+.mklabel span{font-size:8px;color:#9AA3B4;font-weight:700}
+.mkrow{display:flex;align-items:center;justify-content:space-between;padding:6.5px 0;border-bottom:1px dashed #EEF1F6;font-size:10px}
+.mkrow:last-child{border-bottom:0}
+.mkrow .nm{color:#3B4457;font-weight:600;display:flex;align-items:center;gap:5px}
+.mkrow .nm em{font-style:normal;font-size:7.5px;font-weight:800;color:#8A93A4;background:#F3F5FA;padding:1.5px 4px;border-radius:3px}
+.mkrow .pr{font-weight:800;color:#1B2438}
+.mkrow .pr small{font-weight:600;color:#8A93A4;font-size:8px}
+.mkcta{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 14px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 36%);display:flex;gap:6px;z-index:4}
+.mkcta .mkbtn{height:34px;font-size:10px}
+.mkfoot{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:7.5px;color:#B4BCC9;letter-spacing:.04em}
+
+/* mock themes */
+.theme-beauty .mkhero{background:linear-gradient(160deg,#FFF1F5,#FFF8F4 60%,#fff)}
+.theme-beauty .mkeyebrow{color:#D4567F}
+.theme-beauty .mkh{color:#2C1F27}
+.theme-beauty .mklabel b{color:#B04A6D}
+.theme-beauty .mkhead .lg{color:#2C1F27;letter-spacing:.16em}
+.bapair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.bapair div{height:54px;border-radius:8px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:5px}
+.bapair div::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.5),rgba(255,255,255,0) 62%)}
+.bapair em{position:relative;z-index:1;font-style:normal;font-size:6.5px;font-weight:900;letter-spacing:.12em;color:#fff;background:rgba(0,0,0,.34);padding:1.5px 4px;border-radius:3px}
+.bapair .b{background:linear-gradient(135deg,#DCD2D8,#B7A4AF)}
+.bapair .a{background:linear-gradient(135deg,#FACBD9,#EDA0BC 60%,#D1749A)}
+.mini-review{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:8px;color:#8A7C85}
+.mini-review b{color:#E8557E;font-size:9px;letter-spacing:.06em}
+.mkinfo{display:flex;gap:4px;margin-top:8px}
+.mkinfo span{flex:1;text-align:center;font-size:7.5px;font-weight:800;color:#A07486;background:#FDF4F7;border-radius:5px;padding:5px 0}
+
+.theme-rent .mkhero{background:linear-gradient(160deg,#0E1B33,#15294A 70%,#1B355C);color:#fff}
+.theme-rent .mkeyebrow{color:#7FC3FF}
+.theme-rent .mkh{color:#fff}
+.theme-rent .mksub{color:rgba(224,236,255,.72)}
+.theme-rent .mkhead{border-bottom-color:#1E2B44;background:#0E1B33}
+.theme-rent .mkhead .lg{color:#EAF2FF}
+.theme-rent .mkhead .mn{color:#8FA6C7}
+.screen.theme-rent{background:#0B1526;color:#DCE7F7}
+.theme-rent .mklabel{border-top-color:#1E2B44}
+.theme-rent .mklabel b{color:#fff}
+.theme-rent .mkrow{border-bottom-color:#1B2A42;color:#DCE7F7}
+.theme-rent .mkrow .nm{color:#DCE7F7}
+.theme-rent .mkrow .pr{color:#fff}
+.theme-rent .mkrow .nm em{background:#1B2A42;color:#9FB6D8}
+.theme-rent .mkcta{background:linear-gradient(180deg,rgba(11,21,38,0),#0B1526 36%)}
+.theme-rent .mkbar{color:#DCE7F7}
+.theme-rent .mkbar .r i{background:#DCE7F7}
+.theme-rent .mkfoot{color:#516480}
+.mkform{display:grid;gap:4px;margin-top:2px}
+.mkfield{height:23px;border-radius:5px;background:#12203A;border:1px solid #24375A;display:flex;align-items:center;padding:0 8px;font-size:8px;color:#6E86AB}
+.mkform .mkbtn{height:26px;font-size:9px;margin-top:1px}
+.rent-note{margin-top:9px;display:flex;align-items:center;gap:5px;font-size:8px;color:#8FA6C7}
+.rent-note i{width:5px;height:5px;border-radius:50%;background:#33D69F;display:block}
+
+.theme-phone .mkhero{background:linear-gradient(160deg,#EEF1FF,#F7F8FF 65%,#fff)}
+.theme-phone .mkeyebrow{color:#4B5FE0}
+.theme-phone .mkh{color:#151B2E}
+.theme-phone .mkhead .lg{color:#1B2A6B;letter-spacing:.02em}
+.theme-phone .mklabel b{color:#3B4FC4}
+.tbl{width:100%;border-collapse:collapse;font-size:8.5px;margin-top:2px}
+.tbl th{font-size:7.5px;font-weight:800;color:#97A0B3;padding:3px 0;text-align:right;border-bottom:1px solid #E9EDF6}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:5px 0;text-align:right;border-bottom:1px dashed #EDF0F7;font-weight:700;color:#2B3548}
+.tbl td:first-child{text-align:left;font-weight:700}
+.tbl td.hot{color:#E0342F;font-weight:900}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .sub{display:block;font-size:7px;font-weight:600;color:#98A2B5;margin-top:1px}
+.carrier-row{display:flex;gap:4px;margin-top:10px}
+.carrier-row span{flex:1;text-align:center;font-size:8px;font-weight:800;padding:5px 0;border-radius:6px;background:#fff;border:1px solid #E4E9F5;color:#5A6478}
+.carrier-row span.on{background:#2F5BFF;border-color:#2F5BFF;color:#fff}
+
+.theme-cloth .mkhero{background:linear-gradient(160deg,#F7F3EC,#FBF9F5 60%,#fff);border-bottom:1px solid #EFE9DF}
+.theme-cloth .mkeyebrow{color:#8C7A5E}
+.theme-cloth .mkh{color:#1E1B17;letter-spacing:-.02em;word-spacing:.12em}
+.theme-cloth .mkhead .lg{color:#1E1B17;letter-spacing:.28em;font-size:11px}
+.theme-cloth .mklabel b{color:#1E1B17}
+.lookgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.look{border-radius:6px;overflow:hidden;background:#F1EDE6}
+.look .im{height:62px;position:relative;display:flex;align-items:flex-end;padding:4px}
+.look .im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.42),rgba(255,255,255,0) 60%)}
+.look .im em{position:relative;z-index:1;font-style:normal;font-size:6px;font-weight:900;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.4);padding:1.5px 4px;border-radius:2px}
+.look .im.l1{background:linear-gradient(150deg,#D8CEC0,#B3A18B)}
+.look .im.l2{background:linear-gradient(150deg,#C9CFD6,#93A0AE)}
+.look .im.l3{background:linear-gradient(150deg,#E4D6CC,#C0A695)}
+.look .im.l4{background:linear-gradient(150deg,#D3D8CC,#9CA88E)}
+.look .meta{padding:4px 5px 5px;background:#fff}
+.look .meta b{display:block;font-size:7.5px;font-weight:800;color:#2B2721}
+.look .meta span{font-size:7px;color:#8C8578}
+.sizechips{display:flex;gap:4px;margin-top:8px}
+.sizechips span{font-size:7.5px;font-weight:700;color:#5C564B;border:1px solid #E3DCD1;border-radius:4px;padding:2px 6px;background:#fff}
+.cloth-note{font-size:7.5px;color:#8C8578;margin-top:8px;line-height:1.5}
+
+/* ---------- process ---------- */
+.process{background:var(--ink);color:#fff;padding:78px 0}
+.process .eyebrow{color:#8FA8FF}
+.process .sec-head{max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;text-align:left;margin-bottom:36px}
+.process h2{font-size:clamp(24px,2.6vw,34px)}
+.process .note{font-size:13.5px;color:rgba(226,234,255,.56);max-width:280px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{position:relative;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:22px 20px;transition:background .2s}
+.step:hover{background:rgba(255,255,255,.075)}
+.step .n{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#7C9BFF}
+.step h3{margin-top:8px;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.step p{margin-top:6px;font-size:12.5px;line-height:1.6;color:rgba(226,234,255,.6)}
+
+
+/* ---------- why ---------- */
+.why{background:var(--paper)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feature{border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#D7E0F0}
+.ficon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);margin-bottom:16px}
+.feature:nth-child(2) .ficon{background:#EAFBF4;color:#0E9F76}
+.feature:nth-child(3) .ficon{background:#FFF3E8;color:#E07A2B}
+.feature:nth-child(4) .ficon{background:#F1EDFF;color:#6E51D8}
+.feature h3{font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.feature p{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.65}
+
+/* ---------- pricing ---------- */
+.pricing{background:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px 26px;display:flex;flex-direction:column;height:100%}
+.plan.popular{border:2px solid var(--blue);box-shadow:0 24px 60px rgba(47,91,255,.16);margin-top:-10px;margin-bottom:10px;padding-top:38px}
+.pop-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(47,91,255,.35)}
+.plan .pn{font-size:14.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.plan .pd{font-size:12.5px;color:var(--muted-2);margin-top:5px;min-height:19px}
+.plan .price{margin-top:14px;display:flex;align-items:baseline;gap:5px}
+.plan .price b{font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.plan .price small{font-size:15px;font-weight:700;color:var(--muted)}
+.plan .from{font-size:12px;color:var(--muted-2);margin-top:6px}
+.plan ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#38425A;line-height:1.5}
+.plan li .ck{color:var(--blue);flex:none;margin-top:2px}
+.plan li b{font-weight:800;color:var(--text)}
+.plan .btn{width:100%;height:50px;margin-top:22px;font-size:14.5px;background:#F1F4FA;color:#2B3548;box-shadow:none}
+.plan .btn:hover{background:#E7ECF6;transform:none}
+.plan.popular .btn{background:var(--blue);color:#fff;box-shadow:0 12px 28px rgba(47,91,255,.32)}
+.plan.popular .btn:hover{background:#3E66FF;transform:translateY(-1px)}
+.plan-note{margin-top:22px;text-align:center;font-size:12.5px;color:var(--muted-2)}
+
+/* ---------- contact ---------- */
+.contact{background:var(--ink);color:#fff;padding:92px 0 104px;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:700px;height:700px;left:-240px;bottom:-380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,91,255,.34),transparent 65%);z-index:0}
+.contact .container{position:relative;z-index:1}
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:center}
+.contact h2{margin-top:16px;font-size:clamp(28px,3.4vw,42px);line-height:1.24;letter-spacing:-.045em;font-weight:800}
+.contact h2 span{color:#88A5FF}
+.contact .lead{margin-top:16px;color:rgba(230,238,255,.66);font-size:15px;line-height:1.75;max-width:400px;text-wrap:pretty}
+.contact-points{margin-top:26px;display:grid;gap:12px}
+.contact-points li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(236,242,255,.86)}
+.contact-points{padding:0}
+.contact-points svg{color:#7C9BFF;flex:none;margin-top:2px}
+.contact-tel{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:14px}
+.contact-tel .ic{width:44px;height:44px;border-radius:50%;background:rgba(47,91,255,.18);display:grid;place-items:center;color:#9BB4FF}
+.contact-tel small{display:block;font-size:12px;color:rgba(226,234,255,.5)}
+.contact-tel b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.form-card{background:#fff;color:var(--text);border-radius:24px;padding:34px 32px 30px;box-shadow:0 40px 90px rgba(0,0,0,.4)}
+.form-card h3{font-size:21px;font-weight:800;letter-spacing:-.035em}
+.form-card .fp{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.6}
+.plan-note-chip{display:none;margin-top:14px;align-items:center;gap:8px;background:var(--blue-soft);color:var(--blue-dark);border:1px solid #CFDCFF;
+  border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800}
+.plan-note-chip.show{display:flex}
+.plan-note-chip button{margin-left:auto;background:none;border:0;color:#7A8FC9;font-size:12px;cursor:pointer;font-weight:700}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:12.5px;font-weight:700;color:#4C5770}
+.field label span{font-weight:500;color:var(--muted-2);margin-left:2px}
+.field label .req{color:var(--blue)}
+.field input,.field select,.field textarea{
+  width:100%;height:50px;border:1px solid #DFE5F0;border-radius:11px;background:#FBFCFE;padding:0 14px;
+  font-family:inherit;font-size:14px;color:var(--text);outline:none;transition:border .15s,box-shadow .15s,background .15s;-webkit-appearance:none;appearance:none}
+.field textarea{height:104px;padding:13px 14px;resize:vertical;line-height:1.6}
+.field input::placeholder,.field textarea::placeholder{color:#A6B0C2}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(47,91,255,.12)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7691' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;color:#4C5770}
+.field select:valid{color:var(--text)}
+.err{display:none;font-size:11.5px;color:#E04545;font-weight:600}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#F0A9A9;background:#FFF8F8}
+.field.invalid .err{display:block}
+.form-card .btn{width:100%;margin-top:20px;height:56px}
+.form-fine{margin-top:12px;font-size:11.5px;color:var(--muted-2);line-height:1.6;text-align:center}
+.assure{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:11.5px;color:#8A94A6}
+
+/* ---------- footer ---------- */
+footer{background:#070A10;color:rgba(226,234,255,.52);padding:44px 0 54px;font-size:12.5px;line-height:1.8}
+.foot-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.foot-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.03em}
+.foot-contact{display:flex;gap:18px;flex-wrap:wrap;color:rgba(226,234,255,.7);font-weight:600}
+.foot-contact a:hover{color:#fff}
+.foot-info{margin-top:20px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.foot-copy{margin-top:14px;color:rgba(226,234,255,.34)}
+
+/* ---------- mobile bar ---------- */
+.mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(16,24,40,.07)}
+.mobilebar a{flex:1;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.mobilebar .call{background:#F1F4FA;color:#28324A}
+.mobilebar .kakao{background:var(--kakao);color:#3A2E00}
+.mobilebar .quote{background:var(--blue);color:#fff}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex;animation:mfade .2s ease both}
+.modal-bg{position:absolute;inset:0;background:rgba(6,9,16,.62);backdrop-filter:blur(6px)}
+.modal-card{position:relative;width:100%;max-width:428px;background:#fff;border-radius:22px;padding:34px 30px 26px;text-align:center;
+  box-shadow:0 40px 90px rgba(0,0,0,.45);animation:mscale .28s cubic-bezier(.2,.8,.3,1.1) both}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+@keyframes mscale{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.modal-check{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#3E66FF,#1E43D8);color:#fff;box-shadow:0 12px 30px rgba(47,91,255,.4)}
+.modal-card h3{font-size:21px;font-weight:800;letter-spacing:-.035em}
+.modal-card p{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+.modal-summary{margin-top:16px;background:var(--soft);border-radius:12px;padding:12px 14px;text-align:left;display:grid;gap:7px}
+.modal-summary div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
+.modal-summary span{color:var(--muted-2);font-weight:600;flex:none}
+.modal-summary b{font-weight:700;color:#2A3448;text-align:right;word-break:break-all}
+.modal-note{margin-top:14px;font-size:11.5px;color:var(--muted-2);line-height:1.6;background:#FFF8E8;border:1px solid #F6E7BE;border-radius:9px;padding:9px 11px;text-align:left}
+.modal-card .btn{width:100%;height:50px;margin-top:18px;font-size:14.5px}
+.modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border:0;border-radius:50%;background:#F2F4F8;color:#7A8499;cursor:pointer;display:grid;place-items:center}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:52px}
+  .hero-copy{text-align:center;max-width:780px;margin:0 auto}
+  .hero h1{max-width:780px;margin-left:auto;margin-right:auto}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .hero-actions,.hero-trust{justify-content:center}
+  .device-wrap{max-width:620px;margin:0 auto}
+  .panel{grid-template-columns:1fr;gap:30px;min-height:0;padding-top:6px}
+  .panel-copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .panel-copy > p{max-width:520px}
+  .feats{text-align:left;max-width:440px;width:100%}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .plan .price b{font-size:36px}
+  .contact-grid{grid-template-columns:1fr;gap:38px}
+  .contact .lead,.contact h2{max-width:560px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .nav{gap:0}
+  .nav a:not(.nav-cta){display:none}
+  .nav-cta{height:38px;padding:0 15px;font-size:13px}
+  .topbar{height:62px}
+  .hero{padding:104px 0 72px}
+  .sec{padding:72px 0}
+  .panel-wrap{padding:26px 20px;border-radius:22px}
+  .plans{grid-template-columns:1fr;max-width:460px;margin:22px auto 0;gap:22px}
+  .plan.popular{margin-top:6px;margin-bottom:0}
+  .mobilebar{display:flex}
+  body{padding-bottom:0}
+  footer{padding-bottom:calc(54px + 74px)}
+  .form-card{padding:26px 20px 24px;border-radius:20px}
+  .process .sec-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .process .note{max-width:100%}
+}
+@media (max-width:640px){
+  .container{padding:0 20px}
+  .hero{padding:96px 0 62px}
+  .hero h1{letter-spacing:-.045em;font-size:clamp(30px,8.6vw,38px)}
+  .hero h1 .hl{padding:0 11px 5px;border-radius:10px;margin-top:8px}
+  .d-menu span:first-child{display:none}
+  .d-menu{gap:9px;font-size:9px}
+  .hero-sub{font-size:14px}
+  .hero-actions{gap:9px}
+  .btn{height:52px;padding:0 20px;font-size:15px;flex:1 1 auto}
+  .hero-trust{font-size:11.5px;gap:6px 12px}
+  .toast-card{right:-2px;bottom:-12px;font-size:10.5px;padding:9px 12px}
+  .desk{transform:none}
+  .d-grid{grid-template-columns:1fr;gap:10px}
+  .d-price{display:none}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;margin:0 0 22px}
+  .tab{height:48px;font-size:13px;padding:0 10px;justify-content:center;gap:7px}
+  .tab .em{font-size:15px}
+  .panel-copy h3{font-size:22px}
+  .feats li{font-size:13.5px}
+  .phone{width:300px;height:632px;margin-bottom:0}
+  .steps{grid-template-columns:1fr;gap:10px}
+  .step{padding:18px}
+  .why-grid{grid-template-columns:1fr}
+  .feature{padding:22px 20px}
+  .form-grid{grid-template-columns:1fr}
+  .sec-head{margin-bottom:32px}
+  .sec-head p{font-size:14px}
+  .modal-card{padding:28px 22px 22px}
+  .contact{padding:72px 0 84px}
+  .foot-top{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a href="#top" class="brand"><span class="logo-mark">W</span> 우주랩 <span class="brand-en">WOOJU LAB</span></a>
+    <nav class="nav">
+      <a href="#examples">업종별 예시</a>
+      <a href="#pricing">제작 비용</a>
+      <a href="#contact" class="nav-cta">
+        무료 견적 받기
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><span class="dot"></span> 소상공인·자영업자 맞춤 제작 · 평균 3일 완성</span>
+        <h1><span class="l1">매출을 만드는</span> <span class="l2">랜딩페이지,</span><br><span class="hl">9.9만 원부터</span></h1>
+        <p class="hero-sub">모바일 최적화 + 1초 카톡/전화 연결 + 실시간 문의 접수까지<br><b class="nb">한 번에 세팅</b>해 드립니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">
+            무료 견적·시안 문의하기
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#examples">업종별 예시 보기</a>
+        </div>
+        <div class="hero-trust">
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 계약 전 시안 무료</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 수정 2회까지 무료</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 호스팅 세팅 지원</span>
+        </div>
+      </div>
+
+      <div class="device-wrap">
+        <div class="desk" role="img" aria-label="뷰티샵 랜딩페이지 예시 화면">
+          <div class="chrome"><i></i><i></i><i></i><span class="url">glow-beauty.kr</span></div>
+          <div class="desk-body">
+            <div class="d-nav">
+              <div class="d-logo">GLOW BEAUTY</div>
+              <div class="d-menu"><span>시술안내</span><span>전후사진</span><b>예약하기</b></div>
+            </div>
+            <div class="d-grid">
+              <div>
+                <div class="d-eyebrow">피부관리 전문 · 예약제 운영</div>
+                <div class="d-h">10분 상담으로<br>피부 고민 끝</div>
+                <p class="d-p">오늘 예약 가능한 시간을 바로 확인하세요. 첫 방문 20% 할인.</p>
+                <div class="d-btns"><span class="d-btn naver">네이버 예약</span><span class="d-btn kakao">카톡 상담</span></div>
+              </div>
+              <div class="d-price">
+                <div class="pt">PRICE</div>
+                <div class="d-row"><span>수분 진정 관리</span><span>39,000</span></div>
+                <div class="d-row"><span>아쿠아필</span><span>59,000</span></div>
+                <div class="d-row"><span>리프팅 관리</span><span>120,000</span></div>
+              </div>
+            </div>
+            <div class="d-shots">
+              <div class="shot before"><span>BEFORE</span></div>
+              <div class="shot after"><span>AFTER</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="toast-card">
+          <span class="pulse"></span>
+          <div>새 문의 1건 접수<small>방금 · 카톡 상담 연결</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRY TABS -->
+  <section class="sec examples" id="examples">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">INDUSTRY SAMPLE</span>
+        <h2>업종마다 다른 무기,<br>그대로 <span class="accent">만들어 드립니다</span></h2>
+        <p>같은 랜딩페이지가 아닙니다. 손님이 실제로 찾는 정보를 첫 화면에 배치합니다.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="업종별 예시">
+        <button class="tab" role="tab" id="tab-beauty" aria-controls="panel-beauty" aria-selected="true" data-tab="beauty"><span class="em">💄</span> 뷰티·피부·네일</button>
+        <button class="tab" role="tab" id="tab-rent" aria-controls="panel-rent" aria-selected="false" data-tab="rent"><span class="em">🚗</span> 렌트카·사고대차</button>
+        <button class="tab" role="tab" id="tab-phone" aria-controls="panel-phone" aria-selected="false" data-tab="phone"><span class="em">📱</span> 휴대폰 성지·대리점</button>
+        <button class="tab" role="tab" id="tab-cloth" aria-controls="panel-cloth" aria-selected="false" data-tab="cloth"><span class="em">👗</span> 옷가게·쇼룸</button>
+      </div>
+
+      <div class="panel-wrap">
+        <!-- BEAUTY -->
+        <div class="panel active" role="tabpanel" id="panel-beauty" aria-labelledby="tab-beauty" data-panel="beauty">
+          <div class="panel-copy">
+            <span class="tagline">💄 뷰티·피부·네일샵</span>
+            <h3>예약 전환에 맞춘<br>뷰티샵 랜딩</h3>
+            <p>가격표와 전후 사진으로 고민을 먼저 없애고, 네이버 예약·카톡 상담 버튼을 첫 화면에 붙여 드립니다.</p>
+            <ul class="feats">
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 시술 가격표를 보기 좋게 정리</li>
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 전후 비교 갤러리로 신뢰 확보</li>
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 네이버 예약·카톡 상담 원클릭 연결</li>
+            </ul>
+            <div class="chips"><span>#시술가격표</span><span>#전후사진</span><span>#네이버예약</span></div>
+            <div class="mini-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span>매장 사진과 시술 가격만 주시면 그대로 채워 드립니다.</span></div>
+            <a class="panel-cta" href="#contact">이 구성으로 견적 받기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="panel-visual">
+            <div class="visual-label">MOBILE VIEW</div>
+            <div class="phone" style="--glow:rgba(232,85,126,.28)">
+              <div class="screen theme-beauty">
+                <div class="mkbar"><span>9:41</span><span class="r"><i></i><i></i><i></i></span></div>
+                <div class="mkhead"><span class="lg">GLOW</span><span class="mn"><span>가격</span><span>후기</span><span class="burger"></span></span></div>
+                <div class="mkhero">
+                  <div class="mkeyebrow">피부관리 전문 · 예약 즉시 확인</div>
+                  <div class="mkh">오늘, 피부가<br>달라지는 1시간</div>
+                  <div class="mksub">첫 방문 20% 할인 · 주차 가능 · 당일 예약 OK</div>
+                  <div class="mkbtns"><span class="mkbtn naver">네이버 예약</span><span class="mkbtn kakao">카톡 상담</span></div>
+                </div>
+                <div class="mksection">
+                  <div class="mklabel"><b>시술 가격</b><span>VAT 포함</span></div>
+                  <div class="mkrow"><span class="nm">수분 진정 관리 <em>인기</em></span><span class="pr">39,000<small>원</small></span></div>
+                  <div class="mkrow"><span class="nm">아쿠아필</span><span class="pr">59,000<small>원</small></span></div>
+                  <div class="mkrow"><span class="nm">리프팅 관리</span><span class="pr">120,000<small>원</small></span></div>
+                  <div class="mklabel"><b>전후 사진</b><span>더보기</span></div>
+                  <div class="bapair">
+                    <div class="b"><em>BEFORE</em></div>
+                    <div class="a"><em>AFTER</em></div>
+                  </div>
+                  <div class="mini-review"><b>예약 안내</b> 오늘 예약 가능 시간 실시간 확인</div>
+                </div>
+                <div class="mkcta"><span class="mkbtn naver">예약하기</span><span class="mkbtn line">오시는 길</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RENT -->
+        <div class="panel" role="tabpanel" id="panel-rent" aria-labelledby="tab-rent" data-panel="rent">
+          <div class="panel-copy">
+            <span class="tagline">🚗 렌트카·사고대차</span>
+            <h3>사고대차 문의를<br>그 자리에서 접수</h3>
+            <p>차종별 요금과 보험사 접수 폼을 한 페이지에 담았습니다. 새벽에 걸려온 전화도 놓치지 않게 연결합니다.</p>
+            <ul class="feats">
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 차종별 일일 요금 라인업</li>
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 보험사 사고 접수 폼 내장</li>
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 24시간 전화 버튼 상단 고정</li>
+            </ul>
+            <div class="chips"><span>#차종요금</span><span>#사고대차접수</span><span>#24시전화</span></div>
+            <div class="mini-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span>차종·요금표는 관리 화면에서 바로 수정할 수 있습니다.</span></div>
+            <a class="panel-cta" href="#contact">이 구성으로 견적 받기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="panel-visual">
+            <div class="visual-label">MOBILE VIEW</div>
+            <div class="phone" style="--glow:rgba(47,120,255,.3)">
+              <div class="screen theme-rent">
+                <div class="mkbar"><span>9:41</span><span class="r"><i></i><i></i><i></i></span></div>
+                <div class="mkhead"><span class="lg">SPEED RENT</span><span class="mn"><span>차종</span><span>요금</span><span class="burger"></span></span></div>
+                <div class="mkhero">
+                  <div class="mkeyebrow">24시 사고대차 · 전국 배차</div>
+                  <div class="mkh">차 없이 하루,<br>3분 안에 해결</div>
+                  <div class="mksub">보험사 접수만 하면 바로 출고. 새벽·주말도 상담 가능.</div>
+                  <div class="mkbtns"><span class="mkbtn blue">24시 전화</span><span class="mkbtn line" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff">사고대차 접수</span></div>
+                </div>
+                <div class="mksection">
+                  <div class="mklabel"><b>차종별 요금</b><span>1일 기준</span></div>
+                  <div class="mkrow"><span class="nm">아반떼 <em>준중형</em></span><span class="pr">39,000<small>원</small></span></div>
+                  <div class="mkrow"><span class="nm">쏘나타 <em>중형</em></span><span class="pr">55,000<small>원</small></span></div>
+                  <div class="mkrow"><span class="nm">카니발 <em>승합</em></span><span class="pr">89,000<small>원</small></span></div>
+                  <div class="mklabel"><b>보험사 접수</b><span>30초</span></div>
+                  <div class="mkform">
+                    <div class="mkfield">사고 접수번호</div>
+                    <div class="mkfield">연락처 (010-0000-0000)</div>
+                    <div class="mkbtn blue">보험사 접수하기</div>
+                  </div>
+                  <div class="rent-note"><i></i> 24시간 접수 · 전화·카톡 상담 연결</div>
+                </div>
+                <div class="mkcta"><span class="mkbtn blue">사고대차 신청</span><span class="mkbtn dark" style="background:#1B2A42;color:#fff">24시 전화</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHONE -->
+        <div class="panel" role="tabpanel" id="panel-phone" aria-labelledby="tab-phone" data-panel="phone">
+          <div class="panel-copy">
+            <span class="tagline">📱 휴대폰 성지·대리점</span>
+            <h3>시세표 하나로<br>상담 전화가 걸려옵니다</h3>
+            <p>통신사·기종별 시세표와 번호이동 조건표를 매일 바로 수정할 수 있게 만들어 드립니다.</p>
+            <ul class="feats">
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 통신사별 시세표 표 자동 구성</li>
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 번호이동·기기변경 조건표</li>
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 카톡 채널 연결로 상담 전환</li>
+            </ul>
+            <div class="chips"><span>#실시간시세표</span><span>#번호이동</span><span>#카톡채널</span></div>
+            <div class="mini-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span>시세표는 엑셀처럼 간단한 표로 직접 업데이트합니다.</span></div>
+            <a class="panel-cta" href="#contact">이 구성으로 견적 받기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="panel-visual">
+            <div class="visual-label">MOBILE VIEW</div>
+            <div class="phone" style="--glow:rgba(90,110,255,.28)">
+              <div class="screen theme-phone">
+                <div class="mkbar"><span>9:41</span><span class="r"><i></i><i></i><i></i></span></div>
+                <div class="mkhead"><span class="lg">모바일 성지</span><span class="mn"><span>시세</span><span>조건</span><span class="burger"></span></span></div>
+                <div class="mkhero">
+                  <div class="mkeyebrow">오늘 시세 · 매일 오전 업데이트</div>
+                  <div class="mkh">기기변경 / 번호이동<br>오늘 조건 확인</div>
+                  <div class="mksub">재고·조건은 실시간으로 달라집니다. 카톡으로 바로 확인하세요.</div>
+                  <div class="mkbtns"><span class="mkbtn kakao">카톡 채널</span><span class="mkbtn blue">전화 상담</span></div>
+                </div>
+                <div class="mksection">
+                  <div class="carrier-row"><span class="on">SKT</span><span>KT</span><span>LGU+</span><span>알뜰폰</span></div>
+                  <div class="mklabel" style="margin-top:8px"><b>기종별 시세</b><span>공시지원금 기준</span></div>
+                  <table class="tbl">
+                    <thead><tr><th>기종</th><th>기기변경</th><th>번호이동</th></tr></thead>
+                    <tbody>
+                      <tr><td>아이폰 16 128G<span class="sub">256G · 512G</span></td><td>8만</td><td class="hot">0원</td></tr>
+                      <tr><td>갤럭시 S25<span class="sub">256G</span></td><td class="hot">0원</td><td class="hot">0원</td></tr>
+                      <tr><td>갤럭시 A56<span class="sub">128G</span></td><td>2만</td><td class="hot">0원</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="mklabel"><b>번호이동 조건</b><span>요금제 6개월</span></div>
+                  <div class="cloth-note" style="color:#98A2B5">5G 프리미엄 요금제 · 6개월 유지 조건</div>
+                </div>
+                <div class="mkcta"><span class="mkbtn kakao">조건 문의</span><span class="mkbtn blue">매장 위치</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLOTH -->
+        <div class="panel" role="tabpanel" id="panel-cloth" aria-labelledby="tab-cloth" data-panel="cloth">
+          <div class="panel-copy">
+            <span class="tagline">👗 옷가게·쇼룸·편집샵</span>
+            <h3>룩북으로 보여 주고,<br>1:1로 주문받기</h3>
+            <p>신상 룩북과 사이즈·가격 안내, 재고 문의까지 한 페이지에서 끝나게 만듭니다.</p>
+            <ul class="feats">
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 신상 룩북 갤러리 레이아웃</li>
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 사이즈·소재·가격 상세 안내</li>
+              <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span> 1:1 주문·재고 문의 폼</li>
+            </ul>
+            <div class="chips"><span>#룩북</span><span>#사이즈표</span><span>#1:1주문</span></div>
+            <div class="mini-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg> <span>상품 사진과 사이즈만 주시면 룩북이 완성됩니다.</span></div>
+            <a class="panel-cta" href="#contact">이 구성으로 견적 받기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="panel-visual">
+            <div class="visual-label">MOBILE VIEW</div>
+            <div class="phone" style="--glow:rgba(160,140,110,.26)">
+              <div class="screen theme-cloth">
+                <div class="mkbar"><span>9:41</span><span class="r"><i></i><i></i><i></i></span></div>
+                <div class="mkhead"><span class="lg">ATELIER</span><span class="mn"><span>LOOKBOOK</span><span class="burger"></span></span></div>
+                <div class="mkhero">
+                  <div class="mkeyebrow">2026 WINTER NEW ARRIVAL</div>
+                  <div class="mkh">겨울, 가장 따뜻한<br>실루엣</div>
+                  <div class="mksub">이번 주 신상 12벌 입고 · 매장 수령 시 5% 할인</div>
+                  <div class="mkbtns"><span class="mkbtn dark">룩북 보기</span><span class="mkbtn line">1:1 주문</span></div>
+                </div>
+                <div class="mksection">
+                  <div class="mklabel"><b>NEW LOOK</b><span>전체보기</span></div>
+                  <div class="lookgrid">
+                    <div class="look"><div class="im l1"><em>NEW</em></div><div class="meta"><b>울 코트</b><span>198,000원</span></div></div>
+                    <div class="look"><div class="im l2"><em>NEW</em></div><div class="meta"><b>캐시미어 니트</b><span>89,000원</span></div></div>
+                  </div>
+                  <div class="mklabel" style="margin-top:10px"><b>사이즈 안내</b><span>55 · 66 · 77</span></div>
+                  <div class="sizechips"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+                  <div class="cloth-note">소재 · 세탁 방법 · 실측 사이즈까지 상세 페이지에 정리해 드립니다.</div>
+                </div>
+                <div class="mkcta"><span class="mkbtn dark">1:1 주문 문의</span><span class="mkbtn line">매장 위치</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">PROCESS</span>
+          <h2>맡기면 3일,<br>과정은 이렇게 진행됩니다</h2>
+        </div>
+        <p class="note">상담부터 오픈까지 전부 저희가 합니다. 사장님은 사진과 정보만 주시면 됩니다.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">STEP 01</div>
+          <h3>상담·견적</h3>
+          <p>전화나 폼으로 10분 상담. 업종에 맞는 구성과 정확한 금액을 안내합니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">STEP 02</div>
+          <h3>시안 제작</h3>
+          <p>1일 안에 첫 시안을 보내 드립니다. 마음에 안 들면 계약하지 않으셔도 됩니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">STEP 03</div>
+          <h3>제작·수정</h3>
+          <p>가격표·사진·문의 폼을 채우고, 카톡·전화 연결까지 세팅합니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">STEP 04</div>
+          <h3>오픈·교육</h3>
+          <p>도메인 연결 후 오픈. 글자·가격·사진 바꾸는 방법까지 알려 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sec why">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">WHY WOOJU LAB</span>
+        <h2>만들고 끝이 아니라,<br>팔리는 구조까지</h2>
+      </div>
+      <div class="why-grid">
+        <div class="feature">
+          <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+          <h3>3일 내 초고속 납품</h3>
+          <p>상담 당일 시안, 평균 3일이면 오픈. 급한 오픈 일정도 맞춰 드립니다.</p>
+        </div>
+        <div class="feature">
+          <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>PC·모바일 100% 반응형</h3>
+          <p>아이폰·갤럭시·PC 어디서 열어도 화면이 자동으로 맞춰집니다.</p>
+        </div>
+        <div class="feature">
+          <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>호스팅·도메인 세팅 무료</h3>
+          <p>서버·주소 연결·보안 인증서까지. 어려운 세팅은 저희가 다 합니다.</p>
+        </div>
+        <div class="feature">
+          <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></div>
+          <h3>수정·유지보수 간편</h3>
+          <p>가격·사진·공지를 직접 바꿀 수 있는 관리 화면을 함께 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec pricing" id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">PRICING</span>
+        <h2>필요한 만큼만,<br>투명한 제작 비용</h2>
+        <p>부가세 별도 · 도메인 비용은 실비로 안내드립니다. 광고비는 포함되지 않습니다.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <div class="pn">베이직</div>
+          <div class="pd">한 장짜리 소개형으로 시작</div>
+          <div class="price"><b>9.9</b><small>만 원</small></div>
+          <div class="from">1회 제작 기준 · 수정 1회 포함</div>
+          <ul>
+            <li><span class="ck">✓</span> 한 장짜리 <b>소개형 랜딩</b></li>
+            <li><span class="ck">✓</span> 모바일 반응형</li>
+            <li><span class="ck">✓</span> 전화·카톡 버튼 연결</li>
+            <li><span class="ck">✓</span> 기본 문의 폼</li>
+            <li><span class="ck">✓</span> 오픈 후 1개월 지원</li>
+          </ul>
+          <button class="btn plan-cta" data-plan="베이직 (9.9만 원)">베이직으로 문의</button>
+        </div>
+
+        <div class="plan popular">
+          <span class="pop-badge">가장 많이 선택 · 인기</span>
+          <div class="pn">스탠다드</div>
+          <div class="pd">문의를 실제 매출로 바꾸는 구성</div>
+          <div class="price"><b>29</b><small>만 원</small></div>
+          <div class="from">1회 제작 기준 · 수정 2회 포함</div>
+          <ul>
+            <li><span class="ck">✓</span> <b>베이직 전체 포함</b></li>
+            <li><span class="ck">✓</span> 업종 맞춤 <b>시세표·메뉴판</b></li>
+            <li><span class="ck">✓</span> 실시간 텔레그램·카톡 <b>문의 알림</b></li>
+            <li><span class="ck">✓</span> 상품·시술 이미지 보정</li>
+            <li><span class="ck">✓</span> 오픈 후 3개월 지원</li>
+          </ul>
+          <button class="btn plan-cta" data-plan="스탠다드 (29만 원)">스탠다드로 문의</button>
+        </div>
+
+        <div class="plan">
+          <div class="pn">프리미엄</div>
+          <div class="pd">직접 고치고 광고까지 돌리는 가게</div>
+          <div class="price"><b>49</b><small>만 원~</small></div>
+          <div class="from">페이지 수에 따라 견적</div>
+          <ul>
+            <li><span class="ck">✓</span> <b>스탠다드 전체 포함</b></li>
+            <li><span class="ck">✓</span> 관리자 페이지(<b>/admin</b>)에서 직접 수정</li>
+            <li><span class="ck">✓</span> 다중 페이지·<b>상품 카탈로그</b></li>
+            <li><span class="ck">✓</span> 검색등록·광고 픽셀 연동</li>
+            <li><span class="ck">✓</span> 오픈 후 6개월 지원</li>
+          </ul>
+          <button class="btn plan-cta" data-plan="프리미엄 (49만 원~)">프리미엄으로 문의</button>
+        </div>
+      </div>
+      <p class="plan-note">세 플랜 모두 <b>계약 전 시안을 무료</b>로 보여 드립니다. 마음에 드실 때만 진행하세요.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec contact" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow" style="color:#8FA8FF">FREE CONSULTATION</span>
+        <h2>우리 가게 랜딩페이지,<br><span>무료로 시안부터</span></h2>
+        <p class="lead">업종과 연락처만 남겨 주세요. 1영업일 안에 우리 가게에 맞춘 시안과 정확한 견적을 보내 드립니다.</p>
+        <ul class="contact-points">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 상담만 받아도 비용 없습니다</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 시안 확인 후 진행 여부 결정</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 문자·카톡으로 편하게 답변</li>
+        </ul>
+        <div class="contact-tel">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg></span>
+          <div><small>전화 상담 · 평일 09:00 ~ 20:00</small><b>010-8098-4007</b></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>무료 견적·시안 신청</h3>
+        <p class="fp">아래 내용을 남겨 주시면 1영업일 안에 연락드립니다.</p>
+        <div class="plan-note-chip" id="planChip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span id="planChipText">선택한 플랜</span>
+          <button type="button" id="planChipClear">해제</button>
+        </div>
+        <form id="quoteForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="f-industry">업종 <span class="req">*</span></label>
+              <select id="f-industry" name="industry" required>
+                <option value="" selected disabled>업종을 선택해 주세요</option>
+                <option value="뷰티/미용">뷰티/미용</option>
+                <option value="렌트카">렌트카</option>
+                <option value="휴대폰 매장">휴대폰 매장</option>
+                <option value="옷가게/쇼핑몰">옷가게/쇼핑몰</option>
+                <option value="기타 자영업">기타 자영업</option>
+              </select>
+              <span class="err">업종을 선택해 주세요.</span>
+            </div>
+            <div class="field">
+              <label for="f-shop">상호명 <span>(선택)</span></label>
+              <input id="f-shop" name="shop" type="text" placeholder="예: 글로우뷰티" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="f-phone">연락처 <span class="req">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+              <span class="err">연락처를 정확히 입력해 주세요.</span>
+            </div>
+            <div class="field full">
+              <label for="f-memo">원하는 스타일 / 문의 내용</label>
+              <textarea id="f-memo" name="memo" placeholder="예: 밝고 깔끔한 느낌, 예약 버튼을 제일 위에 두고 싶어요. 다음 주 오픈 희망합니다."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            무료 견적 받기
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-fine">남겨 주신 정보는 상담 목적 외에는 사용하지 않습니다.</p>
+          <div class="assure"><span>· 계약 전 시안 무료</span><span>· 1영업일 내 회신</span><span>· 부담 없는 상담</span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-top">
+        <div class="foot-brand"><span class="logo-mark">W</span> 우주랩</div>
+        <div class="foot-contact">
+          <a href="tel:01080984007">전화 010-8098-4007</a>
+          <a href="#contact">무료 견적</a>
+        </div>
+      </div>
+      <div class="foot-info">
+        <span>상호 우주랩 (WOOJU LAB)</span>
+        <span>대표 김하늘</span>
+        <span>문의 010-8098-4007</span>
+        <span>평일 09:00 ~ 20:00</span>
+      </div>
+      <div class="foot-copy">© 2026 WOOJU LAB. All rights reserved.</div>
+    </div>
+  </footer>
+</main>
+
+<div class="mobilebar">
+  <a class="call" href="tel:01080984007">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg>
+    전화
+  </a>
+  <a class="kakao" href="#contact">카톡 문의</a>
+  <a class="quote" href="#contact">무료 견적</a>
+</div>
+
+<div class="modal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" type="button" aria-label="닫기" data-close>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-check">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h3 id="modalTitle">문의 내용이 정리되었습니다</h3>
+    <p id="modalDesc">아래 내용을 그대로 전화·문자로 보내 주시면 바로 상담해 드립니다.</p>
+    <div class="modal-summary" id="modalSummary"></div>
+    <div class="modal-note">가장 빠른 상담은 전화 <b>010-8098-4007</b>입니다. 평일 09:00 ~ 20:00.</div>
+    <button class="btn btn-primary" type="button" data-close>확인</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var header = document.getElementById('topbar');
+  var onScroll = function(){
+    if (window.scrollY > 24) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var current = 0;
+  var userPicked = false;
+  var timer = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function activate(i, focus){
+    i = (i + tabs.length) % tabs.length;
+    current = i;
+    tabs.forEach(function(t, k){
+      t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+      t.tabIndex = k === i ? 0 : -1;
+    });
+    panels.forEach(function(p, k){
+      p.classList.toggle('active', k === i);
+    });
+    if (focus) tabs[i].focus();
+  }
+
+  tabs.forEach(function(tab, i){
+    tab.tabIndex = i === 0 ? 0 : -1;
+    tab.addEventListener('click', function(){
+      userPicked = true;
+      activate(i);
+    });
+    tab.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        userPicked = true;
+        activate(current + (e.key === 'ArrowRight' ? 1 : -1), true);
+      }
+    });
+  });
+
+  window.__stopAuto = function(){ userPicked = true; if (timer) clearInterval(timer); };
+  window.__pickTab = function(i){ userPicked = true; activate(i); };
+  var hovered = false;
+  var wrap = document.querySelector('.panel-wrap');
+  if (wrap) {
+    wrap.addEventListener('mouseenter', function(){ hovered = true; });
+    wrap.addEventListener('mouseleave', function(){ hovered = false; });
+  }
+
+  if (!reduce) {
+    timer = setInterval(function(){
+      if (userPicked || hovered || document.hidden) return;
+      var box = document.getElementById('examples');
+      var r = box.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight - 80) return;
+      activate(current + 1);
+    }, 8000);
+  }
+
+  /* plan buttons */
+  var planChip = document.getElementById('planChip');
+  var planChipText = document.getElementById('planChipText');
+  var industry = document.getElementById('f-industry');
+  var memo = document.getElementById('f-memo');
+  var selectedPlan = '';
+
+  Array.prototype.forEach.call(document.querySelectorAll('.plan-cta'), function(btn){
+    btn.addEventListener('click', function(){
+      selectedPlan = btn.getAttribute('data-plan');
+      planChipText.textContent = '선택한 플랜 · ' + selectedPlan;
+      planChip.classList.add('show');
+      if (!memo.value) memo.placeholder = selectedPlan + ' 플랜으로 상담받고 싶어요.';
+      document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(function(){ industry.focus({preventScroll:true}); }, 520);
+    });
+  });
+
+  document.getElementById('planChipClear').addEventListener('click', function(){
+    selectedPlan = '';
+    planChip.classList.remove('show');
+  });
+
+  /* form */
+  var form = document.getElementById('quoteForm');
+  var modal = document.getElementById('quoteModal');
+  var lastFocus = null;
+
+  function setInvalid(field, bad){
+    field.classList.toggle('invalid', bad);
+  }
+
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-close]'), function(el){
+    el.addEventListener('click', closeModal);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var phoneField = document.getElementById('f-phone').closest('.field');
+    var indField = industry.closest('.field');
+    var phoneVal = document.getElementById('f-phone').value.replace(/[^0-9]/g, '');
+    var badInd = !industry.value;
+    var badPhone = phoneVal.length < 9 || phoneVal.length > 11;
+    setInvalid(indField, badInd);
+    setInvalid(phoneField, badPhone);
+    if (badInd) { industry.focus(); return; }
+    if (badPhone) { document.getElementById('f-phone').focus(); return; }
+
+    var shop = document.getElementById('f-shop').value.trim();
+    var memoVal = memo.value.trim();
+    var summary = document.getElementById('modalSummary');
+    summary.innerHTML = '';
+    var rows = [
+      ['업종', industry.value],
+      ['상호명', shop || '미입력'],
+      ['연락처', document.getElementById('f-phone').value.trim()]
+    ];
+    if (selectedPlan) rows.push(['관심 플랜', selectedPlan]);
+    if (memoVal) rows.push(['문의 내용', memoVal.length > 42 ? memoVal.slice(0,42) + '…' : memoVal]);
+    rows.forEach(function(pair){
+      var d = document.createElement('div');
+      var s = document.createElement('span');
+      var b = document.createElement('b');
+      s.textContent = pair[0];
+      b.textContent = pair[1];
+      d.appendChild(s); d.appendChild(b);
+      summary.appendChild(d);
+    });
+
+    openModal();
+    form.reset();
+    planChip.classList.remove('show');
+    selectedPlan = '';
+    memo.placeholder = '예: 밝고 깔끔한 느낌, 예약 버튼을 제일 위에 두고 싶어요. 다음 주 오픈 희망합니다.';
+  });
+
+  ['f-industry','f-phone'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ el.closest('.field').classList.remove('invalid'); });
+    el.addEventListener('change', function(){ el.closest('.field').classList.remove('invalid'); });
+  });
+
+  /* reveal */
+  var reveals = document.querySelectorAll('.sec-head, .panel-wrap, .step, .feature, .plan, .form-card, .contact-grid > div');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    Array.prototype.forEach.call(reveals, function(el, i){
+      el.classList.add('reveal');
+      el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(reveals, function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
