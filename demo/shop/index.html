@@ -78,7 +78,7 @@
   .item[data-cat="shirt"] .thumb .ph{background:linear-gradient(160deg,#EDEFF0,#D3D8DA)}
   .item[data-cat="pants"] .thumb .ph{background:linear-gradient(160deg,#E9E7E2,#CBC8C0)}
   .item[data-cat="bag"] .thumb .ph{background:linear-gradient(160deg,#EFE8DE,#D3C6B3)}
-  .thumb .wm{position:absolute;left:14px;top:42%;font-family:Georgia,serif;font-size:16px;letter-spacing:.2em;color:rgba(88,82,70,.3)}
+  .thumb .wm{position:absolute;left:14px;right:14px;top:44%;font-family:'Pretendard',sans-serif;font-size:12.5px;letter-spacing:.03em;line-height:1.6;color:rgba(88,82,70,.36)}
   .thumb .lb{position:absolute;left:9px;top:9px;font-size:9.5px;letter-spacing:.16em;font-weight:800;background:rgba(255,255,255,.86);color:#5B564D;border-radius:3px;padding:3px 7px}
   .thumb .add{position:absolute;left:9px;right:9px;bottom:9px;height:38px;border:0;border-radius:4px;background:rgba(18,18,18,.9);color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
   .item:hover .thumb .add{opacity:1;transform:none}
@@ -315,7 +315,7 @@
     var list = PRODUCTS.filter(function(p){ return filter === 'all' || p.cat === filter; });
     grid.innerHTML = list.map(function(p){
       return '<article class="item" data-cat="' + p.cat + '">' +
-        '<div class="thumb"><div class="ph"></div><span class="wm">' + p.name.split(' ')[0] + '</span><span class="lb">' + p.tag + '</span>' +
+        '<div class="thumb"><div class="ph"></div><span class="wm">' + p.name + '</span><span class="lb">' + p.tag + '</span>' +
         '<button type="button" class="add" data-add="' + p.id + '">장바구니 담기</button></div>' +
         '<p class="nm">' + p.name + '</p>' +
         '<p class="pr">' + (p.was ? '<s>' + won(p.was) + '</s>' : '') + won(p.price) +
