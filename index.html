@@ -387,6 +387,14 @@ h1,h2,h3,p{margin:0}
 .contact-tel .ic{width:44px;height:44px;border-radius:50%;background:rgba(47,91,255,.18);display:grid;place-items:center;color:#9BB4FF}
 .contact-tel small{display:block;font-size:12px;color:rgba(226,234,255,.5)}
 .contact-tel b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.contact-kakao{margin-top:12px;display:flex;align-items:center;gap:13px;padding:12px 16px 12px 12px;border-radius:14px;
+  background:rgba(254,229,0,.09);border:1px solid rgba(254,229,0,.32);color:#fff;text-decoration:none;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.contact-kakao:hover{background:rgba(254,229,0,.16);border-color:rgba(254,229,0,.5);transform:translateY(-1px)}
+.contact-kakao .kk-em{width:42px;height:42px;border-radius:50%;background:var(--kakao);display:grid;place-items:center;font-size:19px;flex:none}
+.contact-kakao small{display:block;font-size:11.5px;color:rgba(255,240,160,.62);margin-bottom:3px}
+.contact-kakao b{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.contact-kakao .kk-arrow{margin-left:auto;color:rgba(255,233,77,.75);flex:none}
 .form-card{background:#fff;color:var(--text);border-radius:24px;padding:34px 32px 30px;box-shadow:0 40px 90px rgba(0,0,0,.4)}
 .form-card h3{font-size:21px;font-weight:800;letter-spacing:-.035em}
 .form-card .fp{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.6}
@@ -412,6 +420,15 @@ h1,h2,h3,p{margin:0}
 .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#F0A9A9;background:#FFF8F8}
 .field.invalid .err{display:block}
 .form-card .btn{width:100%;margin-top:20px;height:56px}
+.form-card .btn[disabled]{opacity:.7;cursor:progress;transform:none;box-shadow:none}
+.form-status{display:none;margin-top:12px;padding:11px 13px;border-radius:11px;font-size:12.5px;font-weight:600;line-height:1.6;text-align:left}
+.form-status.show{display:block}
+.form-status.is-error{background:#FFF5F5;border:1px solid #F3CBCB;color:#B42318}
+.form-status a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.form-kakao{margin-top:12px;text-align:center;font-size:12.5px;color:var(--muted)}
+.form-kakao a{display:inline-flex;align-items:center;gap:4px;margin-left:4px;color:#3A2E00;background:var(--kakao);font-weight:800;
+  padding:5px 11px;border-radius:999px;text-decoration:none}
+.form-kakao a:hover{filter:brightness(.96)}
 .form-fine{margin-top:12px;font-size:11.5px;color:var(--muted-2);line-height:1.6;text-align:center}
 .assure{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:11.5px;color:#8A94A6}
 
@@ -957,6 +974,11 @@ footer{background:#070A10;color:rgba(226,234,255,.52);padding:44px 0 54px;font-s
           <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg></span>
           <div><small>전화 상담 · 평일 09:00 ~ 20:00</small><b>010-8098-4007</b></div>
         </div>
+        <a class="contact-kakao" href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">
+          <span class="kk-em" aria-hidden="true">💬</span>
+          <div><small>카카오톡 오픈채팅 · 바로 답변</small><b>카톡 1:1 상담</b></div>
+          <svg class="kk-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
       </div>
 
       <div class="form-card">
@@ -995,10 +1017,12 @@ footer{background:#070A10;color:rgba(226,234,255,.52);padding:44px 0 54px;font-s
               <textarea id="f-memo" name="memo" placeholder="예: 밝고 깔끔한 느낌, 예약 버튼을 제일 위에 두고 싶어요. 다음 주 오픈 희망합니다."></textarea>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary">
-            무료 견적 받기
+          <button type="submit" class="btn btn-primary" id="quoteSubmit">
+            <span id="quoteSubmitLabel">무료 견적 받기</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          <p class="form-kakao">바로 상담받고 싶다면<a href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">💬 카톡 1:1 상담</a></p>
           <p class="form-fine">남겨 주신 정보는 상담 목적 외에는 사용하지 않습니다.</p>
           <div class="assure"><span>· 계약 전 시안 무료</span><span>· 1영업일 내 회신</span><span>· 부담 없는 상담</span></div>
         </form>
@@ -1012,12 +1036,12 @@ footer{background:#070A10;color:rgba(226,234,255,.52);padding:44px 0 54px;font-s
         <div class="foot-brand"><span class="logo-mark" aria-hidden="true"></span> 우주랩</div>
         <div class="foot-contact">
           <a href="tel:01080984007">전화 010-8098-4007</a>
+          <a href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>
           <a href="#contact">무료 견적</a>
         </div>
       </div>
       <div class="foot-info">
         <span>상호 우주랩 (WOOJU LAB)</span>
-        <span>대표 김하늘</span>
         <span>문의 010-8098-4007</span>
         <span>평일 09:00 ~ 20:00</span>
       </div>
@@ -1031,7 +1055,7 @@ footer{background:#070A10;color:rgba(226,234,255,.52);padding:44px 0 54px;font-s
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg>
     전화
   </a>
-  <a class="kakao" href="#contact">카톡 문의</a>
+  <a class="kakao" href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">카톡 상담</a>
   <a class="quote" href="#contact">무료 견적</a>
 </div>
 
@@ -1044,10 +1068,10 @@ footer{background:#070A10;color:rgba(226,234,255,.52);padding:44px 0 54px;font-s
     <div class="modal-check">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
     </div>
-    <h3 id="modalTitle">문의 내용이 정리되었습니다</h3>
-    <p id="modalDesc">아래 내용을 그대로 전화·문자로 보내 주시면 바로 상담해 드립니다.</p>
+    <h3 id="modalTitle">문의가 접수되었습니다</h3>
+    <p id="modalDesc">확인 후 <b>1영업일 안에</b> 연락드리겠습니다. 급한 문의는 전화·카톡으로도 환영합니다.</p>
     <div class="modal-summary" id="modalSummary"></div>
-    <div class="modal-note">가장 빠른 상담은 전화 <b>010-8098-4007</b>입니다. 평일 09:00 ~ 20:00.</div>
+    <div class="modal-note">가장 빠른 상담은 전화 <b>010-8098-4007</b> 또는 <a href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">💬 카톡 1:1 상담</a>입니다. 평일 09:00 ~ 20:00.</div>
     <button class="btn btn-primary" type="button" data-close>확인</button>
   </div>
 </div>
@@ -1170,29 +1194,23 @@ footer{background:#070A10;color:rgba(226,234,255,.52);padding:44px 0 54px;font-s
     if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var phoneField = document.getElementById('f-phone').closest('.field');
-    var indField = industry.closest('.field');
-    var phoneVal = document.getElementById('f-phone').value.replace(/[^0-9]/g, '');
-    var badInd = !industry.value;
-    var badPhone = phoneVal.length < 9 || phoneVal.length > 11;
-    setInvalid(indField, badInd);
-    setInvalid(phoneField, badPhone);
-    if (badInd) { industry.focus(); return; }
-    if (badPhone) { document.getElementById('f-phone').focus(); return; }
+  var submitBtn = document.getElementById('quoteSubmit');
+  var submitLabel = document.getElementById('quoteSubmitLabel');
+  var formStatus = document.getElementById('formStatus');
+  var submitting = false;
 
-    var shop = document.getElementById('f-shop').value.trim();
-    var memoVal = memo.value.trim();
+  function showStatus(html){
+    formStatus.innerHTML = html;
+    formStatus.classList.add('show','is-error');
+  }
+  function clearStatus(){
+    formStatus.classList.remove('show','is-error');
+    formStatus.innerHTML = '';
+  }
+
+  function fillSummary(rows){
     var summary = document.getElementById('modalSummary');
     summary.innerHTML = '';
-    var rows = [
-      ['업종', industry.value],
-      ['상호명', shop || '미입력'],
-      ['연락처', document.getElementById('f-phone').value.trim()]
-    ];
-    if (selectedPlan) rows.push(['관심 플랜', selectedPlan]);
-    if (memoVal) rows.push(['문의 내용', memoVal.length > 42 ? memoVal.slice(0,42) + '…' : memoVal]);
     rows.forEach(function(pair){
       var d = document.createElement('div');
       var s = document.createElement('span');
@@ -1202,12 +1220,70 @@ footer{background:#070A10;color:rgba(226,234,255,.52);padding:44px 0 54px;font-s
       d.appendChild(s); d.appendChild(b);
       summary.appendChild(d);
     });
+  }
 
-    openModal();
-    form.reset();
-    planChip.classList.remove('show');
-    selectedPlan = '';
-    memo.placeholder = '예: 밝고 깔끔한 느낌, 예약 버튼을 제일 위에 두고 싶어요. 다음 주 오픈 희망합니다.';
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (submitting) return;
+    clearStatus();
+
+    var phoneEl = document.getElementById('f-phone');
+    var phoneField = phoneEl.closest('.field');
+    var indField = industry.closest('.field');
+    var phoneVal = phoneEl.value.replace(/[^0-9]/g, '');
+    var badInd = !industry.value;
+    var badPhone = phoneVal.length < 9 || phoneVal.length > 11;
+    setInvalid(indField, badInd);
+    setInvalid(phoneField, badPhone);
+    if (badInd) { industry.focus(); return; }
+    if (badPhone) { phoneEl.focus(); return; }
+
+    var shop = document.getElementById('f-shop').value.trim();
+    var memoVal = memo.value.trim();
+    var phoneDisp = phoneEl.value.trim();
+    var payload = {
+      industry: industry.value,
+      shop: shop,
+      phone: phoneDisp,
+      memo: memoVal,
+      plan: selectedPlan
+    };
+
+    submitting = true;
+    submitBtn.disabled = true;
+    submitLabel.textContent = '보내는 중…';
+
+    fetch('/api/inquiry', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        if (!res.ok || !data || data.ok !== true) {
+          throw new Error((data && data.error) || ('HTTP ' + res.status));
+        }
+      });
+    }).then(function(){
+      var rows = [
+        ['업종', payload.industry],
+        ['상호명', shop || '미입력'],
+        ['연락처', phoneDisp]
+      ];
+      if (selectedPlan) rows.push(['관심 플랜', selectedPlan]);
+      if (memoVal) rows.push(['문의 내용', memoVal.length > 42 ? memoVal.slice(0,42) + '…' : memoVal]);
+      fillSummary(rows);
+      openModal();
+      form.reset();
+      planChip.classList.remove('show');
+      selectedPlan = '';
+      memo.placeholder = '예: 밝고 깔끔한 느낌, 예약 버튼을 제일 위에 두고 싶어요. 다음 주 오픈 희망합니다.';
+    }).catch(function(){
+      showStatus('문의 전송에 실패했습니다. 잠시 후 다시 시도하시거나 <a href="tel:01080984007">010-8098-4007</a> · <a href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a>으로 연락 주세요.');
+    }).then(function(){
+      submitting = false;
+      submitBtn.disabled = false;
+      submitLabel.textContent = '무료 견적 받기';
+    });
   });
 
   ['f-industry','f-phone'].forEach(function(id){
