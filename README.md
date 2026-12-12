@@ -29,7 +29,7 @@ Vercel 프로젝트 환경변수(Production)로만 설정합니다. 토큰은 HT
 | 키 | 값 |
 |---|---|
 | `WOOJULAB_BOT_TOKEN` | `@woojulab_bot` 봇 토큰 (Secret) |
-| `WOOJULAB_CHAT_ID` | 알림 받을 텔레그램 chat_id (Config) — 현재 `9271694522` (우주랩 전용 두 번째 계정) |
+| `WOOJULAB_CHAT_ID` | 알림 받을 텔레그램 chat_id (Config) — 값은 Vercel 설정에만 둡니다 |
 
 > 봇은 먼저 말을 걸 수 없습니다. 알림 받을 계정이 `@woojulab_bot`을 열어 **시작(/start)** 을 눌러야
 > `sendMessage`가 동작합니다. 그 전에는 Telegram이 `400 chat not found`를 돌려주고 함수는 `502`를 반환합니다.
