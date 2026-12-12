@@ -309,12 +309,12 @@
     ['수입','SUV·세단','5인','120,000원~','220,000원~','별도 문의']
   ];
   var long = [
-    ['경차','모닝·캐스퍼','4인','39만 원','—','36개월 기준'],
-    ['소형','아반떼','5인','49만 원','—','보증금 협의'],
-    ['중형','쏘나타·K5','5인','59만 원','—','주행거리 2,000km'],
-    ['대형','그랜저','5인','79만 원','—','법인 견적 가능'],
-    ['승합','카니발 9인승','9인','99만 원','—','장기 할인'],
-    ['수입','SUV·세단','5인','129만 원~','—','별도 문의']
+    ['경차','모닝·캐스퍼','4인','39만 원','30만 원','36개월 기준'],
+    ['소형','아반떼','5인','49만 원','50만 원','보증금 협의'],
+    ['중형','쏘나타·K5','5인','59만 원','50만 원','주행거리 2,000km'],
+    ['대형','그랜저','5인','79만 원','70만 원','법인 견적 가능'],
+    ['승합','카니발 9인승','9인','99만 원','70만 원','장기 할인'],
+    ['수입','SUV·세단','5인','129만 원~','100만 원~','별도 문의']
   ];
   var body = document.getElementById('rateBody');
   var btnS = document.getElementById('btnShort'), btnL = document.getElementById('btnLong');
@@ -322,14 +322,14 @@
 
   function render(rows, mode){
     body.innerHTML = rows.map(function(r){
-      return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '<span class="sub">승차 ' + r[2] + '</span></td>' +
+      return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td>' +
         '<td>' + r[2] + '인</td><td><span class="price">' + r[3] + '</span></td>' +
         '<td>' + r[4] + '</td><td style="color:#8FA1BD;font-size:12.5px">' + r[5] + '</td></tr>';
     }).join('');
     if (mode === 'short') {
       colA.textContent = '일일 요금'; colB.textContent = '주말(2일)'; hint.textContent = '1일 기준 · 주말 포함 요금';
     } else {
-      colA.textContent = '월 대여'; colB.textContent = '36개월'; hint.textContent = '월 기준 · 기간 조건에 따라 변동';
+      colA.textContent = '월 대여'; colB.textContent = '보증금'; hint.textContent = '월 기준 · 기간 조건에 따라 변동';
     }
   }
   render(short, 'short');
