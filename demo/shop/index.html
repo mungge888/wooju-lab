@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우주쇼룸 | 셀렉트샵 온라인 카탈로그</title>
+<meta name="description" content="우주쇼룸 — 시즌 셀렉트 카탈로그. 카테고리별 상품, 장바구니·주문서, 관리자 페이지까지 한 번에.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#FCFCFA; --card:#FFFFFF; --ink:#121212; --muted:#7C7C77; --line:#E8E6E0;
+    --gold:#A98B4F; --soft:#F5F3EE; --sale:#B4453C;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:'Nanum Myeongjo','Noto Serif KR',Batang,Georgia,serif;font-weight:700;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  .wlbar{position:sticky;top:0;z-index:70;background:#131313;color:rgba(255,255,255,.74)}
+  .wlbar-in{max-width:1180px;margin:0 auto;padding:0 24px;height:40px;display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.02em}
+  .wl-tag{font-weight:800;color:#fff}
+  .wl-tag b{color:#D9C08C}
+  .wl-sep{opacity:.3}
+  .wl-name{font-weight:700;color:#D9C08C}
+  .wl-back{margin-left:auto;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .wl-back:hover{background:rgba(255,255,255,.12)}
+
+  header.site{position:sticky;top:40px;z-index:60;background:rgba(252,252,250,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{height:76px;display:flex;align-items:center;gap:24px}
+  .brand{font-size:23px;font-weight:800;letter-spacing:.02em;display:flex;align-items:baseline;gap:9px}
+  .brand i{font-style:normal;font-family:'Pretendard',sans-serif;font-size:9.5px;letter-spacing:.3em;color:var(--gold);font-weight:800}
+  .nav-links{display:flex;gap:24px;margin-left:auto;font-size:13px;color:#4A4A46;font-weight:600;letter-spacing:.01em}
+  .nav-links a:hover{color:var(--ink)}
+  .cart-btn{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .cart-btn .cnt{background:#fff;color:#111;border-radius:999px;min-width:19px;height:19px;display:grid;place-items:center;font-size:11px;font-weight:900}
+
+  /* hero */
+  .hero{padding:56px 0 20px}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:40px;align-items:center}
+  .kicker{font-family:'Pretendard',sans-serif;font-size:10.5px;letter-spacing:.32em;color:var(--gold);font-weight:800}
+  .hero h1{margin:16px 0 0;font-size:clamp(34px,4.6vw,54px);line-height:1.16}
+  .hero p{margin:16px 0 0;color:var(--muted);font-size:14.5px;max-width:420px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:800;border:1px solid transparent;cursor:pointer;transition:transform .18s,background .18s;font-family:inherit}
+  .btn:active{transform:translateY(1px)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#2A2A28}
+  .btn-line{border-color:#CFCCC4;background:transparent;color:var(--ink)}
+  .btn-line:hover{background:#fff}
+  .btn-kakao{background:#FEE500;color:#3A2E00}
+
+  .look{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .look .big{grid-row:span 2;border-radius:6px;background:linear-gradient(160deg,#EDE9E1,#D9D2C4);min-height:330px;position:relative;overflow:hidden}
+  .look .sm{border-radius:6px;background:linear-gradient(160deg,#E9E4DC,#CFC8BB);min-height:160px;position:relative;overflow:hidden}
+  .look span{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.2em;color:#6B655B;font-weight:800}
+  .look .big::after{content:"WOOL COAT";position:absolute;left:18px;top:18px;font-family:Georgia,serif;font-size:13px;letter-spacing:.18em;color:#7A7368}
+  .look .sm.s2{background:linear-gradient(160deg,#E4E2DD,#C7C6C1)}
+
+  /* filter */
+  .shop{padding:44px 0 10px}
+  .shop-head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
+  .shop-head h2{font-size:clamp(22px,2.6vw,30px);margin:0}
+  .shop-head small{font-size:11px;letter-spacing:.24em;color:var(--gold);font-weight:800;font-family:'Pretendard',sans-serif}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  .filters button{font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.02em;border:1px solid var(--line);background:#fff;color:#5C5C57;border-radius:999px;padding:9px 16px;cursor:pointer;transition:all .15s}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .count{margin-left:auto;font-size:12px;color:var(--muted);align-self:center}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px;margin-top:26px}
+  .item{position:relative}
+  .thumb{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:3/4;background:var(--soft)}
+  .thumb .ph{position:absolute;inset:0;background:linear-gradient(160deg,#EFECE6,#DCD7CD)}
+  .item[data-cat="outer"] .thumb .ph{background:linear-gradient(160deg,#E8E4DC,#CFC9BE)}
+  .item[data-cat="knit"] .thumb .ph{background:linear-gradient(160deg,#F1EDE6,#DFD8CB)}
+  .item[data-cat="shirt"] .thumb .ph{background:linear-gradient(160deg,#EDEFF0,#D3D8DA)}
+  .item[data-cat="pants"] .thumb .ph{background:linear-gradient(160deg,#E9E7E2,#CBC8C0)}
+  .item[data-cat="bag"] .thumb .ph{background:linear-gradient(160deg,#EFE8DE,#D3C6B3)}
+  .thumb .lb{position:absolute;left:9px;top:9px;font-size:9.5px;letter-spacing:.16em;font-weight:800;background:rgba(255,255,255,.86);color:#5B564D;border-radius:3px;padding:3px 7px}
+  .thumb .add{position:absolute;left:9px;right:9px;bottom:9px;height:38px;border:0;border-radius:4px;background:rgba(18,18,18,.9);color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
+  .item:hover .thumb .add{opacity:1;transform:none}
+  .item .nm{margin:11px 0 0;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+  .item .pr{margin:3px 0 0;font-size:13px;color:#3B3B37}
+  .item .pr s{color:#A9A69E;margin-right:6px;font-size:12px}
+  .item .pr .off{color:var(--sale);font-weight:800;margin-left:4px;font-size:11.5px}
+  .empty{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted);font-size:13.5px}
+
+  /* admin preview */
+  .admin{padding:64px 0 72px}
+  .admin-card{background:#121212;color:#EEEBE4;border-radius:14px;padding:30px;display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+  .admin-card .kicker{color:#D9C08C}
+  .admin-card h2{margin:12px 0 0;font-size:clamp(22px,2.6vw,30px);line-height:1.3;color:#fff}
+  .admin-card p{margin:12px 0 0;color:rgba(238,235,228,.6);font-size:13.5px}
+  .dash{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .dash div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:12px}
+  .dash small{display:block;font-size:10.5px;color:rgba(238,235,228,.5);font-weight:700;letter-spacing:.04em}
+  .dash b{display:block;margin-top:5px;font-size:18px;font-weight:900;color:#fff}
+  .admin-actions{display:grid;gap:8px}
+  .admin-actions button{font-family:inherit;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#F2EFE8;border-radius:9px;padding:13px 15px;font-size:13px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .admin-actions button:hover{background:rgba(255,255,255,.1)}
+  .admin-actions button span{color:#D9C08C;font-size:11.5px;font-weight:800}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:12px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+  footer b{color:var(--ink)}
+  footer a:hover{color:var(--ink)}
+
+  /* cart drawer */
+  .scrim{position:fixed;inset:0;background:rgba(15,15,14,.44);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:90}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;z-index:100;transform:translateX(100%);
+    transition:transform .26s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.18)}
+  .drawer.show{transform:none}
+  .drawer-head{display:flex;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+  .drawer-head h3{margin:0;font-size:17px}
+  .drawer-head button{margin-left:auto;background:none;border:0;font-size:20px;line-height:1;color:#6B6B66;cursor:pointer}
+  .drawer-body{flex:1;overflow-y:auto;padding:16px 22px}
+  .ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .ci .ph{width:64px;height:80px;border-radius:4px;background:linear-gradient(160deg,#EFECE6,#DCD7CD);flex:none}
+  .ci .info{flex:1;min-width:0}
+  .ci .nm{font-size:13px;font-weight:800}
+  .ci .pr{font-size:12.5px;color:#4A4A46;margin-top:2px}
+  .qty{display:inline-flex;align-items:center;gap:0;margin-top:8px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .qty button{width:28px;height:26px;border:0;background:#fff;font-size:14px;cursor:pointer;color:#333}
+  .qty span{min-width:28px;text-align:center;font-size:12.5px;font-weight:800}
+  .ci .del{margin-left:auto;align-self:flex-start;border:0;background:none;color:#A6A69F;font-size:11.5px;cursor:pointer;text-decoration:underline}
+  .cart-empty{padding:40px 0;text-align:center;color:var(--muted);font-size:13px}
+  .drawer-foot{border-top:1px solid var(--line);padding:16px 22px 20px}
+  .total{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+  .total b{font-size:19px}
+  .order-form{display:grid;gap:8px;margin-top:12px}
+  .order-form input{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:7px;padding:10px 11px;outline:none}
+  .order-form input:focus{border-color:#9A958A}
+  .drawer-foot .btn{width:100%;margin-top:10px;height:46px;font-size:13.5px}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:130;max-width:min(92vw,430px);
+    background:#121212;color:#F4F1EA;border-radius:10px;padding:14px 18px;font-size:12.5px;line-height:1.6;
+    box-shadow:0 22px 50px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast b{color:#D9C08C}
+  .toast a{color:#D9C08C;text-decoration:underline}
+
+  @media (max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;gap:28px}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .admin-card{grid-template-columns:1fr;gap:22px;padding:24px}
+    .nav-links{display:none}
+  }
+  @media (max-width:700px){
+    .grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+    .thumb .add{opacity:1;transform:none;height:34px;font-size:11.5px}
+  }
+  @media (max-width:600px){
+    .wlbar-in{padding:0 14px;font-size:10.5px;gap:6px}
+    .wl-name,.wl-sep{display:none}
+    .wrap{padding:0 16px}
+    .nav{height:64px;gap:12px}
+    .brand{font-size:19px}
+    .cart-btn{height:38px;padding:0 12px;font-size:11.5px;margin-left:auto}
+    .hero{padding:36px 0 10px}
+    .hero h1{font-size:30px}
+    .look .big{min-height:240px}
+    .look .sm{min-height:115px}
+    .shop{padding:32px 0 6px}
+    .count{width:100%;margin-left:0}
+    .dash{grid-template-columns:1fr 1fr}
+    .admin{padding:44px 0 52px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wlbar">
+  <div class="wlbar-in">
+    <span class="wl-tag">우주랩 <b>프리미엄</b> 샘플</span>
+    <span class="wl-sep">·</span>
+    <span class="wl-name">우주쇼룸</span>
+    <a class="wl-back" href="/">우주랩으로 돌아가기 →</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">우주쇼룸 <i>WOOJU ROOM</i></a>
+    <nav class="nav-links">
+      <a href="#shop">카탈로그</a>
+      <a href="#admin">관리자</a>
+      <a href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">1:1 문의</a>
+    </nav>
+    <button class="cart-btn" type="button" id="cartOpen">장바구니 <span class="cnt" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">WINTER SELECT · 2026</span>
+        <h1>겨울의 결을<br>고르는 쇼룸</h1>
+        <p>시즌마다 직접 고른 셀렉션. 카탈로그에서 고르고, 장바구니에 담아 주문서까지 한 번에.</p>
+        <div class="cta">
+          <a class="btn btn-dark" href="#shop">카탈로그 보기</a>
+          <a class="btn btn-line" href="#admin">관리자 미리보기</a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">💬 카톡 1:1</a>
+        </div>
+      </div>
+      <div class="look">
+        <div class="big"><span>OUTER</span></div>
+        <div class="sm"><span>KNIT</span></div>
+        <div class="sm s2"><span>BAG</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="shop-head">
+        <div>
+          <small>CATALOG</small>
+          <h2>이번 시즌 셀렉션</h2>
+        </div>
+        <span class="count" id="countText"></span>
+      </div>
+
+      <div class="filters" role="group" aria-label="카테고리 필터">
+        <button type="button" data-cat="all" aria-pressed="true">전체</button>
+        <button type="button" data-cat="outer" aria-pressed="false">아우터</button>
+        <button type="button" data-cat="knit" aria-pressed="false">니트</button>
+        <button type="button" data-cat="shirt" aria-pressed="false">셔츠</button>
+        <button type="button" data-cat="pants" aria-pressed="false">팬츠</button>
+        <button type="button" data-cat="bag" aria-pressed="false">가방</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="admin" id="admin">
+    <div class="wrap">
+      <div class="admin-card">
+        <div>
+          <span class="kicker">ADMIN PREVIEW</span>
+          <h2>상품·가격·공지를<br>사장님이 직접</h2>
+          <p>프리미엄 플랜에는 관리자 페이지(<b>/admin</b>)가 포함됩니다. 상품을 올리고, 가격을 바꾸고, 공지를 한 줄로 띄우는 화면까지 — 아래는 그 예시입니다.</p>
+          <div class="dash">
+            <div><small>등록 상품</small><b>124</b></div>
+            <div><small>오늘 주문</small><b>8</b></div>
+            <div><small>오늘 방문</small><b>1,240</b></div>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button type="button" data-admin="상품 등록">상품 등록 <span>+</span></button>
+          <button type="button" data-admin="가격·옵션 수정">가격·옵션 수정 <span>✎</span></button>
+          <button type="button" data-admin="공지 작성">공지 작성 <span>📌</span></button>
+          <button type="button" data-admin="주문·배송 관리">주문·배송 관리 <span>🚚</span></button>
+        </div>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:12px">* 샘플 화면입니다. 버튼을 누르면 안내만 표시됩니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>우주쇼룸</b> · 시즌 셀렉트 · 온라인 카탈로그</div>
+    <div><a href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">카톡 1:1 상담</a> · <a href="tel:01080984007">010-8098-4007</a></div>
+    <div>우주랩 제작 샘플 · <a href="/">우주랩으로 돌아가기 →</a></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="장바구니" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>장바구니</h3>
+    <button type="button" id="cartClose" aria-label="닫기">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="total">합계 <b id="cartTotal">0원</b></div>
+    <form class="order-form" id="orderForm">
+      <input id="onm" type="text" placeholder="받는 분 성함" autocomplete="name">
+      <input id="otel" type="tel" inputmode="tel" placeholder="연락처">
+      <input id="oaddr" type="text" placeholder="주소 (샘플)">
+      <button class="btn btn-dark" type="submit">주문서 보내기</button>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var PRODUCTS = [
+    {id:'o1', cat:'outer', name:'울 90 핸드메이드 코트', price:189000, was:239000, tag:'OUTER'},
+    {id:'k1', cat:'knit',  name:'캐시미어 라운드 니트', price:89000, tag:'KNIT'},
+    {id:'s1', cat:'shirt', name:'옥스퍼드 오버 셔츠', price:59000, tag:'SHIRT'},
+    {id:'p1', cat:'pants', name:'울 테이퍼드 슬랙스', price:79000, tag:'PANTS'},
+    {id:'b1', cat:'bag',   name:'레더 미니 토트백', price:129000, tag:'BAG'},
+    {id:'o2', cat:'outer', name:'숏 무스탕 자켓', price:219000, tag:'OUTER'},
+    {id:'k2', cat:'knit',  name:'울 케이블 가디건', price:69000, was:89000, tag:'KNIT'},
+    {id:'s2', cat:'shirt', name:'실크 블렌드 블라우스', price:74000, tag:'SHIRT'},
+    {id:'p2', cat:'pants', name:'스트레이트 데님', price:64000, tag:'PANTS'},
+    {id:'b2', cat:'bag',   name:'스퀘어 숄더백', price:159000, tag:'BAG'}
+  ];
+  var won = function(n){ return n.toLocaleString('ko-KR') + '원'; };
+  var grid = document.getElementById('grid');
+  var countText = document.getElementById('countText');
+  var filter = 'all';
+  var cart = [];
+
+  function renderGrid(){
+    var list = PRODUCTS.filter(function(p){ return filter === 'all' || p.cat === filter; });
+    grid.innerHTML = list.map(function(p){
+      return '<article class="item" data-cat="' + p.cat + '">' +
+        '<div class="thumb"><div class="ph"></div><span class="lb">' + p.tag + '</span>' +
+        '<button type="button" class="add" data-add="' + p.id + '">장바구니 담기</button></div>' +
+        '<p class="nm">' + p.name + '</p>' +
+        '<p class="pr">' + (p.was ? '<s>' + won(p.was) + '</s>' : '') + won(p.price) +
+        (p.was ? '<span class="off">' + Math.round((1 - p.price / p.was) * 100) + '%</span>' : '') + '</p>' +
+        '</article>';
+    }).join('') || '<div class="empty">해당 카테고리의 상품이 없습니다.</div>';
+    countText.textContent = list.length + '개 상품';
+  }
+  renderGrid();
+
+  document.querySelector('.filters').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-cat]');
+    if (!b) return;
+    filter = b.dataset.cat;
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed','false'); });
+    b.setAttribute('aria-pressed','true');
+    renderGrid();
+  });
+
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('[data-add]');
+    if (!b) return;
+    addToCart(b.dataset.add);
+    b.textContent = '담았습니다 ✓';
+    setTimeout(function(){ b.textContent = '장바구니 담기'; }, 1200);
+  });
+
+  function find(id){ return PRODUCTS.filter(function(p){ return p.id === id; })[0]; }
+  function addToCart(id){
+    var row = cart.filter(function(c){ return c.id === id; })[0];
+    if (row) row.qty += 1; else cart.push({id:id, qty:1});
+    renderCart();
+    showToast('장바구니에 담았습니다. 오른쪽 위 <b>장바구니</b>에서 주문서를 작성할 수 있어요.', 2600);
+  }
+
+  function renderCart(){
+    var body = document.getElementById('cartBody');
+    var total = 0, count = 0;
+    if (!cart.length) {
+      body.innerHTML = '<div class="cart-empty">장바구니가 비어 있습니다.<br>카탈로그에서 마음에 드는 상품을 담아 보세요.</div>';
+    } else {
+      body.innerHTML = cart.map(function(c){
+        var p = find(c.id); total += p.price * c.qty; count += c.qty;
+        return '<div class="ci"><div class="ph"></div><div class="info">' +
+          '<div class="nm">' + p.name + '</div><div class="pr">' + won(p.price) + '</div>' +
+          '<div class="qty"><button type="button" data-dec="' + p.id + '">−</button><span>' + c.qty + '</span><button type="button" data-inc="' + p.id + '">+</button></div>' +
+          '</div><button type="button" class="del" data-del="' + p.id + '">삭제</button></div>';
+      }).join('');
+    }
+    document.getElementById('cartTotal').textContent = won(total);
+    document.getElementById('cartCount').textContent = count;
+    return {total: total, count: count};
+  }
+  renderCart();
+
+  document.getElementById('cartBody').addEventListener('click', function(e){
+    var inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), del = e.target.closest('[data-del]');
+    if (inc) { cart.filter(function(c){return c.id===inc.dataset.inc;})[0].qty += 1; renderCart(); }
+    if (dec) {
+      var row = cart.filter(function(c){return c.id===dec.dataset.dec;})[0];
+      row.qty -= 1; if (row.qty <= 0) cart = cart.filter(function(c){return c.id!==row.id;});
+      renderCart();
+    }
+    if (del) { cart = cart.filter(function(c){return c.id!==del.dataset.del;}); renderCart(); }
+  });
+
+  var drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');
+  function openCart(){ drawer.classList.add('show'); scrim.classList.add('show'); drawer.setAttribute('aria-hidden','false'); }
+  function closeCart(){ drawer.classList.remove('show'); scrim.classList.remove('show'); drawer.setAttribute('aria-hidden','true'); }
+  document.getElementById('cartOpen').addEventListener('click', openCart);
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  scrim.addEventListener('click', closeCart);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCart(); });
+
+  document.getElementById('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nm = document.getElementById('onm'), tel = document.getElementById('otel');
+    if (!cart.length) { showToast('장바구니가 비어 있습니다. 상품을 먼저 담아 주세요.', 2600); return; }
+    if (!nm.value.trim()) { nm.focus(); return; }
+    if (tel.value.replace(/[^0-9]/g,'').length < 9) { tel.focus(); return; }
+    showToast('<b>주문서가 접수되었습니다 (샘플).</b> 실제 쇼핑몰에서는 사장님 텔레그램·관리자 페이지로 <b>주문 알림</b>이 갑니다.', 5200);
+    cart = []; renderCart(); this.reset(); closeCart();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-admin]'), function(b){
+    b.addEventListener('click', function(){
+      showToast('<b>관리자 페이지 예시입니다.</b> 실제 프리미엄 플랜에서는 <b>/admin</b>에서 ' + b.dataset.admin + ' 기능을 직접 쓰실 수 있습니다.', 4200);
+    });
+  });
+
+  var toast = document.getElementById('toast'), t;
+  function showToast(html, ms){
+    toast.innerHTML = html;
+    toast.classList.add('show');
+    clearTimeout(t);
+    t = setTimeout(function(){ toast.classList.remove('show'); }, ms || 3600);
+  }
+})();
+</script>
+</body>
+</html>

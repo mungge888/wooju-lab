@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우주모바일 | 휴대폰 시세·번호이동 상담</title>
+<meta name="description" content="우주모바일 — SKT·KT·LGU+ 오늘 시세표. 번호이동·기기변경 조건을 한눈에 보고 바로 상담하세요.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#F3F6FC; --card:#FFFFFF; --ink:#0E1729; --muted:#64748B; --line:#E2E8F4;
+    --blue:#1F5EFF; --blue-soft:#E8EFFF; --mint:#0FA97A; --mint-soft:#E6F8F1; --red:#E0455A;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .wlbar{position:sticky;top:0;z-index:60;background:#0B1220;color:rgba(226,236,255,.78)}
+  .wlbar-in{max-width:1120px;margin:0 auto;padding:0 24px;height:40px;display:flex;align-items:center;gap:8px;font-size:11.5px}
+  .wl-tag{font-weight:800;color:#fff}
+  .wl-tag b{color:#8FB4FF}
+  .wl-sep{opacity:.32}
+  .wl-name{font-weight:700;color:#8FB4FF}
+  .wl-back{margin-left:auto;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .wl-back:hover{background:rgba(255,255,255,.12)}
+
+  header.site{position:sticky;top:40px;z-index:50;background:rgba(243,246,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{height:72px;display:flex;align-items:center;gap:22px}
+  .brand{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:900;letter-spacing:-.035em}
+  .brand .mk{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;box-shadow:0 8px 18px rgba(31,94,255,.3)}
+  .brand i{font-style:normal;font-size:9.5px;letter-spacing:.22em;color:var(--blue);font-weight:800}
+  .nav-links{display:flex;gap:20px;margin-left:auto;font-size:13.5px;color:var(--muted);font-weight:700}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-tel{height:42px;padding:0 16px;border-radius:11px;background:var(--ink);color:#fff;font-size:13px;font-weight:900;display:inline-flex;align-items:center}
+
+  .hero{padding:60px 0 34px}
+  .hero-top{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #D6E1F6;border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:800;color:var(--blue)}
+  .hero-top .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+  .hero h1{margin:18px 0 0;font-size:clamp(30px,4.2vw,48px);line-height:1.18;font-weight:900;letter-spacing:-.05em}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p{margin:14px 0 0;color:var(--muted);font-size:14.5px;max-width:520px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:12px;font-size:14.5px;font-weight:900;border:1px solid transparent;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+  .btn:active{transform:translateY(1px)}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 14px 30px rgba(31,94,255,.3)}
+  .btn-blue:hover{background:#3A74FF}
+  .btn-line{border-color:#D3DEF2;background:#fff;color:var(--ink)}
+  .btn-line:hover{background:#F8FAFF}
+  .btn-kakao{background:#FEE500;color:#3A2E00}
+
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .hs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .hs small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+  .hs b{display:block;margin-top:4px;font-size:19px;font-weight:900;letter-spacing:-.03em}
+  .hs b.mint{color:var(--mint)}
+
+  section{padding:52px 0}
+  .sec-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+  .sec-eye{font-size:11px;font-weight:900;letter-spacing:.24em;color:var(--blue)}
+  .sec-head h2{margin:8px 0 0;font-size:clamp(23px,2.8vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.25}
+  .sec-head p{margin:8px 0 0;color:var(--muted);font-size:13.5px;max-width:560px}
+
+  /* 시세표 */
+  .board{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(20,40,90,.06)}
+  .board-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .carriers{display:inline-flex;gap:6px;background:#F1F4FB;border:1px solid #E1E8F6;border-radius:11px;padding:4px}
+  .carriers button{border:0;background:none;font-family:inherit;font-size:13px;font-weight:900;color:#64748B;padding:9px 15px;border-radius:8px;cursor:pointer;transition:background .15s,color .15s}
+  .carriers button[aria-selected="true"]{background:#fff;color:var(--blue);box-shadow:0 4px 12px rgba(20,40,90,.1)}
+  .seg2{display:inline-flex;gap:6px;margin-left:auto;background:#F1F4FB;border:1px solid #E1E8F6;border-radius:11px;padding:4px}
+  .seg2 button{border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:900;color:#64748B;padding:9px 13px;border-radius:8px;cursor:pointer}
+  .seg2 button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .board-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:640px;font-size:13.5px}
+  th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #EEF2F9;white-space:nowrap}
+  th{font-size:11.5px;font-weight:900;color:#7A889E;letter-spacing:.04em;background:#FAFCFF}
+  tbody tr:hover{background:#F8FAFF}
+  td .mdl{font-weight:900;font-size:14px}
+  td .tag{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;background:var(--blue-soft);color:var(--blue);vertical-align:2px}
+  td .strike{color:#98A5B8;text-decoration:line-through;font-size:12px;margin-right:6px}
+  td .real{font-weight:900;color:var(--blue);font-size:15px}
+  td .save{display:block;font-size:11px;font-weight:800;color:var(--mint)}
+  .board-foot{padding:12px 16px;font-size:11.5px;color:#8A97AA;border-top:1px solid #EEF2F9;background:#FAFCFF}
+
+  /* 요금제 */
+  .plans3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .p3{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+  .p3.hot{border-color:#BFD2FF;box-shadow:0 14px 34px rgba(31,94,255,.1)}
+  .p3 small{font-size:11.5px;font-weight:900;color:var(--blue);letter-spacing:.06em}
+  .p3 h3{margin:8px 0 0;font-size:17px;font-weight:900}
+  .p3 .amt{margin-top:10px;font-size:24px;font-weight:900;letter-spacing:-.04em}
+  .p3 .amt span{font-size:13px;color:var(--muted);font-weight:700}
+  .p3 ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:12.5px;color:#4A5A72}
+  .p3 li::before{content:"·";color:var(--blue);font-weight:900;margin-right:6px}
+
+  /* 상담 */
+  .consult{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 18px 44px rgba(20,40,90,.06)}
+  .consult h2{margin:8px 0 0;font-size:clamp(22px,2.6vw,29px);font-weight:900;letter-spacing:-.04em;line-height:1.28}
+  .consult p{margin:10px 0 0;color:var(--muted);font-size:13.5px}
+  .bl{display:grid;gap:9px;margin-top:18px;font-size:13px;color:#41506A}
+  .bl div{display:flex;gap:8px;align-items:flex-start}
+  .bl .c{color:var(--blue);font-weight:900}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .f{display:flex;flex-direction:column;gap:6px}
+  .f.full{grid-column:1/-1}
+  .f label{font-size:11.5px;font-weight:900;color:#5B6A82}
+  .f input,.f select,.f textarea{font-family:inherit;font-size:14px;color:var(--ink);background:#F8FAFE;border:1px solid #DFE7F5;border-radius:10px;padding:12px 13px;outline:none;transition:border .15s,box-shadow .15s}
+  .f textarea{min-height:74px;resize:vertical}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(31,94,255,.12)}
+  .consult .btn{width:100%;margin-top:14px}
+  .fine{margin-top:9px;font-size:11px;color:#94A1B4;text-align:center}
+
+  footer{background:#0B1220;color:rgba(226,236,255,.6);padding:28px 0 36px;font-size:12px;line-height:1.9}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center}
+  footer b{color:#fff}
+  footer a:hover{color:#fff}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:120;max-width:min(92vw,440px);
+    background:#0B1220;color:#EAF0FF;border-radius:14px;padding:15px 18px;font-size:13px;line-height:1.6;
+    box-shadow:0 22px 50px rgba(10,20,40,.34);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast b{color:#8FB4FF}
+  .toast a{color:#8FB4FF;text-decoration:underline}
+
+  @media (max-width:960px){
+    .plans3{grid-template-columns:1fr}
+    .consult{grid-template-columns:1fr;gap:22px;padding:22px}
+    .nav-links{display:none}
+  }
+  @media (max-width:600px){
+    .wlbar-in{padding:0 14px;font-size:10.5px;gap:6px}
+    .wl-name,.wl-sep{display:none}
+    .wrap{padding:0 16px}
+    .nav{height:62px}
+    .nav-tel{height:38px;padding:0 12px;font-size:12px;margin-left:auto}
+    .hero{padding:40px 0 24px}
+    .hero h1{font-size:29px}
+    .hero-stats{grid-template-columns:1fr;gap:8px}
+    .hs{display:flex;align-items:center;gap:10px;padding:11px 14px}
+    .hs b{margin-top:0;font-size:16px}
+    .board-top{gap:8px;padding:12px}
+    .seg2{margin-left:0;width:100%}
+    .seg2 button{flex:1}
+    .carriers{width:100%}
+    .carriers button{flex:1;padding:9px 6px;font-size:12.5px}
+    .fields{grid-template-columns:1fr}
+    section{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="wlbar">
+  <div class="wlbar-in">
+    <span class="wl-tag">우주랩 <b>스탠다드</b> 샘플</span>
+    <span class="wl-sep">·</span>
+    <span class="wl-name">우주모바일</span>
+    <a class="wl-back" href="/">우주랩으로 돌아가기 →</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mk">우</span> 우주모바일 <i>WOOJU MOBILE</i></a>
+    <nav class="nav-links">
+      <a href="#board">오늘 시세</a>
+      <a href="#plans">요금제</a>
+      <a href="#consult">상담 접수</a>
+    </nav>
+    <a class="nav-tel" href="tel:01080984007">010-8098-4007</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-top"><span class="dot"></span> 오늘 시세 적용 · 2026.12.12 기준</span>
+      <h1>기기값 <em>그대로</em> 보여주고<br>조건까지 한눈에</h1>
+      <p>SKT·KT·LGU+ 시세를 통신사별로 비교하고, 번호이동·기기변경 조건을 확인한 뒤 바로 상담받으세요.</p>
+      <div class="cta">
+        <a class="btn btn-blue" href="#board">오늘 시세 보기</a>
+        <a class="btn btn-line" href="#consult">상담 접수</a>
+        <a class="btn btn-kakao" href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">💬 카톡 상담</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><small>번호이동 최대 지원</small><b class="mint">최대 68만 원</b></div>
+        <div class="hs"><small>기기변경 최대 지원</small><b>최대 52만 원</b></div>
+        <div class="hs"><small>오늘 상담 가능</small><b>9:00 – 21:00</b></div>
+      </div>
+      <p style="margin-top:12px;font-size:11.5px;color:#93A0B4">* 샘플 페이지의 예시 조건입니다. 실제 조건은 상담 시 확정됩니다.</p>
+    </div>
+  </section>
+
+  <section id="board">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eye">TODAY PRICE</span>
+          <h2>통신사별 오늘 시세표</h2>
+          <p>출고가·공시지원금·추가지원을 반영한 실구매가입니다. 탭을 눌러 통신사를 바꿔 보세요.</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="board-top">
+          <div class="carriers" role="tablist" aria-label="통신사 선택">
+            <button role="tab" aria-selected="true" data-carrier="SKT">SKT</button>
+            <button role="tab" aria-selected="false" data-carrier="KT">KT</button>
+            <button role="tab" aria-selected="false" data-carrier="LGU+">LGU+</button>
+          </div>
+          <div class="seg2" role="group" aria-label="가입 유형">
+            <button type="button" data-type="move" aria-pressed="true">번호이동</button>
+            <button type="button" data-type="change" aria-pressed="false">기기변경</button>
+          </div>
+        </div>
+        <div class="board-scroll">
+          <table>
+            <thead>
+              <tr><th>기종</th><th>출고가</th><th>공시지원금</th><th>추가지원</th><th>실구매가</th></tr>
+            </thead>
+            <tbody id="boardBody"></tbody>
+          </table>
+        </div>
+        <div class="board-foot" id="boardFoot">요금제 6만 원 이상 기준 · 샘플 데이터</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eye">RATE PLAN</span>
+          <h2>요금제에 따라 지원금이 달라집니다</h2>
+        </div>
+      </div>
+      <div class="plans3">
+        <div class="p3"><small>LIGHT</small><h3>5만 원대 요금제</h3><div class="amt">기본 지원<span> 30만 원~</span></div><ul><li>데이터 11GB + 매일 2GB</li><li>통화 무제한</li><li>약정 24개월</li></ul></div>
+        <div class="p3 hot"><small>BEST</small><h3>6만 원대 요금제</h3><div class="amt">최대 지원<span> 68만 원</span></div><ul><li>데이터 무제한 (5G)</li><li>테더링 30GB</li><li>가장 많이 선택</li></ul></div>
+        <div class="p3"><small>MAX</small><h3>8만 원대 요금제</h3><div class="amt">최대 지원<span> 75만 원~</span></div><ul><li>데이터 완전 무제한</li><li>부가서비스 없음</li><li>기기 추가 할인</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="consult" style="padding-top:0">
+    <div class="wrap">
+      <div class="consult">
+        <div>
+          <span class="sec-eye">CONSULT</span>
+          <h2>기종·조건만 알려 주시면<br>최저가로 맞춰 드립니다</h2>
+          <p>상담 후 조건을 비교해 드리고, 원하실 때만 개통합니다.</p>
+          <div class="bl">
+            <div><span class="c">✓</span><div>번호이동·기기변경 조건 비교</div></div>
+            <div><span class="c">✓</span><div>기존 위약금·할부 승계 확인</div></div>
+            <div><span class="c">✓</span><div>방문·택배 개통 모두 가능</div></div>
+          </div>
+          <div class="cta" style="margin-top:20px">
+            <a class="btn btn-line" href="tel:01080984007">전화 상담</a>
+            <a class="btn btn-kakao" href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">💬 카톡 1:1</a>
+          </div>
+        </div>
+
+        <div>
+          <form id="demoForm" novalidate>
+            <div class="fields">
+              <div class="f"><label for="nm">성함</label><input id="nm" type="text" placeholder="예: 이서준"></div>
+              <div class="f"><label for="tel">연락처</label><input id="tel" type="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+              <div class="f"><label for="car">통신사</label><select id="car"><option>SKT</option><option>KT</option><option>LGU+</option><option>알뜰폰</option></select></div>
+              <div class="f"><label for="typ">가입 유형</label><select id="typ"><option>번호이동</option><option>기기변경</option><option>신규</option></select></div>
+              <div class="f full"><label for="mdl">희망 기종</label><input id="mdl" type="text" placeholder="예: 아이폰 16 128GB"></div>
+              <div class="f full"><label for="memo">문의 내용 (선택)</label><textarea id="memo" placeholder="예: 지금 쓰는 기기 위약금도 궁금해요."></textarea></div>
+            </div>
+            <button class="btn btn-blue" type="submit">상담 접수하기</button>
+            <p class="fine">샘플 페이지입니다 · 실제 상담은 010-8098-4007 로 문의해 주세요.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>우주모바일</b> · 휴대폰 성지·대리점 · 광주</div>
+    <div>상담 <a href="tel:01080984007">010-8098-4007</a> · <a href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">카톡</a></div>
+    <div>우주랩 제작 샘플 · <a href="/">우주랩으로 돌아가기 →</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var MODELS = [
+    {n:'아이폰 16', c:'128GB', price:1250000, sup:{SKT:520000,KT:480000,'LGU+':450000}, hot:true},
+    {n:'갤럭시 S25', c:'256GB', price:1150000, sup:{SKT:600000,KT:580000,'LGU+':560000}, hot:true},
+    {n:'갤럭시 A56', c:'128GB', price:449000, sup:{SKT:250000,KT:240000,'LGU+':230000}},
+    {n:'아이폰 15', c:'128GB', price:1050000, sup:{SKT:450000,KT:420000,'LGU+':400000}},
+    {n:'갤럭시 Z 플립', c:'256GB', price:1580000, sup:{SKT:680000,KT:650000,'LGU+':620000}}
+  ];
+  var state = {carrier:'SKT', type:'move'};
+  var body = document.getElementById('boardBody');
+  var foot = document.getElementById('boardFoot');
+
+  function won(n){ return n.toLocaleString('ko-KR') + '원'; }
+
+  function render(){
+    body.innerHTML = MODELS.map(function(m){
+      var base = m.sup[state.carrier];
+      var extra = state.type === 'move' ? 150000 : 90000;      // 번호이동이 추가지원 높음
+      var real = Math.max(m.price - base - extra, 0);
+      return '<tr>' +
+        '<td><span class="mdl">' + m.n + '</span>' + (m.hot ? '<span class="tag">인기</span>' : '') + '<span class="tag" style="background:#F1F4FB;color:#6B7A92">' + m.c + '</span></td>' +
+        '<td>' + won(m.price) + '</td>' +
+        '<td>' + won(base) + '</td>' +
+        '<td>' + won(extra) + '</td>' +
+        '<td><span class="strike">' + won(m.price) + '</span><span class="real">' + won(real) + '</span>' +
+        '<span class="save">' + (state.type === 'move' ? '번호이동' : '기기변경') + ' 기준</span></td>' +
+        '</tr>';
+    }).join('');
+    foot.textContent = state.carrier + ' · ' + (state.type === 'move' ? '번호이동' : '기기변경') + ' · 요금제 6만 원 이상 기준 · 샘플 데이터';
+  }
+  render();
+
+  var tabs = document.querySelectorAll('.carriers button');
+  Array.prototype.forEach.call(tabs, function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(tabs, function(x){ x.setAttribute('aria-selected','false'); });
+      b.setAttribute('aria-selected','true');
+      state.carrier = b.dataset.carrier;
+      render();
+    });
+  });
+
+  var types = document.querySelectorAll('.seg2 button');
+  Array.prototype.forEach.call(types, function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(types, function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      state.type = b.dataset.type;
+      render();
+    });
+  });
+
+  var form = document.getElementById('demoForm');
+  var toast = document.getElementById('toast');
+  var t;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var tel = document.getElementById('tel');
+    if (tel.value.replace(/[^0-9]/g,'').length < 9) { tel.focus(); tel.style.borderColor = '#E0455A'; return; }
+    toast.innerHTML = '<b>상담 접수가 완료되었습니다 (샘플).</b> 실제 제작 시 이 접수가 사장님 텔레그램·카톡으로 <b>바로 알림</b>됩니다.<br>실제 상담 <a href="tel:01080984007">010-8098-4007</a> · <a href="https://open.kakao.com/o/smnwc70i" target="_blank" rel="noopener noreferrer">카톡 1:1</a>';
+    toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('show'); }, 5400);
+    form.reset();
+  });
+  document.getElementById('tel').addEventListener('input', function(){ this.style.borderColor = ''; });
+})();
+</script>
+</body>
+</html>
