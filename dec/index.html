@@ -203,8 +203,8 @@ h1 em{
   padding:16px 18px;display:flex;align-items:center;gap:12px;
 }
 .slot .ico{font-size:20px;flex:none;opacity:.75}
-.slot .t{font-size:14px;font-weight:700;letter-spacing:-.02em}
-.slot .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.slot .t{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em}
+.slot .s{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
 .slot .soon{margin-left:auto;font-size:10.5px;font-weight:700;color:#8C8474;border:1px solid #D9D1C0;border-radius:999px;padding:4px 9px;flex:none}
 
 /* ---------- footer ---------- */
@@ -392,16 +392,18 @@ footer{margin-top:24px;padding:0 22px calc(10px + env(safe-area-inset-bottom))}
 <script>
 (function(){
   // 마감 D-day (KST 2026-12-31 23:59)
-  var end = new Date('2026-12-31T23:59:59+09:00');
   var el = document.getElementById('dday');
   try{
     var now = new Date();
-    var kstNow = new Date(now.getTime() + (now.getTimezoneOffset()*60000) + (9*3600000));
-    var kstEnd = new Date(Date.UTC(2026,11,31,14,59,59)); // 23:59 KST
-    var days = Math.ceil((kstEnd - kstNow) / 86400000);
+    var kst = new Date(now.getTime() + (now.getTimezoneOffset()*60000) + (9*3600000)); // KST 기준 날짜
+    var days = Math.round((Date.UTC(2026,11,31) - Date.UTC(kst.getFullYear(), kst.getMonth(), kst.getDate())) / 86400000);
     if(days > 0){ el.textContent = 'D-' + days; }
-    else if(days === 0){ el.textContent = 'D-DAY'; el.parentNode.lastChild.textContent = ''; }
+    else if(days === 0){ el.textContent = 'D-DAY'; }
     else { el.textContent = '마감'; }
+    if(days < 0){
+      var cd = el.closest('.countdown');
+      if(cd){ cd.textContent = '2026년 12월 마감 · 최신 공고는 공식 사이트에서 확인하세요'; }
+    }
   }catch(e){}
 
   var btn = document.getElementById('shareBtn');
