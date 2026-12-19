@@ -437,7 +437,6 @@ footer{border-top:1px solid var(--line);background:rgba(238,230,215,.5);position
 .foot-brand b{font-family:var(--serif);font-size:14.5px;font-weight:600;display:block;margin-bottom:4px}
 .foot-brand span{font-size:11.5px;color:var(--muted);line-height:1.7;display:block}
 .foot-links{display:flex;gap:18px;font-size:11.5px;color:var(--muted);flex-wrap:wrap;align-items:flex-start}
-.foot-fine{padding:0 0 30px;font-size:10.8px;line-height:1.8;color:var(--muted-2);max-width:70em}
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
@@ -488,7 +487,6 @@ footer{border-top:1px solid var(--line);background:rgba(238,230,215,.5);position
   box-shadow:0 14px 28px -16px rgba(28,25,23,.9), inset 0 1px 0 rgba(255,255,255,.12);transition:.16s;
 }
 .m-test:hover{transform:translateY(-1px)}
-.m-fine{position:relative;z-index:2;margin-top:10px;text-align:center;font-size:10.5px;color:var(--muted-2);line-height:1.7}
 
 /* toast */
 .toast{
@@ -720,7 +718,7 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
     <nav class="topnav">
       <a href="#stage" id="navReading">오늘의 점괘</a>
       <a href="#method">보는 법</a>
-      <a href="#foot">이용 안내</a>
+      <a href="#foot">죽림당</a>
     </nav>
     <div class="topdate"><b id="topDate">1850년</b><span class="td-dot"> · </span><span id="topGanzi">경술년</span></div>
   </div>
@@ -995,10 +993,6 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
           <span>문의 · 죽림당 등잔</span>
         </div>
       </div>
-      <p class="foot-fine">
-        본 페이지는 전통 민속 설화를 모티프로 한 재미·오락용 콘텐츠입니다. 실존 인물·단체·종교와 무관하며, 1850년 담양의 ‘죽림당 할아버지’는 이야기를 위한 가상의 인물입니다.
-        풀이 결과는 어떠한 투자·계약·의료·법률상 결정의 근거로 삼을 수 없습니다. 결제·환불 관련 안내는 실제 서비스 오픈 시 별도로 고지됩니다.
-      </p>
     </div>
   </footer>
 </main>
@@ -1013,7 +1007,7 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
       <h3 id="payTitle">담양 할아버지의<br>핵심 비기 점괘</h3>
       <p>재물이 트이는 달 · 피해야 할 달 · 숨은 귀인 · 인연의 매듭</p>
       <div class="m-price"><b>2,900원</b><span>한 번 열면 오늘 하루</span></div>
-      <div class="m-was"><s>정가 9,900원</s> · 시안 기간</div>
+      <div class="m-was"><s>정가 9,900원</s></div>
     </div>
 
     <div class="pay-cols">
@@ -1033,13 +1027,12 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
           <div class="soon-tag"><span>토스페이</span><i>오픈 예정</i></div>
         </div>
         <p style="margin-top:10px;font-size:10.5px;line-height:1.6;color:var(--muted-2)">
-          간편결제는 정식 오픈 때 열리네. 지금은 테스트 중이라, 아래 <b style="color:var(--ink-2);font-weight:600">결제 완료</b>를 누르면 바로 비기를 펼쳐 보여 주지.
+          간편결제는 정식 오픈 때 열리네. 아래 <b style="color:var(--ink-2);font-weight:600">결제 완료</b>를 누르면 바로 비기를 펼쳐 보여 주지.
         </p>
       </div>
     </div>
 
     <button class="m-test" id="testUnlock"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="#E8CE97" stroke-width="1.2"/><path d="M1.5 6.5h13" stroke="#E8CE97" stroke-width="1.2"/><path d="M4 9.5h3.2" stroke="#E8CE97" stroke-width="1.2" stroke-linecap="round"/></svg>결제 완료</button>
-    <p class="m-fine">시안 화면입니다. 실제 결제는 이루어지지 않으며, 계좌 정보는 가상의 표기입니다.</p>
   </div>
 </div>
 
@@ -1494,7 +1487,7 @@ function renderStage(p){
    +'<div class="unlocked-note">허허, 비기를 펼쳤네. 이 늙은이 글은 한 번에 다 읽지 말고, 자네가 걸리는 대목에서 두 번 읽게.</div>'
    +'</div>'
 
-   +'<p class="stage-fine">사주는 자네를 묶는 사슬이 아니라 등잔일 뿐일세. 오늘의 기운이 낮게 나왔다고 집에만 있지 말게 — 대숲도 바람 부는 날 더 크게 우는 법이여. 이 풀이는 재미로 읽고, 큰 결정은 자네 두 발로 하게.</p>'
+   +'<p class="stage-fine">사주는 자네를 묶는 사슬이 아니라 등잔일 뿐일세. 오늘의 기운이 낮게 나왔다고 집에만 있지 말게 — 대숲도 바람 부는 날 더 크게 우는 법이여.</p>'
    +'</div>';
 
   const stage=$('#stage');
