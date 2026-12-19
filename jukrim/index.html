@@ -2115,12 +2115,12 @@ function dayPillarStory(pA,pB,co,nmA,nmB){
   else t+='두 사람의 일간은 '+GAN[pA.dayStem]+'('+eA+')와 '+GAN[pB.dayStem]+'('+eB+')로 같은 기운일세. 말하지 않아도 통하는 것이 많고 서로를 거울처럼 비추어 보네. ';
   if(sr.type==='hap') t+='천간에 '+sr.label+'('+sr.el+')이 들어 일간끼리 정답게 묶였네. ';
   else if(sr.type==='chung') t+='다만 천간에 충이 있어 말끝이 날카로워질 때 그날로 틀어지기 쉬우니 말을 한 번 삼키게. ';
-  if(dr.type==='yukhap') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 육합으로 맞물렸네. 몸과 마음의 리듬이 잘 맞아, 함께 있을수록 정이 깊어지는 자리여.';
-  else if(dr.type==='samhap') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 삼합으로 손을 잡았네. 한쪽이 기울면 다른 쪽이 자연스럽게 받아 주는 흐름이 있네.';
-  else if(dr.type==='chung') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 정면으로 충했네. 끌리는 힘만큼 부딪힘도 커서 다툼과 화해가 번갈아 오니, 화해의 속도를 늦추지 말게.';
-  else if(dr.type==='hyeong') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 살짝 어긋나는 형이네. 서로의 버릇이 신경 쓰이는 사이여, 다만 잔소리를 줄이면 정은 오히려 깊어지네.';
+  if(dr.type==='yukhap') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+withNeun(ZHI[pB.dayBranch])+' 육합으로 맞물렸네. 몸과 마음의 리듬이 잘 맞아, 함께 있을수록 정이 깊어지는 자리여.';
+  else if(dr.type==='samhap') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+withNeun(ZHI[pB.dayBranch])+' 삼합으로 손을 잡았네. 한쪽이 기울면 다른 쪽이 자연스럽게 받아 주는 흐름이 있네.';
+  else if(dr.type==='chung') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+withNeun(ZHI[pB.dayBranch])+' 정면으로 충했네. 끌리는 힘만큼 부딪힘도 커서 다툼과 화해가 번갈아 오니, 화해의 속도를 늦추지 말게.';
+  else if(dr.type==='hyeong') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+withNeun(ZHI[pB.dayBranch])+' 살짝 어긋나는 형이네. 서로의 버릇이 신경 쓰이는 사이여, 다만 잔소리를 줄이면 정은 오히려 깊어지네.';
   else if(dr.type==='same') t+='일지가 같은 '+ZHI[pA.dayBranch]+'자라 서로 닮은 점이 많네. 편한 사이지만 같은 약점도 닮아 함께 삐칠 때가 있구먼.';
-  else t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 서로 거스르지 않아 잔잔하고 편안한 사이여. 뜨겁게 타오르기보다 오래가는 물 같은 정이네.';
+  else t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+withNeun(ZHI[pB.dayBranch])+' 서로 거스르지 않아 잔잔하고 편안한 사이여. 뜨겁게 타오르기보다 오래가는 물 같은 정이네.';
   return t;
 }
 function complementNote(pA,pB,co,nmA,nmB){
@@ -2425,7 +2425,7 @@ function nameWhyText(n,nd){
   const y=nd.yongsin;
   const pct=nd.p.pct[y];
   const moodTxt=MOOD_LABEL[nd.mood];
-  return '이 사주는 '+y+'('+EL[y].han+') 기운이 '+pct+'%뿐이라 이름으로 그 빈자리를 채워야 하네. '+n.h+'는 '+YS_PHRASE[y]+' 글자일세. "'+esc(n.d)+'"라는 뜻이 그 결을 살려 주고, 바라는 기운 \''+moodTxt+'\'에도 맞아 추천선에 올렸네.';
+  return '이 사주는 '+y+'('+EL[y].han+') 기운이 '+pct+'%뿐이라 이름으로 그 빈자리를 채워야 하네. '+n.h+' — '+YS_PHRASE[y]+' 글자일세. "'+esc(n.d)+'"이라는 뜻이 그 결을 살려 주고, 바라는 기운 \''+moodTxt+'\'에도 맞아 추천선에 올렸네.';
 }
 function computeNaming(inp){
   const p=buildProfile({name:inp.surname+'아이',gender:inp.gender,solar:inp.solar,hour:inp.hour,cal:inp.cal,entered:inp.entered});
