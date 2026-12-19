@@ -146,13 +146,17 @@ ul{margin:0;padding:0;list-style:none}
 .card-live{font-size:10.5px;letter-spacing:.1em;color:var(--muted-2);display:flex;align-items:center;gap:6px}
 .card-live i{width:6px;height:6px;border-radius:50%;background:#4C7A54;box-shadow:0 0 0 3px rgba(76,122,84,.14);font-style:normal}
 
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line);margin-bottom:20px}
 .mode-tab{
-  position:relative;padding:0 4px 11px;font-size:12.5px;color:var(--muted-2);letter-spacing:-0.01em;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;
+  padding:2px 2px 10px;font-size:12.5px;color:var(--muted-2);letter-spacing:-0.01em;
   font-weight:500;transition:color .2s;text-align:center;
 }
+.mode-tab .mt-main{font-size:12.5px;font-weight:600;line-height:1.2;letter-spacing:-0.02em;white-space:nowrap}
+.mode-tab .mt-sub{font-size:9.5px;font-weight:500;line-height:1.2;letter-spacing:-0.02em;color:var(--muted-2);white-space:nowrap}
 .mode-tab:hover{color:var(--ink-2)}
 .mode-tab.on{color:var(--ink);font-weight:600}
+.mode-tab.on .mt-sub{color:var(--gold)}
 .mode-tab.on::after{content:'';position:absolute;left:8%;right:8%;bottom:-1px;height:2px;background:var(--seal)}
 .mode-panel{display:none}
 .mode-panel.on{display:block}
@@ -524,6 +528,8 @@ footer{border-top:1px solid var(--line);background:rgba(238,230,215,.5);position
   .card-in{padding:16px 15px 18px}
   .card::before{inset:5px}
   .mode-tab{font-size:11.5px;padding-bottom:9px}
+  .mode-tab .mt-main{font-size:12px}
+  .mode-tab .mt-sub{font-size:9px}
   .row.date{grid-template-columns:1fr 1fr 1fr;gap:7px}
   .inp{height:42px;font-size:14px;padding:0 10px}
   select.inp{padding-right:26px;background-position:right 9px center}
@@ -577,6 +583,8 @@ footer{border-top:1px solid var(--line);background:rgba(238,230,215,.5);position
 }
 @media (max-width:360px){
   .mode-tab{font-size:10.5px}
+  .mode-tab .mt-main{font-size:11px}
+  .mode-tab .mt-sub{font-size:8.5px}
   .pillar .han{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -700,6 +708,90 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
   .elder{width:64%; margin-bottom:20px}
   .elder figcaption{font-size:10.5px}
 }
+
+/* =========================================================
+   궁합 · 작명 (2026-12-19)
+   ========================================================= */
+.person-block{border:1px solid var(--line);border-radius:3px;padding:12px 12px 3px;margin-bottom:12px;background:rgba(236,229,214,.025)}
+.person-tag{display:flex;align-items:baseline;gap:7px;font-family:var(--serif);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.person-tag span{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:500}
+.person-block .field{margin-bottom:10px}
+.cal-chips{margin-top:8px}
+.chips.mood-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips.mood-chips .chip{height:40px;font-size:12.5px;width:100%}
+.cd-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.cd-pillar{border:1px solid var(--line);border-radius:3px;background:rgba(236,229,214,.04);padding:12px 8px;text-align:center}
+.cd-who{font-size:11px;color:var(--muted);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-han{display:flex;justify-content:center;gap:3px;font-family:var(--serif);line-height:1;color:var(--ink)}
+.cd-han .hg{font-size:30px}
+.cd-han .hz{font-size:26px;color:var(--ink-2)}
+.cd-meta{margin-top:6px;font-size:10px;color:var(--muted-2)}
+.cd-link{text-align:center;font-size:10.5px;line-height:1.5;color:var(--gold);min-width:58px}
+.cd-link span{display:block}
+.cd-link b{display:block;font-family:var(--serif);font-size:12px;color:var(--seal-deep);margin-top:2px}
+.duo-bars{display:grid;gap:8px}
+.duo-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center}
+.duo-el{font-family:var(--serif);font-size:12px;color:var(--ink-2);display:flex;gap:3px;align-items:baseline}
+.duo-el i{font-style:normal;font-size:9.5px;color:var(--muted-2)}
+.duo-pair{display:grid;gap:4px}
+.duo-line{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:6px;align-items:center}
+.duo-track{display:block;height:6px;border-radius:99px;background:rgba(236,229,214,.09);overflow:hidden}
+.duo-fill{display:block;height:100%;width:0;border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.duo-fill.a{background:linear-gradient(90deg,var(--seal),#f08a6e)}
+.duo-fill.b{background:linear-gradient(90deg,#b8933f,#e6d3a2)}
+.duo-line b{font-size:10px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.duo-legend{display:flex;gap:12px;margin-top:10px;font-size:10.5px;color:var(--muted)}
+.duo-legend span{display:flex;align-items:center;gap:5px}
+.duo-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.duo-legend i.a{background:var(--seal)}
+.duo-legend i.b{background:#c9a24f}
+.lk-sub{font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:var(--gold);margin:14px 0 7px}
+.lk-sub:first-child{margin-top:0}
+.locked .lk-sub{font-weight:600;letter-spacing:.1em}
+.mlist{display:grid;gap:6px;margin:8px 0}
+.m-item{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border:1px solid var(--line);border-radius:3px;padding:8px 10px;background:rgba(236,229,214,.035);font-size:12px}
+.m-item b{font-family:var(--serif);color:var(--ink);font-weight:600}
+.m-item span{color:var(--muted);text-align:right;font-size:11px}
+.m-item em{grid-column:1/-1;font-style:normal;color:var(--gold);font-size:10.5px}
+.m-item.good em{color:#8bb894}
+.ys-box{display:flex;align-items:center;gap:14px}
+.ys-badge{width:64px;height:64px;flex:0 0 auto;border:1.5px solid rgba(201,162,79,.6);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(201,162,79,.08)}
+.ys-badge .ys-han{font-family:var(--serif);font-size:28px;line-height:1;color:var(--gold-soft)}
+.ys-badge .ys-ko{font-size:9.5px;letter-spacing:.14em;color:var(--muted);margin-top:3px}
+.ys-box p{font-size:13.4px;line-height:1.85;color:var(--ink-2)}
+.name-teaser{position:relative;border:1px solid rgba(201,162,79,.45);border-radius:3px;padding:18px 16px 14px;text-align:center;background:linear-gradient(180deg,rgba(201,162,79,.09),rgba(201,162,79,.02))}
+.nt-kicker{font-size:10.5px;letter-spacing:.18em;color:var(--gold);margin-bottom:8px}
+.nt-name{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.02em;color:var(--ink);line-height:1.15}
+.nt-han{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.14em;margin-top:4px}
+.nt-mean{margin-top:10px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.nt-note{margin-top:12px;font-size:11px;color:var(--muted-2);line-height:1.6}
+.name-item{border:1px solid var(--line);border-radius:3px;padding:13px 13px 12px;margin-bottom:9px;background:rgba(236,229,214,.03)}
+.name-item:last-of-type{margin-bottom:0}
+.ni-head{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.ni-rank{font-family:var(--serif);font-size:10px;color:var(--seal-deep);border:1px solid rgba(210,75,51,.5);border-radius:2px;padding:2px 5px;letter-spacing:.06em;white-space:nowrap}
+.ni-name{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.ni-han{font-family:var(--serif);font-size:12px;color:var(--gold);margin-left:7px;letter-spacing:.1em}
+.ni-mean{font-size:12.8px;line-height:1.75;color:var(--ink-2);margin-bottom:6px}
+.ni-meta{display:grid;gap:3px;font-size:11px;color:var(--muted);line-height:1.65}
+.ni-meta b{color:var(--gold);font-weight:600;letter-spacing:.04em;margin-right:4px}
+.ni-why{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:12.4px;line-height:1.8;color:var(--ink-2)}
+.ni-why b{color:var(--seal-deep);font-weight:600}
+.name-avoid,.name-summary{border:1px solid var(--line);border-radius:3px;padding:12px 13px;margin-top:10px;background:rgba(210,75,51,.045)}
+.name-summary{background:rgba(201,162,79,.05)}
+.name-avoid p,.name-summary p{font-size:12.6px;line-height:1.85;color:var(--ink-2)}
+.name-avoid p+p,.name-summary p+p{margin-top:6px}
+@media (max-width:720px){
+  .cd-han .hg{font-size:26px}.cd-han .hz{font-size:22px}
+  .cd-link{min-width:50px;font-size:10px}
+  .nt-name{font-size:27px}
+  .ni-name{font-size:17.5px}
+  .person-block{padding:10px 10px 2px}
+  .ys-badge{width:56px;height:56px}.ys-badge .ys-han{font-size:24px}
+}
+@media (max-width:380px){
+  .cd-wrap{gap:6px}.cd-link{min-width:44px;font-size:9.5px}
+  .cd-han .hg{font-size:23px}.cd-han .hz{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -822,6 +914,8 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
           <span>오늘의 총운</span>
           <span>재물이 트이는 달</span>
           <span>귀인과 인연</span>
+          <span>궁합 · 5,900원</span>
+          <span>작명 · 50,000원</span>
         </div>
         <div class="hero-quote">
           “적히지 않은 해는 없다. 다만 읽지 못했을 뿐.”
@@ -838,9 +932,11 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
           </div>
 
           <div class="tabs" role="tablist">
-            <button class="mode-tab on" data-mode="saju" role="tab" aria-selected="true">사주 · 오늘의 운세</button>
-            <button class="mode-tab" data-mode="sticks" role="tab" aria-selected="false">대나무 산가지</button>
-            <button class="mode-tab" data-mode="zodiac" role="tab" aria-selected="false">띠별 점괘</button>
+            <button class="mode-tab on" data-mode="saju" role="tab" aria-selected="true"><span class="mt-main">사주</span><span class="mt-sub">오늘의 운세</span></button>
+            <button class="mode-tab" data-mode="sticks" role="tab" aria-selected="false"><span class="mt-main">산가지</span><span class="mt-sub">대나무 뽑기</span></button>
+            <button class="mode-tab" data-mode="zodiac" role="tab" aria-selected="false"><span class="mt-main">띠별</span><span class="mt-sub">점괘</span></button>
+            <button class="mode-tab" data-mode="compat" role="tab" aria-selected="false"><span class="mt-main">궁합</span><span class="mt-sub">5,900원</span></button>
+            <button class="mode-tab" data-mode="naming" role="tab" aria-selected="false"><span class="mt-main">작명</span><span class="mt-sub">50,000원</span></button>
           </div>
 
           <!-- TAB 1 : 사주 -->
@@ -934,6 +1030,161 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
               <button class="unlock-btn" style="margin-top:14px" data-open-pay="zodiac"><svg width="11" height="13" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1" stroke="#F3DFB8" stroke-width="1.2"/><path d="M3.4 6V4.2a2.6 2.6 0 1 1 5.2 0V6" stroke="#F3DFB8" stroke-width="1.2"/></svg> 이 띠의 깊은 풀이 열어보기</button>
             </div>
           </div>
+
+          <!-- TAB 4 : 궁합 -->
+          <div class="mode-panel" id="modeCompat" role="tabpanel">
+            <form id="compatForm" novalidate>
+              <div class="person-block">
+                <div class="person-tag">내 정보<span>本人</span></div>
+                <div class="row two">
+                  <div class="field">
+                    <div class="field-label"><b>이름</b><span class="opt">부르는 대로</span></div>
+                    <input class="inp" id="cAName" type="text" placeholder="자네 이름" maxlength="12" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <div class="field-label"><b>성별</b></div>
+                    <div class="chips" id="cAGenderChips">
+                      <label class="chip on"><input type="radio" name="cAGender" value="male" checked>남자</label>
+                      <label class="chip"><input type="radio" name="cAGender" value="female">여자</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label"><b>생년월일</b><span class="opt">태어난 날</span></div>
+                  <div class="row date">
+                    <select class="inp" id="cAYear" aria-label="내 태어난 해"></select>
+                    <select class="inp" id="cAMonth" aria-label="내 태어난 달"></select>
+                    <select class="inp" id="cADay" aria-label="내 태어난 날"></select>
+                  </div>
+                  <div class="chips cal-chips" id="cACalChips">
+                    <label class="chip sm on"><input type="radio" name="cACal" value="solar" checked>양력</label>
+                    <label class="chip sm"><input type="radio" name="cACal" value="lunar">음력</label>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label"><b>태어난 시간</b><span class="opt">모르면 비워 두게</span></div>
+                  <select class="inp" id="cAHour" aria-label="내 태어난 시간"></select>
+                </div>
+              </div>
+
+              <div class="person-block">
+                <div class="person-tag">상대방 정보<span>對方</span></div>
+                <div class="row two">
+                  <div class="field">
+                    <div class="field-label"><b>이름</b><span class="opt">부르는 대로</span></div>
+                    <input class="inp" id="cBName" type="text" placeholder="상대 이름" maxlength="12" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <div class="field-label"><b>성별</b></div>
+                    <div class="chips" id="cBGenderChips">
+                      <label class="chip on"><input type="radio" name="cBGender" value="male" checked>남자</label>
+                      <label class="chip"><input type="radio" name="cBGender" value="female">여자</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label"><b>생년월일</b><span class="opt">태어난 날</span></div>
+                  <div class="row date">
+                    <select class="inp" id="cBYear" aria-label="상대 태어난 해"></select>
+                    <select class="inp" id="cBMonth" aria-label="상대 태어난 달"></select>
+                    <select class="inp" id="cBDay" aria-label="상대 태어난 날"></select>
+                  </div>
+                  <div class="chips cal-chips" id="cBCalChips">
+                    <label class="chip sm on"><input type="radio" name="cBCal" value="solar" checked>양력</label>
+                    <label class="chip sm"><input type="radio" name="cBCal" value="lunar">음력</label>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label"><b>태어난 시간</b><span class="opt">모르면 비워 두게</span></div>
+                  <select class="inp" id="cBHour" aria-label="상대 태어난 시간"></select>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label"><b>두 사람의 관계</b><span class="opt">지금의 자리</span></div>
+                <div class="chips" id="cRelChips">
+                  <label class="chip on"><input type="radio" name="cRel" value="couple" checked>연인·부부</label>
+                  <label class="chip"><input type="radio" name="cRel" value="crush">썸·짝사랑</label>
+                  <label class="chip"><input type="radio" name="cRel" value="biz">동업·사업</label>
+                </div>
+              </div>
+
+              <button class="form-cta" type="submit">
+                <span class="seal-in">合</span>묵암도사께 궁합 보이기
+              </button>
+              <div class="form-err" id="compatErr">두 사람의 생년월일을 다시 한 번 보게.</div>
+              <p class="form-note">궁합 점수와 오행 비교는 무료 · 깊은 풀이 5,900원</p>
+            </form>
+          </div>
+
+          <!-- TAB 5 : 작명 -->
+          <div class="mode-panel" id="modeNaming" role="tabpanel">
+            <form id="namingForm" novalidate>
+              <div class="row two">
+                <div class="field">
+                  <div class="field-label"><b>성씨</b><span class="opt">한 글자</span></div>
+                  <select class="inp" id="nmSurname" aria-label="성씨">
+                    <option value="김">김 (金)</option>
+                    <option value="이">이 (李)</option>
+                    <option value="박">박 (朴)</option>
+                    <option value="최">최 (崔)</option>
+                    <option value="정">정 (鄭)</option>
+                    <option value="강">강 (姜)</option>
+                    <option value="조">조 (趙)</option>
+                    <option value="윤">윤 (尹)</option>
+                    <option value="장">장 (張)</option>
+                    <option value="임">임 (林)</option>
+                    <option value="__custom">직접입력</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <div class="field-label"><b>성별</b></div>
+                  <div class="chips" id="nmGenderChips">
+                    <label class="chip on"><input type="radio" name="nmGender" value="male" checked>남자</label>
+                    <label class="chip"><input type="radio" name="nmGender" value="female">여자</label>
+                  </div>
+                </div>
+              </div>
+              <div class="field" id="nmSurnameCustomField" style="display:none">
+                <div class="field-label"><b>성씨 직접 입력</b><span class="opt">한 글자</span></div>
+                <input class="inp" id="nmSurnameCustom" type="text" placeholder="예: 한" maxlength="1" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <div class="field-label"><b>생년월일</b><span class="opt">아이의 태어난 날</span></div>
+                <div class="row date">
+                  <select class="inp" id="nmYear" aria-label="태어난 해"></select>
+                  <select class="inp" id="nmMonth" aria-label="태어난 달"></select>
+                  <select class="inp" id="nmDay" aria-label="태어난 날"></select>
+                </div>
+                <div class="chips cal-chips" id="nmCalChips">
+                  <label class="chip sm on"><input type="radio" name="nmCal" value="solar" checked>양력</label>
+                  <label class="chip sm"><input type="radio" name="nmCal" value="lunar">음력</label>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label"><b>태어난 시간</b><span class="opt">모르면 비워 두게</span></div>
+                <select class="inp" id="nmHour" aria-label="태어난 시간"></select>
+              </div>
+
+              <div class="field">
+                <div class="field-label"><b>바라는 기운</b><span class="opt">하나 고르게</span></div>
+                <div class="chips mood-chips" id="nmMoodChips">
+                  <label class="chip on"><input type="radio" name="nmMood" value="T" checked>총명·지혜</label>
+                  <label class="chip"><input type="radio" name="nmMood" value="M">재물·성공</label>
+                  <label class="chip"><input type="radio" name="nmMood" value="H">건강·평온</label>
+                  <label class="chip"><input type="radio" name="nmMood" value="S">세련된 울림</label>
+                </div>
+              </div>
+
+              <button class="form-cta" type="submit">
+                <span class="seal-in">名</span>묵암도사께 작명 청하기
+              </button>
+              <div class="form-err" id="namingErr">아이의 생년월일을 다시 한 번 보게.</div>
+              <p class="form-note">사주 오행 분석과 추천 이름 하나는 무료 · 작명서 전체 50,000원</p>
+            </form>
+          </div>
         </div>
       </div>
     </div>
@@ -941,6 +1192,8 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
 
   <!-- ============ 결과 ============ -->
   <section class="stage" id="stage"></section>
+  <section class="stage" id="stageCompat"></section>
+  <section class="stage" id="stageNaming"></section>
 
   <!-- ============ 보는 법 ============ -->
   <section class="method" id="method">
@@ -1005,16 +1258,16 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
     <div class="m-head">
       <div class="m-seal">담양<br>1850</div>
       <h3 id="payTitle">묵암도사의<br>핵심 비기 점괘</h3>
-      <p>재물이 트이는 달 · 피해야 할 달 · 숨은 귀인 · 인연의 매듭</p>
-      <div class="m-price"><b>2,900원</b><span>한 번 열면 오늘 하루</span></div>
-      <div class="m-was"><s>정가 9,900원</s></div>
+      <p id="paySub">재물이 트이는 달 · 피해야 할 달 · 숨은 귀인 · 인연의 매듭</p>
+      <div class="m-price"><b id="payPrice">2,900원</b><span id="payNote">한 번 열면 오늘 하루</span></div>
+      <div class="m-was"><s id="payWasText">정가 9,900원</s></div>
     </div>
 
     <div class="pay-cols">
       <div class="pay-box">
         <div class="pt">무통장 입금</div>
         <div class="rowline"><span>받는 분</span><b>죽림당</b></div>
-        <div class="rowline"><span>입금 금액</span><b>2,900원</b></div>
+        <div class="rowline"><span>입금 금액</span><b id="payAmount">2,900원</b></div>
         <div class="rowline"><span>계좌</span><b>***-**-******</b></div>
         <div class="rowline"><span>입금자명</span><b id="modalPayer">이름+끝4자리</b></div>
         <div class="code">입금 확인용 고유코드<b id="modalCode">DM1850-0000</b></div>
@@ -1027,7 +1280,7 @@ footer{background:rgba(6,10,8,.75); border-top-color:var(--line)}
           <div class="soon-tag"><span>토스페이</span><i>오픈 예정</i></div>
         </div>
         <p style="margin-top:10px;font-size:10.5px;line-height:1.6;color:var(--muted-2)">
-          간편결제는 정식 오픈 때 열리네. 아래 <b style="color:var(--ink-2);font-weight:600">결제 완료</b>를 누르면 바로 비기를 펼쳐 보여 주지.
+          간편결제는 정식 오픈 때 열리네. 아래 <b style="color:var(--ink-2);font-weight:600">결제 완료</b>를 누르면 <span id="payInstantNote">바로 비기를 펼쳐 보여 주지.</span>
         </p>
       </div>
     </div>
@@ -1284,10 +1537,17 @@ const QUAKES=[
 
 /* ---------- 상태 ---------- */
 let current=null;
-let unlocked=false;
+const unlockState={saju:false,compat:false,naming:false};
 let payTarget='saju';
 let hasResult=false;
+let compatData=null, namingData=null;
+let hasCompatResult=false, hasNamingResult=false;
 const stickData=[];
+function isUnlocked(target){
+  if(target==='compat') return unlockState.compat;
+  if(target==='naming') return unlockState.naming;
+  return unlockState.saju;
+}
 
 /* ---------- DOM ---------- */
 const $=(s,el=document)=>el.querySelector(s);
@@ -1344,10 +1604,11 @@ function initTabs(){
       $$('.mode-panel').forEach(p=>p.classList.remove('on'));
       const id='mode'+tab.dataset.mode.charAt(0).toUpperCase()+tab.dataset.mode.slice(1);
       $('#'+id).classList.add('on');
-      const stage=$('#stage');
-      if(stage.dataset.mode!==undefined){} 
-      if(tab.dataset.mode==='saju'){ if(hasResult) stage.classList.add('on'); }
-      else stage.classList.remove('on');
+      const stage=$('#stage'), stageC=$('#stageCompat'), stageN=$('#stageNaming');
+      const m=tab.dataset.mode;
+      stage.classList.toggle('on', m==='saju' && hasResult);
+      stageC.classList.toggle('on', m==='compat' && hasCompatResult);
+      stageN.classList.toggle('on', m==='naming' && hasNamingResult);
     });
   });
 }
@@ -1483,7 +1744,7 @@ function renderStage(p){
    +'</div>'
 
    +'<div class="lock-divider"><span>여기서부터는 묵암도사의 비기 · 祕記</span></div>'
-   +'<div class="locks" id="lockWrap">'+lockWealth(p)+lockLove(p)
+   +'<div class="locks'+(unlockState.saju?' all-unlocked':'')+'" id="lockWrap">'+lockWealth(p)+lockLove(p)
    +'<div class="unlocked-note">허허, 비기를 펼쳤네. 이 도사의 글은 한 번에 다 읽지 말고, 자네가 걸리는 대목에서 두 번 읽게.</div>'
    +'</div>'
 
@@ -1510,16 +1771,24 @@ function renderStage(p){
 /* ---------- 잠금 카드 ---------- */
 const LOCK_ICON='<svg width="12" height="14" viewBox="0 0 12 14" fill="none"><rect x="1" y="6" width="10" height="7" rx="1" stroke="#B08434" stroke-width="1.2"/><path d="M3.4 6V4.2a2.6 2.6 0 1 1 5.2 0V6" stroke="#B08434" stroke-width="1.2"/></svg>';
 const LOCK_ICON_LIGHT='<svg width="11" height="13" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1" stroke="#F3DFB8" stroke-width="1.2"/><path d="M3.4 6V4.2a2.6 2.6 0 1 1 5.2 0V6" stroke="#F3DFB8" stroke-width="1.2"/></svg>';
-function lockCard(id,kicker,title,teaser,body){
-  return '<article class="lock" data-lock="'+id+'">'
+function lockCard(id,kicker,title,teaser,body,opts){
+  opts=opts||{};
+  const target=opts.target||'saju';
+  const price=opts.price||'2,900원';
+  const btn=opts.btn||(price+'으로 비기 전체 열기');
+  const lh=opts.lh||'묵암도사의 핵심 비기';
+  const lp=opts.lp||'앞의 두 줄은 맛보기일세. 진짜 대목은 여기부터여.';
+  const lf=opts.lf||'한 번 열면 오늘 하루 계속 보게';
+  const un=unlockState[target]?' unlocked':'';
+  return '<article class="lock'+un+'" data-lock="'+id+'">'
    +'<div class="lock-head"><div class="kicker">'+kicker+'</div><h3>'+title+'</h3></div>'
    +'<p class="lock-teaser">'+teaser+'</p>'
    +'<div class="lock-body"><div class="locked">'+body+'</div><div class="lock-fade"></div></div>'
    +'<div class="lock-box">'
-   +'<div class="lh">'+LOCK_ICON+' 묵암도사의 핵심 비기</div>'
-   +'<p class="lp">앞의 두 줄은 맛보기일세. 진짜 대목은 여기부터여.</p>'
-   +'<button class="unlock-btn" data-open-pay="'+id+'">'+LOCK_ICON_LIGHT+' 2,900원으로 비기 전체 열기</button>'
-   +'<p class="lf">한 번 열면 오늘 하루 계속 보게</p>'
+   +'<div class="lh">'+LOCK_ICON+' '+lh+'</div>'
+   +'<p class="lp">'+lp+'</p>'
+   +'<button class="unlock-btn" data-open-pay="'+target+'">'+LOCK_ICON_LIGHT+' '+btn+'</button>'
+   +'<p class="lf">'+lf+'</p>'
    +'</div></article>';
 }
 
@@ -1571,6 +1840,15 @@ function lockLove(p){
 }
 
 /* ---------- 결제 모달 / 해제 ---------- */
+const PAY_PLANS={
+  saju:{price:'2,900원', was:'정가 9,900원', title:'묵암도사의<br>핵심 비기 점괘', sub:'재물이 트이는 달 · 피해야 할 달 · 숨은 귀인 · 인연의 매듭', note:'한 번 열면 오늘 하루'},
+  compat:{price:'5,900원', was:'정가 19,000원', title:'묵암도사의<br>궁합 비기 · 合', sub:'속궁합·감정 결 · 재물·현실 호흡 · 조심해야 할 달 · 처방', note:'한 번 열면 두 사람의 궁합 전체'},
+  naming:{price:'50,000원', was:'정가 120,000원', title:'묵암도사의<br>작명서 · 命名書', sub:'추천 이름 다섯 선 · 상세 사주 풀이 · 피해야 할 글자 · 총평', note:'한 번 열면 작명서 전체'}
+};
+function planOf(target){
+  if(target==='compat'||target==='naming') return target;
+  return 'saju';
+}
 function initModal(){
   $$('[data-close-modal]').forEach(el=>el.addEventListener('click',closeModal));
   $('#testUnlock').addEventListener('click',applyUnlock);
@@ -1582,15 +1860,35 @@ function initModal(){
   });
 }
 function openModal(target){
-  payTarget=target||'saju';
-  const p=current;
-  const codeSeed=p?p.seed:hash(TODAY_STR+'guest');
-  const code='DM1850-'+('000'+(codeSeed%46656).toString(36).toUpperCase()).slice(-4);
-  $('#modalCode').textContent=code;
-  const nm=p&&p.input.name?p.input.name:'나그네';
-  const bd=p?(p.input.cal==='lunar'?p.solar.m:p.input.solar.m):TODAY.m;
-  const bd2=p?(p.input.cal==='lunar'?p.solar.d:p.input.solar.d):TODAY.d;
-  $('#modalPayer').textContent=nm+' / '+String(bd).padStart(2,'0')+String(bd2).padStart(2,'0');
+  const plan=planOf(target);
+  payTarget=plan;
+  const cfg=PAY_PLANS[plan];
+  $('#payTitle').innerHTML=cfg.title;
+  $('#paySub').textContent=cfg.sub;
+  $('#payPrice').textContent=cfg.price;
+  $('#payNote').textContent=cfg.note;
+  $('#payAmount').textContent=cfg.price;
+  $('#payWasText').textContent=cfg.was;
+  const pin=$('#payInstantNote'); if(pin) pin.textContent=plan==='naming'?'바로 작명서를 펼쳐 보여 주지.':plan==='compat'?'바로 궁합 비기를 펼쳐 보여 주지.':'바로 비기를 펼쳐 보여 주지.';
+  let codeSeed=hash(TODAY_STR+'guest'), payerText='나그네';
+  if(plan==='compat' && compatData){
+    const pA=compatData.pA, pB=compatData.pB;
+    const nA=pA.input.name||'나', nB=pB.input.name||'상대';
+    payerText=nA+'-'+nB;
+    codeSeed=hash('compat|'+nA+'|'+nB+'|'+pA.seed+'|'+pB.seed);
+  } else if(plan==='naming' && namingData){
+    payerText=namingData.surname+' 작명';
+    codeSeed=hash('naming|'+namingData.surname+'|'+namingData.p.seed);
+  } else {
+    const p=current;
+    codeSeed=p?p.seed:hash(TODAY_STR+'guest');
+    const nm=p&&p.input.name?p.input.name:'나그네';
+    const bd=p?(p.input.cal==='lunar'?p.solar.m:p.input.solar.m):TODAY.m;
+    const bd2=p?(p.input.cal==='lunar'?p.solar.d:p.input.solar.d):TODAY.d;
+    payerText=nm+' / '+String(bd).padStart(2,'0')+String(bd2).padStart(2,'0');
+  }
+  $('#modalCode').textContent='DM1850-'+('000'+(codeSeed%46656).toString(36).toUpperCase()).slice(-4);
+  $('#modalPayer').textContent=payerText;
   const m=$('#payModal');
   m.classList.add('on');m.setAttribute('aria-hidden','false');
   document.body.classList.add('locked-scroll');
@@ -1602,18 +1900,33 @@ function closeModal(){
   document.body.classList.remove('locked-scroll');
 }
 function applyUnlock(){
-  unlocked=true;
+  const plan=payTarget;
+  if(!plan || unlockState[plan]===undefined) return;
+  unlockState[plan]=true;
   closeModal();
-  $$('.lock').forEach(l=>l.classList.add('unlocked'));
-  const wrap=$('#lockWrap');if(wrap) wrap.classList.add('all-unlocked');
-  const sd=$('#stickDeep');if(sd) sd.style.display='block';
-  const zb=$('[data-open-pay="stick"]');if(zb) zb.style.display='none';
-  const zd=$('#zodiacDeep');if(zd) zd.style.display='block';
-  const zbz=$('[data-open-pay="zodiac"]');if(zbz) zbz.style.display='none';
-  toast('결제가 완료되었네. 허허, 비기를 펼쳤네. 잘 읽어 보게.');
-  const first=$('#lockWrap');
-  if(first && first.children.length){
-    const top=first.getBoundingClientRect().top+window.scrollY-24;
+  let toastMsg='', scrollEl=null;
+  if(plan==='saju'){
+    $$('#stage .lock').forEach(l=>l.classList.add('unlocked'));
+    const wrap=$('#lockWrap');if(wrap){wrap.classList.add('all-unlocked');scrollEl=wrap;}
+    const sd=$('#stickDeep');if(sd) sd.style.display='block';
+    const zb=$('[data-open-pay="stick"]');if(zb) zb.style.display='none';
+    const zd=$('#zodiacDeep');if(zd) zd.style.display='block';
+    const zbz=$('[data-open-pay="zodiac"]');if(zbz) zbz.style.display='none';
+    toastMsg='결제가 완료되었네. 허허, 비기를 펼쳤네. 잘 읽어 보게.';
+  } else if(plan==='compat'){
+    const st=$('#stageCompat');
+    $$('.lock',st).forEach(l=>l.classList.add('unlocked'));
+    const wrap=$('#compatLockWrap');if(wrap){wrap.classList.add('all-unlocked');scrollEl=wrap;}
+    toastMsg='결제가 완료되었네. 허허, 궁합 비기를 펼쳤네. 두 사람의 속정을 천천히 읽어 보게.';
+  } else if(plan==='naming'){
+    const st=$('#stageNaming');
+    $$('.lock',st).forEach(l=>l.classList.add('unlocked'));
+    const wrap=$('#namingLockWrap');if(wrap){wrap.classList.add('all-unlocked');scrollEl=wrap;}
+    toastMsg='결제가 완료되었네. 허허, 작명서를 펼쳤네. 다섯 이름의 뜻을 하나씩 불러 보게.';
+  }
+  toast(toastMsg);
+  if(scrollEl){
+    const top=scrollEl.getBoundingClientRect().top+window.scrollY-24;
     window.scrollTo({top:top,behavior:'smooth'});
   }
 }
@@ -1640,9 +1953,9 @@ function showStick(i){
   $('#srTitle').textContent=q.ko+'괘 — '+q.title;
   const body=$('#srBody');
   body.innerHTML=q.read.map(t=>'<p>'+t+'</p>').join('')
-    +'<div class="stick-deep" id="stickDeep" style="display:'+(unlocked?'block':'none')+'">'+q.deep.map(t=>'<p>'+t+'</p>').join('')+'</div>';
+    +'<div class="stick-deep" id="stickDeep" style="display:'+(isUnlocked('saju')?'block':'none')+'">'+q.deep.map(t=>'<p>'+t+'</p>').join('')+'</div>';
   const btn=document.querySelector('[data-open-pay="stick"]');
-  if(btn) btn.style.display=unlocked?'none':'';
+  if(btn) btn.style.display=isUnlocked('saju')?'none':'';
   $('#stickRead').classList.add('on');
 }
 
@@ -1673,10 +1986,661 @@ function showZodiac(idx){
   const deep='<p>이 띠의 오늘 재물은 '+ZHI_EL[idx]+' 기운을 타고 오네. '+MONEY_STYLE[ZHI_EL[idx]]+'</p>'
     +'<p>'+(rel.type==='chung'?'오늘 자네를 부르는 자리가 두 곳이라면, 뒤에 부른 쪽으로 가게. 앞의 것은 소리만 크네.':'오늘 자네를 부르는 자리가 두 곳이라면, 먼저 부른 쪽으로 가게. 그쪽에 씨앗이 있네.')+'</p>'
     +'<p>이 도사 눈에는 '+ZODIAC[idx]+'띠의 오늘 인연이 한 사람에게 모여 있네. 오래된 이름 하나를 떠올려 보게. 그 사람에게 오늘 안부를 전하면, 다음 달에 그 안부가 값이 되어 돌아오네.</p>';
-  b.innerHTML='<p>'+text+'</p><div class="stick-deep" id="zodiacDeep" style="display:'+(unlocked?'block':'none')+'">'+deep+'</div>';
+  b.innerHTML='<p>'+text+'</p><div class="stick-deep" id="zodiacDeep" style="display:'+(isUnlocked('saju')?'block':'none')+'">'+deep+'</div>';
   const btn=document.querySelector('[data-open-pay="zodiac"]');
-  if(btn) btn.style.display=unlocked?'none':'';
+  if(btn) btn.style.display=isUnlocked('saju')?'none':'';
   $('#zodiacRead').classList.add('on');
+}
+
+/* =========================================================
+   궁합 · 작명 (2026-12-19)
+   ========================================================= */
+const REL_LABEL={couple:'연인·부부', crush:'썸·짝사랑', biz:'동업·사업'};
+const MOOD_LABEL={T:'총명·지혜', M:'재물·성공', H:'건강·평온', S:'세련된 울림'};
+const STEM_HAP_PAIRS=[[0,5,'토'],[1,6,'금'],[2,7,'수'],[3,8,'목'],[4,9,'화']];
+const STEM_CHUNG_PAIRS=[[0,6],[1,7],[2,8],[3,9]];
+function isStemHap(a,b){return STEM_HAP_PAIRS.some(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));}
+function isStemChung(a,b){return STEM_CHUNG_PAIRS.some(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));}
+function stemRel(a,b){
+  if(isStemHap(a,b)){const p=STEM_HAP_PAIRS.find(x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a));return {type:'hap',label:'천간합',el:p[2]};}
+  if(isStemChung(a,b)) return {type:'chung',label:'천간충'};
+  return {type:'none',label:'천간 무난'};
+}
+const EL_GEN={목:'화',화:'토',토:'금',금:'수',수:'목'};
+const EL_CTL={목:'토',토:'수',수:'화',화:'금',금:'목'};
+function elPair(a,b){
+  if(a===b) return {type:'same',label:a+'·'+b+' 같은 기운'};
+  if(EL_GEN[a]===b) return {type:'gen',label:a+'생'+b,from:a,to:b};
+  if(EL_GEN[b]===a) return {type:'gen',label:b+'생'+a,from:b,to:a};
+  if(EL_CTL[a]===b) return {type:'ctl',label:a+'극'+b,from:a,to:b};
+  if(EL_CTL[b]===a) return {type:'ctl',label:b+'극'+a,from:b,to:a};
+  return {type:'none',label:'무난'};
+}
+function pillarsOf(p){
+  const arr=[
+    {k:'년주',s:p.yStem,b:p.yBranch},
+    {k:'월주',s:p.mStem,b:p.mBranch},
+    {k:'일주',s:p.dayStem,b:p.dayBranch}
+  ];
+  if(p.hasHour) arr.push({k:'시주',s:p.hStem,b:p.hBranch});
+  return arr;
+}
+function moneyElOf(p){return {목:'토',화:'금',토:'수',금:'목',수:'화'}[GAN_EL[p.dayStem]];}
+function withIga(w){const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&(c%28)!==0)?'이':'가');}
+function withGwa(w){const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&(c%28)!==0)?'과':'와');}
+function complementScore(pa,pb){
+  let fill=0;
+  for(const e of ELS){
+    const lackA=Math.max(0,20-pa[e]), supB=Math.max(0,pb[e]-20);
+    const lackB=Math.max(0,20-pb[e]), supA=Math.max(0,pa[e]-20);
+    fill+=Math.min(lackA,supB)+Math.min(lackB,supA);
+  }
+  return clamp(Math.round(28+fill*2.4),5,98);
+}
+function computeCompat(pA,pB,relKey){
+  const A=pillarsOf(pA), B=pillarsOf(pB);
+  const n=Math.min(A.length,B.length);
+  let stemDelta=0, branchDelta=0;
+  const stemHits=[], stemMiss=[], branchHits=[], branchMiss=[];
+  for(let i=0;i<n;i++){
+    const day=i===2;
+    const sr=stemRel(A[i].s,B[i].s);
+    if(sr.type==='hap'){stemHits.push({i,el:sr.el});stemDelta+=day?8:4;}
+    else if(sr.type==='chung'){stemMiss.push(i);stemDelta-=day?7:3.5;}
+    const br=relationOf(A[i].b,B[i].b);
+    const w=day?1:0.45;
+    if(br.type==='yukhap'){branchHits.push({i,label:'육합'});branchDelta+=14*w;}
+    else if(br.type==='samhap'){branchHits.push({i,label:'삼합'});branchDelta+=11*w;}
+    else if(br.type==='chung'){branchMiss.push({i,label:'충'});branchDelta-=14*w;}
+    else if(br.type==='hyeong'){branchMiss.push({i,label:'형'});branchDelta-=7*w;}
+    else if(br.type==='same'){branchDelta+=3*w;}
+  }
+  const comp=complementScore(pA.pct,pB.pct);
+  let score=50+stemDelta+branchDelta+(comp-50)*0.22;
+  if(relKey==='biz'){
+    if(moneyElOf(pA)===moneyElOf(pB)) score+=3;
+  } else if(relKey==='crush'){
+    if(stemHits.some(x=>x.i===2)||branchHits.some(x=>x.i===2)) score+=3;
+  }
+  score=clamp(Math.round(score),32,97);
+  const stemScore=clamp(Math.round(50+stemDelta*3.2),5,98);
+  const branchScore=clamp(Math.round(50+branchDelta*2.0),5,98);
+  return {
+    score, comp, stemScore, branchScore, bond:score,
+    stemHits, stemMiss, branchHits, branchMiss,
+    dayStemRel:stemRel(pA.dayStem,pB.dayStem),
+    dayBranchRel:relationOf(pA.dayBranch,pB.dayBranch),
+    dayElPair:elPair(GAN_EL[pA.dayStem],GAN_EL[pB.dayStem]),
+    A,B,relKey
+  };
+}
+function genderKo(g){return g==='female'?'여':'남';}
+function birthLabel(p){
+  if(p.input.cal==='lunar'&&p.input.entered){
+    const e=p.input.entered;
+    return '음력 '+e.y+'.'+e.m+'.'+e.d+' → 양력 '+p.solar.y+'.'+p.solar.m+'.'+p.solar.d;
+  }
+  return '양력 '+p.solar.y+'.'+p.solar.m+'.'+p.solar.d;
+}
+function compatGrade(s){return s>=85?'천생연분의 결':s>=70?'서로를 채워 주는 결':s>=55?'노력으로 이어 가는 결':s>=42?'거리를 두면 편한 결':'서로 다른 길을 걷는 결';}
+function compatOneLiner(score,relKey,nmA,nmB){
+  const B=esc(nmB);
+  let base;
+  if(score>=85) base='두 사람의 사주가 서로를 밝혀 주는 인연일세. 곁에 있으면 서로의 모자란 자리를 채워, 손만 잡고 있어도 기운이 올라가는 사이여.';
+  else if(score>=70) base='두 사람은 서로 다른 결을 지녔으되 부딪히기보다 채워 주는 사이일세. 한 사람이 서두르면 다른 사람이 한 박자 늦춰 주어야 오래 가네.';
+  else if(score>=55) base='애정과 현실 사이에 줄 하나가 걸려 있네. 바라보는 곳은 같아도 표현하는 방식이 달라 오해가 쌓이기 쉬우니, 말을 고맙게 하는 것만으로 절반은 풀리네.';
+  else if(score>=42) base='끌리는 기운은 분명 있으나 가까이할수록 결이 자주 어긋나네. 가까울수록 예의를 지키고, 각자의 자리를 남겨 두어야 인연이 길어지네.';
+  else base='두 사람의 사주는 서로 다른 방향으로 흐르네. 얽매이기보다 적당한 거리를 둘 때 오히려 서로가 편하고 오래 보이네.';
+  const tail=relKey==='crush'
+    ? '아직은 마음을 다 내보이지 않았으니, 오늘 같은 날 먼저 건네는 안부 한 마디가 '+withGwa(B)+'의 문을 연다네.'
+    : relKey==='biz'
+      ? '돈과 일을 나눌 때는 말보다 약속을 종이에 적어 두게. 그 종이가 두 사람의 정까지 지켜 주네.'
+      : '다투더라도 그날 안에 한 번은 웃는 쪽이 되게 — 웃음이 먼저 닿으면 인연이 끊기지 않네.';
+  return base+' '+tail;
+}
+function dayPillarHTML(p,label){
+  return '<div class="cd-pillar"><div class="cd-who">'+esc(label)+'</div>'
+   +'<div class="cd-han"><span class="hg">'+GAN_H[p.dayStem]+'</span><span class="hz">'+ZHI_H[p.dayBranch]+'</span></div>'
+   +'<div class="cd-meta">'+GAN[p.dayStem]+ZHI[p.dayBranch]+'일주 · '+GAN_EL[p.dayStem]+'/'+ZHI_EL[p.dayBranch]+'</div></div>';
+}
+function dayPillarStory(pA,pB,co,nmA,nmB){
+  const A=esc(nmA), B=esc(nmB);
+  const dr=co.dayBranchRel, ep=co.dayElPair, sr=co.dayStemRel;
+  const eA=GAN_EL[pA.dayStem], eB=GAN_EL[pB.dayStem];
+  let t='';
+  if(ep.type==='gen') t+=A+'의 일간 '+GAN[pA.dayStem]+'('+eA+')이 '+B+'의 '+GAN[pB.dayStem]+'('+eB+')을 살려 주는 '+ep.label+' 결이네. 한 사람이 베풀면 다른 사람이 그 기운을 받아 다시 돌려주는 사이여. ';
+  else if(ep.type==='ctl') t+=A+'의 '+GAN[pA.dayStem]+'('+eA+')과 '+B+'의 '+GAN[pB.dayStem]+'('+eB+')은 '+ep.label+'으로 서로 누르려는 기운이 있네. 주도권 다툼이 잦을 수 있으나, 그만큼 서로를 잊기 어려운 끌림도 강하네. ';
+  else t+='두 사람의 일간은 '+GAN[pA.dayStem]+'('+eA+')와 '+GAN[pB.dayStem]+'('+eB+')로 같은 기운일세. 말하지 않아도 통하는 것이 많고 서로를 거울처럼 비추어 보네. ';
+  if(sr.type==='hap') t+='천간에 '+sr.label+'('+sr.el+')이 들어 일간끼리 정답게 묶였네. ';
+  else if(sr.type==='chung') t+='다만 천간에 충이 있어 말끝이 날카로워질 때 그날로 틀어지기 쉬우니 말을 한 번 삼키게. ';
+  if(dr.type==='yukhap') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 육합으로 맞물렸네. 몸과 마음의 리듬이 잘 맞아, 함께 있을수록 정이 깊어지는 자리여.';
+  else if(dr.type==='samhap') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 삼합으로 손을 잡았네. 한쪽이 기울면 다른 쪽이 자연스럽게 받아 주는 흐름이 있네.';
+  else if(dr.type==='chung') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 정면으로 충했네. 끌리는 힘만큼 부딪힘도 커서 다툼과 화해가 번갈아 오니, 화해의 속도를 늦추지 말게.';
+  else if(dr.type==='hyeong') t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 살짝 어긋나는 형이네. 서로의 버릇이 신경 쓰이는 사이여, 다만 잔소리를 줄이면 정은 오히려 깊어지네.';
+  else if(dr.type==='same') t+='일지가 같은 '+ZHI[pA.dayBranch]+'자라 서로 닮은 점이 많네. 편한 사이지만 같은 약점도 닮아 함께 삐칠 때가 있구먼.';
+  else t+='일지 '+withGwa(ZHI[pA.dayBranch])+' '+ZHI[pB.dayBranch]+'는 서로 거스르지 않아 잔잔하고 편안한 사이여. 뜨겁게 타오르기보다 오래가는 물 같은 정이네.';
+  return t;
+}
+function complementNote(pA,pB,co,nmA,nmB){
+  const A=esc(nmA), B=esc(nmB);
+  const wA=pA.weak, wB=pB.weak;
+  let t='';
+  if(pB.pct[wA]>=22) t+=B+'의 사주에 '+wA+' 기운이 '+pB.pct[wA]+'%로 넉넉해 '+A+'의 모자란 '+wA+'을 채워 주네. ';
+  else if(pB.pct[wA]<12) t+=B+'도 '+wA+' 기운이 '+pB.pct[wA]+'%뿐이라 '+A+'의 빈자리를 다 채워 주지는 못하네. ';
+  else t+=B+'의 '+wA+' 기운은 '+pB.pct[wA]+'%로 무난해 '+A+'의 빈자리를 반쯤 채워 주네. ';
+  if(pA.pct[wB]>=22) t+=A+'의 '+wB+' 기운('+pA.pct[wB]+'%)이 '+B+'의 모자란 자리를 채워 주네. ';
+  else if(pA.pct[wB]<12) t+=A+'도 '+wB+' 기운이 '+pA.pct[wB]+'%뿐이라 '+B+'의 빈자리도 채워 주지 못하네. ';
+  else t+=A+'의 '+wB+' 기운은 '+pA.pct[wB]+'%로 '+B+'의 빈자리를 반쯤 채워 주네. ';
+  if(wA===wB) t+='두 사람 모두 '+wA+' 기운이 모자라니, '+EL[wA].lack+'을 함께 곁에 두는 것이 좋겠네.';
+  else t+='부족한 기운이 서로 달라 둘이 있으면 빈자리를 맞물려 채울 수 있는 사이여.';
+  return t;
+}
+function compatDeepHTML(pA,pB,co,relKey,nmA,nmB){
+  const A=esc(nmA), B=esc(nmB);
+  const eA=GAN_EL[pA.dayStem], eB=GAN_EL[pB.dayStem];
+  const dr=co.dayBranchRel, ep=co.dayElPair, sr=co.dayStemRel;
+  const mA=moneyElOf(pA), mB=moneyElOf(pB);
+  const pctMA=pA.pct[mA], pctMB=pB.pct[mB];
+  let love='';
+  if(dr.type==='yukhap') love+=withGwa(A)+' '+B+'의 일지가 육합으로 맞물렸네. 말하지 않아도 눈이 먼저 마주치고, 손끝이 스치는 자리에서 온기가 통하는 사이여. 가까워질수록 서로의 체취와 리듬이 맞아, 오래 곁에 둘수록 정이 깊게 배어드네.';
+  else if(dr.type==='samhap') love+=withGwa(A)+' '+B+'의 일지가 삼합으로 손을 잡았네. 한 사람이 기울면 다른 사람이 자연스럽게 받아 주는 흐름이라, 함께 있을 때 기운이 어느 한쪽으로 쏠리지 않고 고루 도네.';
+  else if(dr.type==='chung') love+=withGwa(A)+' '+B+'의 일지가 정면으로 충했네. 끌리는 힘도 강하지만 부딪히는 힘도 세서, 다툼과 화해가 번갈아 오는 사이여. 화해의 속도를 늦추지만 말게 — 늦추다 엉키면 속정까지 식어 버리네.';
+  else if(dr.type==='hyeong') love+=withGwa(A)+' '+B+'의 일지가 살짝 어긋나는 형이네. 서로의 버릇이 눈에 밟히는 사이여, 다만 잔소리를 한 마디 줄이면 정은 도리어 깊어지네.';
+  else if(dr.type==='same') love+=withGwa(A)+' '+B+'의 일지가 같은 '+ZHI[pA.dayBranch]+'자라 서로 닮은 점이 많네. 말이 통하고 마음도 편한데, 같은 자리에서 함께 삐치면 둘 다 등을 돌리니 먼저 돌아서는 쪽이 되게.';
+  else love+=withGwa(A)+' '+B+'의 일지가 서로 거스르지 않아 잔잔하고 편안한 사이여. 뜨겁게 타오르기보다 오래가는 물 같은 정이니, 작은 다정함을 자주 건네게.';
+  love+=' ';
+  if(ep.type==='gen') love+='일간도 '+GAN[pA.dayStem]+'('+eA+')이 '+GAN[pB.dayStem]+'('+eB+')을 살려 주는 '+ep.label+' 결이네. 한쪽이 먼저 베풀면 다른 쪽이 그 기운을 받아 다시 돌려주니, 감정의 온도가 쉽게 식지 않네.';
+  else if(ep.type==='ctl') love+='일간은 '+GAN[pA.dayStem]+'('+eA+')과 '+GAN[pB.dayStem]+'('+eB+')으로 '+ep.label+'의 결이네. 서로 누르려는 기운이 있어 옥신각신 다툼이 잦은 대신, 그만큼 서로를 잊기 어려운 끌림이 있네.';
+  else love+='일간이 '+GAN[pA.dayStem]+'('+eA+')와 '+GAN[pB.dayStem]+'('+eB+')로 같은 기운일세. 말 한마디 없이도 표정을 읽고 속을 짐작하네. 다만 둘 다 고집이 세어 한 번 틀어지면 길게 가니 먼저 웃는 쪽이 이기게.';
+  if(sr.type==='hap') love+=' 천간에는 '+sr.label+'('+sr.el+')이 들어 둘의 마음이 한데 묶인 자리일세.';
+  if(relKey==='crush') love+=' 아직 마음을 다 내보이지 않아 서로 속을 재는 중일세. 오늘 같은 날 한 걸음 먼저 건네는 안부 한 마디가 끈을 잡게.';
+  else if(relKey==='biz') love+=' 정보다 신뢰가 먼저 서야 하는 사이니, 감정의 기복을 일과 돈에 끌고오지 말게. 잘될 때는 나누고 틀어질 때는 말보다 기록으로 푸는 것이 이 둘의 법이네.';
+  else love+=' 부부·연인으로 오래 가려면 서로의 다른 점을 고칠 대상이 아니라 읽을 대상으로 대해 주게.';
+
+  let money='<p>'+A+'의 재물은 <span class="lk-strong">'+mA+'('+EL[mA].han+')</span> 기운으로 들어오는 사주라 사주에 '+withIga(mA)+' '+pctMA+'% 서 있네. '+B+'는 '+GAN[pB.dayStem]+'('+eB+') 일간으로 재물이 <span class="lk-strong">'+mB+'('+EL[mB].han+')</span> 기운에서 열리고, '+withIga(mB)+' '+pctMB+'% 있구먼.</p>';
+  if(mA===mB) money+='<p>두 사람은 돈그릇의 기운이 같아 쓰는 방식도 닮았네. 함께 돈을 모으는 데는 잘 맞지만, 같이 흥청망청 쓰는 날이 문제일세. 공동 통장은 한 사람이 맡되 큰 지출은 둘이 마주 앉아 정하게.</p>';
+  else money+='<p>두 사람의 돈그릇이 서로 다른 기운에서 열리니, 얼굴을 맞대고 쓰는 방식도 갈릴 수 있네. 큰 지출은 미리 금액을 적어 두고 서로 확인하는 규칙 하나를 두게. 그 종이가 다툼의 절반을 막아 주네.</p>';
+  money+='<p>'+A+'의 재물 결 — '+MONEY_STYLE[eA]+'</p><p>'+B+'의 재물 결 — '+MONEY_STYLE[eB]+'</p>';
+  if(co.score>=70) money+='<p>현실의 호흡도 잘 맞는 사이여. 생활비를 반반으로 나누든 6대 4로 나누든 서로 부담을 크게 느끼지 않을 것이네. 다만 한 사람이 돈을 관리할 때는 다른 사람이 살림을 맡아 균형을 잡게.</p>';
+  else money+='<p>현실 살림에서는 한 사람이 기울면 다른 사람이 크게 지치기 쉬운 사이여. 좋아하는 마음만으로 통장을 맡기지 말고, 고정 지출은 한 사람이 정리하되 비상금은 각자 따로 두게.</p>';
+  if(pA.weak===pB.weak) money+='<p>두 사람 모두 '+pA.weak+' 기운이 모자라니, 투자나 큰 지출이 겹치는 달에는 서로의 망설임을 나무라지 말게. 둘 다 같은 자리에서 미끄러질 수 있으니 큰 결정은 반드시 하루 묵혀 두게.</p>';
+  if(relKey==='biz') money+='<p>동업이라면 수익 배분 비율과 각자의 역할은 시작 전에 종이에 적어 서명하게. 말로 한 약속은 달이 바뀌면 흐려지네.</p>';
+
+  const months=monthSegments({y:TODAY.y,m:TODAY.m,d:TODAY.d},12);
+  const warnA=months.filter(s=>isChung(s.branch,pA.dayBranch)||isHyeong(s.branch,pA.dayBranch));
+  const warnB=months.filter(s=>isChung(s.branch,pB.dayBranch)||isHyeong(s.branch,pB.dayBranch));
+  const warnList=months.filter(s=>warnA.indexOf(s)>=0||warnB.indexOf(s)>=0);
+  const goodList=months.filter(s=>warnList.indexOf(s)<0&&(isYukhap(s.branch,pA.dayBranch)||isYukhap(s.branch,pB.dayBranch)||isSamhap(s.branch,pA.dayBranch)||isSamhap(s.branch,pB.dayBranch)));
+  let warnHTML='<p>앞으로 열두 달 가운데 두 사람의 일지와 부딪히는 달은 <span class="lk-strong">'+warnList.length+'번</span>이네. 이 달에는 큰 결정과 큰 지출을 미루고 말끝을 다잡게.</p>';
+  if(warnList.length){
+    warnHTML+='<div class="mlist">'+warnList.slice(0,5).map(s=>{
+      const tags=[];
+      if(warnA.indexOf(s)>=0) tags.push(A+' 일주');
+      if(warnB.indexOf(s)>=0) tags.push(B+' 일주');
+      return '<div class="m-item"><b>'+segLabel(s)+'</b><span>'+segRange(s)+'</span><em>'+tags.join(' · ')+'와 부딪히는 달</em></div>';
+    }).join('')+'</div>';
+  }
+  if(goodList.length){
+    warnHTML+='<p>반대로 두 사람의 일지와 손을 잡는 달도 있네 — 이 달에 함께 여행을 떠나거나 자리를 옮기면 기운이 풀리네.</p>';
+    warnHTML+='<div class="mlist">'+goodList.slice(0,3).map(s=>{
+      const tags=[];
+      if(isYukhap(s.branch,pA.dayBranch)||isSamhap(s.branch,pA.dayBranch)) tags.push(A+' 일주');
+      if(isYukhap(s.branch,pB.dayBranch)||isSamhap(s.branch,pB.dayBranch)) tags.push(B+' 일주');
+      return '<div class="m-item good"><b>'+segLabel(s)+'</b><span>'+segRange(s)+'</span><em>'+tags.join(' · ')+'와 합하는 달</em></div>';
+    }).join('')+'</div>';
+  }
+
+  const clashA=ZODIAC[(pA.dayBranch+6)%12], clashB=ZODIAC[(pB.dayBranch+6)%12];
+  let presc='<p><span class="lk-strong">첫째, 다툼의 규칙.</span> 말이 날카로워졌다 싶으면 그 자리에서 결론을 내지 말게. "내일 아침에 다시 이야기하자"라는 말 한마디를 규칙으로 정해 두면, 조심해야 할 달도 절반은 무사히 넘기네.</p>'
+   +'<p><span class="lk-strong">둘째, 채워야 할 기운.</span> '+A+'는 '+pA.weak+'('+EL[pA.weak].han+') 기운이 '+pA.pct[pA.weak]+'%로 모자라고, '+B+'는 '+pB.weak+'('+EL[pB.weak].han+') 기운이 '+pB.pct[pB.weak]+'%로 모자라네. '+(pA.weak===pB.weak?'둘 다 같은 기운이 비어 있으니 '+EL[pA.weak].lack+'을 집 안에 함께 두게.':'서로의 빈자리가 다르니, '+EL[pA.weak].lack+'을 '+A+' 곁에, '+EL[pB.weak].lack+'을 '+B+' 곁에 두게.')+'</p>'
+   +'<p><span class="lk-strong">셋째, 피할 띠.</span> '+A+'의 일지와 정면으로 부딪히는 띠는 <span class="lk-strong">'+clashA+'띠</span>, '+B+'는 <span class="lk-strong">'+clashB+'띠</span>일세. 이 띠의 사람이 두 사람 사이에 중재자로 끼어들면 일이 오히려 꼬이니, 부탁은 두 사람끼리 직접 하게.</p>'
+   +'<p><span class="lk-strong">넷째, 한 달의 처방.</span> 한 달에 한 번, 두 사람이 함께 걸을 스무 분을 정해 두게. 그때는 돈 이야기, 집안 이야기, 일 이야기는 꺼내지 말게. 발걸음만 맞춰도 서로의 말투가 부드러워지네.</p>';
+
+  return '<div class="lk-sub">一 · 속궁합과 감정의 결</div><p>'+love+'</p>'
+   +'<div class="lk-sub">二 · 재물과 현실의 호흡</div>'+money
+   +'<div class="lk-sub">三 · 조심해야 할 달</div>'+warnHTML
+   +'<div class="lk-sub">四 · 묵암도사의 처방</div>'+presc;
+}
+function renderCompat(data){
+  const {pA,pB,co,relKey}=data;
+  const nmA=pA.input.name||'첫 사람', nmB=pB.input.name||'둘째 사람';
+  const nA=esc(nmA), nB=esc(nmB);
+  const stage=$('#stageCompat');
+  const gaugeOff=100-co.score;
+  const minis=[['천간',co.stemScore],['지지',co.branchScore],['오행',co.comp],['인연',co.bond]]
+    .map(m=>'<div class="mini-row"><span>'+m[0]+'</span><span class="mini-track"><span class="mini-fill" data-w="'+m[1]+'"></span></span><span>'+m[1]+'</span></div>').join('');
+  const duoRows=ELS.map(e=>{
+    const a=pA.pct[e], b=pB.pct[e];
+    return '<div class="duo-row"><span class="duo-el">'+e+'<i>'+EL[e].han+'</i></span><div class="duo-pair">'
+      +'<span class="duo-line"><span class="duo-track"><span class="duo-fill a" data-w="'+a+'"></span></span><b>'+a+'%</b></span>'
+      +'<span class="duo-line"><span class="duo-track"><span class="duo-fill b" data-w="'+b+'"></span></span><b>'+b+'%</b></span>'
+      +'</div></div>';
+  }).join('');
+  const dsr=co.dayStemRel, dbr=co.dayBranchRel;
+  const dayLink='<span>'+dsr.label+(dsr.el?'('+dsr.el+')':'')+'</span><span>'+dbr.label+'</span>';
+  const paidBody=compatDeepHTML(pA,pB,co,relKey,nmA,nmB);
+  const lock=lockCard('compat','💞 궁합 · 合','속궁합 · 감정의 결 · 재물 호흡 · 조심할 달과 처방',
+    '두 사람의 점수는 '+co.score+'점. 허나 <b>속정과 현실의 호흡</b>은 따로 보아야 하네. 앞의 반은 맛보기일세.',
+    paidBody,{target:'compat', price:'5,900원', btn:'5,900원으로 궁합 비기 열기', lh:'묵암도사의 궁합 비기', lp:'두 사람의 속정과 처방은 여기부터여.', lf:'한 번 열면 두 사람의 궁합 전체를 보게'});
+  const html='<div class="wrap">'
+   +'<div class="stage-head"><div>'
+   +'<div class="eyebrow"><span class="dot"></span>'+dateLabel(TODAY)+' '+weekdayKo(TODAY.y,TODAY.m,TODAY.d)+'요일 · 오늘은 '+TODAY.gz+'</div>'
+   +'<h2>두 사람의 궁합을 펼쳐 보았네</h2>'
+   +'<div class="who-line"><span><b>'+nA+'</b> · '+genderKo(pA.input.gender)+'자 · '+GAN[pA.dayStem]+ZHI[pA.dayBranch]+'일주 · '+pA.zodiac+'띠</span>'
+   +'<span>♥</span>'
+   +'<span><b>'+nB+'</b> · '+genderKo(pB.input.gender)+'자 · '+GAN[pB.dayStem]+ZHI[pB.dayBranch]+'일주 · '+pB.zodiac+'띠</span>'
+   +'<span>관계 · '+REL_LABEL[relKey]+'</span></div>'
+   +'</div><button class="ghost-btn" id="compatAgain">다른 궁합 보기</button></div>'
+
+   +'<div class="panel"><div class="panel-h"><span class="han">合</span><h3>궁합 점수</h3><span class="aside">'+REL_LABEL[relKey]+' · '+GAN[pA.dayStem]+ZHI[pA.dayBranch]+' / '+GAN[pB.dayStem]+ZHI[pB.dayBranch]+'</span></div>'
+   +'<div class="score-wrap"><div class="gauge-box">'
+   +'<svg class="gauge" viewBox="0 0 200 108" aria-hidden="true"><path d="M14 96 A86 86 0 0 1 186 96" fill="none" stroke="rgba(236,229,214,.10)" stroke-width="9" stroke-linecap="round"/>'
+   +'<path class="val" d="M14 96 A86 86 0 0 1 186 96" fill="none" stroke="#d24b33" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-off="'+gaugeOff+'"/></svg>'
+   +'<div class="gauge-num"><b>'+co.score+'</b><span>궁합 점수</span></div></div>'
+   +'<div class="score-side"><div class="mini">'+minis+'</div>'
+   +'<p style="margin-top:11px;font-size:12.5px;color:var(--muted)">'+compatGrade(co.score)+'</p></div></div>'
+   +'<p style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-2);font-size:13.8px;line-height:1.9;color:var(--ink-2)"><b style="font-family:var(--serif);color:var(--seal-deep);font-weight:600;margin-right:6px">묵암도사의 한 줄 —</b>'+compatOneLiner(co.score,relKey,nmA,nmB)+'</p>'
+   +'</div>'
+
+   +'<div class="grid2">'
+   +'<div class="panel"><div class="panel-h"><span class="han">日柱</span><h3>두 사람의 일주</h3><span class="aside">'+dsr.label+' · '+dbr.label+'</span></div>'
+   +'<div class="cd-wrap">'
+   +dayPillarHTML(pA,nmA)+'<div class="cd-link">'+dayLink+'</div>'+dayPillarHTML(pB,nmB)
+   +'</div>'
+   +'<div class="el-note">'+dayPillarStory(pA,pB,co,nmA,nmB)+'</div></div>'
+
+   +'<div class="panel"><div class="panel-h"><span class="han">五行</span><h3>오행 상호 보완</h3><span class="aside">보완도 '+co.comp+'%</span></div>'
+   +'<div class="duo-bars">'+duoRows+'</div>'
+   +'<div class="duo-legend"><span><i class="a"></i>'+nA+'</span><span><i class="b"></i>'+nB+'</span></div>'
+   +'<div class="el-note">'+complementNote(pA,pB,co,nmA,nmB)+'</div></div>'
+   +'</div>'
+
+   +'<div class="lock-divider"><span>여기서부터는 묵암도사의 궁합 비기 · 祕記</span></div>'
+   +'<div class="locks'+(unlockState.compat?' all-unlocked':'')+'" id="compatLockWrap">'+lock
+   +'<div class="unlocked-note">허허, 궁합 비기를 펼쳤네. 두 사람의 속정은 두 사람만 아는 것이니, 여기 적힌 말은 마음에 새겨 두고 밖으로는 조용히 다스리게.</div>'
+   +'</div>'
+   +'<p class="stage-fine">궁합은 두 사람을 하나로 묶는 끈이 아니라, 서로의 다른 결을 읽는 돋보기일세. 점수가 낮게 나왔다고 서운해 말게 — 다른 결을 아는 사이가 오히려 오래 가지, 이 도사의 말을 기억하게.</p>'
+   +'</div>';
+  stage.innerHTML=html;
+  stage.dataset.mode='compat';
+  requestAnimationFrame(()=>{
+    $$('.mini-fill',stage).forEach(el=>{el.style.width=el.dataset.w+'%';});
+    $$('.duo-fill',stage).forEach(el=>{el.style.width=el.dataset.w+'%';});
+    const g=$('.gauge .val',stage); if(g) g.style.strokeDashoffset=g.dataset.off;
+  });
+  const ag=$('#compatAgain');
+  if(ag) ag.addEventListener('click',()=>{
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(()=>$('#cAName').focus({preventScroll:true}),420);
+  });
+}
+
+/* ---------- 작명 ---------- */
+const SURNAMES={
+  김:{h:'金',s:8}, 이:{h:'李',s:7}, 박:{h:'朴',s:6}, 최:{h:'崔',s:11}, 정:{h:'鄭',s:19},
+  강:{h:'姜',s:9}, 조:{h:'趙',s:14}, 윤:{h:'尹',s:4}, 장:{h:'張',s:11}, 임:{h:'林',s:8}
+};
+const SURI_GOOD=[1,3,5,6,7,8,11,13,15,16,17,18,21,23,24,25,29,31,32,33,35,37,39,41,45,47,48,52,57,63,65,67,68,81];
+const SURI_DESC={
+  1:'태초의 수',3:'명예의 수',5:'복록의 수',6:'덕망의 수',7:'강성의 수',8:'근면의 수',11:'신흥의 수',13:'지혜의 수',
+  15:'복수의 수',16:'덕망의 수',17:'건창의 수',18:'발전의 수',21:'두령의 수',23:'융창의 수',24:'입신의 수',25:'안강의 수',
+  29:'지모의 수',31:'융창의 수',32:'요행의 수',33:'승천의 수',35:'평안의 수',37:'덕망의 수',39:'안락의 수',41:'대공의 수',
+  45:'순풍의 수',47:'개화의 수',48:'유덕의 수',52:'약진의 수',57:'노력의 수',63:'순수의 수',65:'장수의 수',67:'통달의 수',
+  68:'명예의 수',81:'환원의 수'
+};
+function suriOf(t){const good=SURI_GOOD.indexOf(t)>=0;return {good, txt:good?SURI_DESC[t]+' · 길수':'변화가 많은 수'};}
+const YS_PHRASE={
+  목:'나무가 뿌리내려 곧게 뻗듯 생기를 불어넣는 木 기운',
+  화:'불이 온기를 퍼뜨리듯 환하게 빛나게 하는 火 기운',
+  토:'흙이 만물을 품듯 든든하게 받쳐 주는 土 기운',
+  금:'쇠가 벼려져 결실을 맺듯 단단하게 다지는 金 기운',
+  수:'물이 흘러 모이듯 지혜와 유연함을 채워 주는 水 기운'
+};
+const AVOID_TEXT={
+  목:'木·林·松·柳처럼 木 기운이 드센 글자',
+  화:'火·日·心이 들어간 글자(炫·煥·熙·智 등)',
+  토:'土·山·宀이 겹치는 글자(圭·城·宇 등)',
+  금:'金·玉·刀가 들어간 글자(鉉·錫·瑞·珍 등)',
+  수:'水·雨가 들어간 글자(潤·海·河·雪 등)'
+};
+const NAME_DB={
+  male:{
+    목:[
+      {n:'동빈',h:'東彬',st:[8,11],m:['M','S'],d:'동녘에서 가장 먼저 빛이 드는 사람'},
+      {n:'재원',h:'梓源',st:[11,14],m:['T','S'],d:'깊이 뿌리내려 샘처럼 마르지 않는 사람'},
+      {n:'송현',h:'松炫',st:[8,9],m:['T','S'],d:'눈 속에서도 푸름을 지키는 소나무 같은 빛'},
+      {n:'동하',h:'東河',st:[8,9],m:['H','T'],d:'동녘으로 흐르는 큰 물처럼 넓고 유연한 사람'},
+      {n:'권우',h:'權祐',st:[22,10],m:['M','H'],d:'힘을 지니되 남을 돕는 데 쓰는 사람'},
+      {n:'근우',h:'根祐',st:[10,10],m:['H','M'],d:'깊이 뿌리내려 곁을 든든히 받치는 사람'},
+      {n:'송준',h:'松峻',st:[8,10],m:['H','M'],d:'높은 산 위 소나무처럼 꼿꼿한 사람'},
+      {n:'재윤',h:'梓潤',st:[11,16],m:['T','S'],d:'나무에 단비가 스며들 듯 윤택한 사람'}
+    ],
+    화:[
+      {n:'지성',h:'智星',st:[12,9],m:['T','M'],d:'지혜가 별처럼 빛나는 사람'},
+      {n:'명준',h:'明俊',st:[8,9],m:['S','T'],d:'환하게 밝고 빼어난 사람'},
+      {n:'시환',h:'時煥',st:[10,13],m:['T','S'],d:'때를 알며 환하게 빛나는 사람'},
+      {n:'현준',h:'炫俊',st:[9,9],m:['M','S'],d:'눈부시게 빛나며 뛰어난 사람'},
+      {n:'찬영',h:'燦映',st:[17,9],m:['T','S'],d:'빛이 겹겹이 비치는 사람'},
+      {n:'성민',h:'星珉',st:[9,10],m:['M','H'],d:'별처럼 맑고 옥처럼 단단한 사람'},
+      {n:'지오',h:'智昊',st:[12,8],m:['T','H'],d:'지혜로 하늘처럼 넓은 사람'},
+      {n:'환희',h:'煥熙',st:[13,13],m:['H','M'],d:'환하게 빛나고 화목한 사람'}
+    ],
+    토:[
+      {n:'성준',h:'城俊',st:[10,9],m:['M','H'],d:'성처럼 든든하고 뛰어난 사람'},
+      {n:'준우',h:'埈宇',st:[10,6],m:['M','S'],d:'높고 넓게 자리 잡는 사람'},
+      {n:'우빈',h:'宇彬',st:[6,11],m:['S','T'],d:'하늘처럼 넓고 빛나는 사람'},
+      {n:'지안',h:'智安',st:[12,6],m:['T','H'],d:'지혜롭고 평안한 사람'},
+      {n:'은성',h:'垠城',st:[9,10],m:['M','H'],d:'끝없이 넓고 성처럼 굳건한 사람'},
+      {n:'규민',h:'圭珉',st:[6,10],m:['T','S'],d:'홍옥처럼 맑고 반듯한 사람'},
+      {n:'하준',h:'河埈',st:[9,10],m:['S','M'],d:'물길 따라 높이 오르는 사람'},
+      {n:'우진',h:'宇珍',st:[6,10],m:['S','M'],d:'하늘처럼 넓고 보배로운 사람'}
+    ],
+    금:[
+      {n:'현석',h:'鉉錫',st:[13,16],m:['M','H'],d:'무쇠솥과 주석처럼 묵직하고 단단한 사람'},
+      {n:'진우',h:'珍宇',st:[10,6],m:['S','M'],d:'보배처럼 귀하고 하늘처럼 넓은 사람'},
+      {n:'서준',h:'瑞俊',st:[14,9],m:['T','M'],d:'상서롭고 뛰어난 사람'},
+      {n:'강민',h:'剛珉',st:[10,10],m:['M','H'],d:'굳세고 옥처럼 맑은 사람'},
+      {n:'유찬',h:'瑜璨',st:[14,18],m:['S','T'],d:'아름다운 옥이 빛나는 사람'},
+      {n:'진성',h:'珍成',st:[10,7],m:['T','H'],d:'보배처럼 귀하게 뜻을 이루는 사람'},
+      {n:'현성',h:'鉉成',st:[13,7],m:['M','T','S'],d:'묵직하게 빛나며 뜻을 이루는 사람'},
+      {n:'석현',h:'錫鉉',st:[16,13],m:['M','H'],d:'주석처럼 단단하고 빛나는 사람'}
+    ],
+    수:[
+      {n:'윤호',h:'潤浩',st:[16,11],m:['M','H'],d:'넓은 물처럼 윤택한 사람'},
+      {n:'하윤',h:'河潤',st:[9,16],m:['S','T'],d:'강물처럼 유연하고 맑은 사람'},
+      {n:'준수',h:'俊洙',st:[9,10],m:['T','M'],d:'빼어나고 물처럼 맑은 사람'},
+      {n:'해준',h:'海俊',st:[11,9],m:['M','S'],d:'바다처럼 넓고 뛰어난 사람'},
+      {n:'원준',h:'源俊',st:[14,9],m:['T','M'],d:'샘처럼 맑고 뛰어난 사람'},
+      {n:'윤성',h:'潤成',st:[16,7],m:['M','H'],d:'윤택하게 뜻을 이루는 사람'},
+      {n:'우빈',h:'雨彬',st:[8,11],m:['S','T'],d:'단비처럼 빛나는 사람'},
+      {n:'연우',h:'淵佑',st:[12,7],m:['S','T','H'],d:'깊은 연못처럼 고요히 남을 돕는 사람'}
+    ]
+  },
+  female:{
+    목:[
+      {n:'하림',h:'河林',st:[9,8],m:['H','S'],d:'강가의 숲처럼 맑고 푸른 사람'},
+      {n:'유빈',h:'柳彬',st:[9,11],m:['S','T'],d:'버들가지처럼 유연하고 빛나는 사람'},
+      {n:'송이',h:'松伊',st:[8,6],m:['H','M'],d:'소나무처럼 한결같이 곁을 지키는 사람'},
+      {n:'연수',h:'蓮秀',st:[15,7],m:['T','S'],d:'연꽃처럼 맑고 빼어난 지혜를 지닌 사람'},
+      {n:'하연',h:'河蓮',st:[9,15],m:['S','H'],d:'강물과 연꽃이 만난 자리처럼 고요하고 깊은 사람'},
+      {n:'도연',h:'桃蓮',st:[10,15],m:['H','M'],d:'복숭아꽃과 연꽃처럼 화사하면서 단정한 사람'},
+      {n:'동화',h:'桐花',st:[10,8],m:['M','T'],d:'오동나무 꽃처럼 귀하게 피어나는 사람'},
+      {n:'소림',h:'松林',st:[8,8],m:['H','T'],d:'소나무 숲처럼 푸르게 자라는 사람'}
+    ],
+    화:[
+      {n:'지안',h:'智安',st:[12,6],m:['T','H'],d:'지혜롭고 평안한 사람'},
+      {n:'소윤',h:'昭潤',st:[9,16],m:['S','M'],d:'밝게 빛나며 윤택한 사람'},
+      {n:'은하',h:'恩河',st:[10,9],m:['H','S'],d:'은혜가 강물처럼 깊은 사람'},
+      {n:'은지',h:'恩智',st:[10,12],m:['T','H'],d:'은혜와 지혜를 함께 지닌 사람'},
+      {n:'혜빈',h:'惠彬',st:[12,11],m:['T','M'],d:'은혜롭고 빛나는 사람'},
+      {n:'소희',h:'昭熙',st:[9,13],m:['S','T','M'],d:'밝고 환하게 빛나는 사람'},
+      {n:'희수',h:'熙秀',st:[13,7],m:['S','H'],d:'환하게 빛나며 빼어난 사람'},
+      {n:'민지',h:'旻智',st:[8,12],m:['T','S'],d:'가을 하늘처럼 맑고 지혜로운 사람'}
+    ],
+    토:[
+      {n:'유주',h:'宥宙',st:[9,8],m:['S','H','M'],d:'너그럽고 세상처럼 넓은 사람'},
+      {n:'유안',h:'宥安',st:[9,6],m:['H','T'],d:'너그럽고 평안한 사람'},
+      {n:'규빈',h:'圭彬',st:[6,11],m:['T','S','M'],d:'홍옥처럼 반듯하고 빛나는 사람'},
+      {n:'소안',h:'昭安',st:[9,6],m:['S','T'],d:'밝고 평안한 사람'},
+      {n:'은서',h:'垠瑞',st:[9,14],m:['H','S','M'],d:'끝없이 넓은 땅에 상서로움이 깃든 사람'},
+      {n:'유하',h:'宥河',st:[9,9],m:['S','H'],d:'너그러운 마음이 강물처럼 흐르는 사람'},
+      {n:'규하',h:'圭河',st:[6,9],m:['T','S','M'],d:'반듯함과 유연함을 함께 지닌 사람'},
+      {n:'하은',h:'河垠',st:[9,9],m:['H','T'],d:'강물과 넓은 들처럼 깊고 너그러운 사람'}
+    ],
+    금:[
+      {n:'서현',h:'瑞鉉',st:[14,13],m:['S','T','M'],d:'상서롭게 빛나는 사람'},
+      {n:'진주',h:'珍珠',st:[10,11],m:['S','H','M'],d:'보배로운 진주 같은 사람'},
+      {n:'은서',h:'銀瑞',st:[14,14],m:['S','M'],d:'은빛처럼 맑고 상서로운 사람'},
+      {n:'유진',h:'瑜珍',st:[14,10],m:['T','S'],d:'아름다운 옥처럼 귀한 사람'},
+      {n:'서윤',h:'瑞潤',st:[14,16],m:['S','M'],d:'상서롭고 윤택한 사람'},
+      {n:'지현',h:'智鉉',st:[12,13],m:['T','S'],d:'지혜롭고 빛나는 사람'},
+      {n:'유현',h:'瑜鉉',st:[14,13],m:['S','T','H'],d:'옥처럼 고요하고 빛나는 사람'},
+      {n:'민서',h:'珉瑞',st:[10,14],m:['T','H'],d:'옥처럼 맑고 상서로운 사람'}
+    ],
+    수:[
+      {n:'윤서',h:'潤瑞',st:[16,14],m:['S','T','M'],d:'윤택하고 상서로운 사람'},
+      {n:'수연',h:'洙蓮',st:[10,15],m:['S','T'],d:'물가 연꽃처럼 맑고 빼어난 사람'},
+      {n:'은수',h:'恩洙',st:[10,10],m:['H','S'],d:'은혜가 물처럼 흐르는 사람'},
+      {n:'유하',h:'柳河',st:[9,9],m:['S','H'],d:'버들가지와 강물처럼 유연한 사람'},
+      {n:'서하',h:'瑞河',st:[14,9],m:['S','M'],d:'상서로운 강물처럼 맑은 사람'},
+      {n:'설윤',h:'雪潤',st:[11,16],m:['S','T','M'],d:'눈처럼 맑고 윤택한 사람'},
+      {n:'연수',h:'淵秀',st:[12,7],m:['S','T','M'],d:'깊은 물가에 피어난 듯 빼어난 사람'},
+      {n:'윤하',h:'潤河',st:[16,9],m:['S','H','M'],d:'윤택한 강물처럼 깊고 유연한 사람'}
+    ]
+  }
+};
+function phonNote(surname,name){
+  const last=name[name.length-1], first=name[0];
+  const cLast=last.charCodeAt(0)-0xAC00, cFirst=first.charCodeAt(0)-0xAC00;
+  const lastClosed=(cLast>=0&&(cLast%28)!==0);
+  const firstClosed=(cFirst>=0&&(cFirst%28)!==0);
+  let t="'"+surname+name+"'을 소리 내어 불러 보게. ";
+  t+=lastClosed?"끝 글자 '"+last+"'에 받침이 있어 소리가 단단하게 닫히니, 이름에 힘과 그릇이 생기네.":"끝 글자 '"+last+"'에 받침이 없어 소리가 열려 있으니, 부를 때 공기가 부드럽게 이어지네.";
+  t+=' '+(firstClosed?"첫 글자 '"+first+"'에 받침이 있어 성과 이름 사이에 한 번 끊어 주는 리듬이 생기네.":"첫 글자 '"+first+"'에 받침이 없어 성과 이름 사이가 막힘없이 흐르네.");
+  return t;
+}
+function nameWhyText(n,nd){
+  const y=nd.yongsin;
+  const pct=nd.p.pct[y];
+  const moodTxt=MOOD_LABEL[nd.mood];
+  return '이 사주는 '+y+'('+EL[y].han+') 기운이 '+pct+'%뿐이라 이름으로 그 빈자리를 채워야 하네. '+n.h+'는 '+YS_PHRASE[y]+' 글자일세. "'+esc(n.d)+'"라는 뜻이 그 결을 살려 주고, 바라는 기운 \''+moodTxt+'\'에도 맞아 추천선에 올렸네.';
+}
+function computeNaming(inp){
+  const p=buildProfile({name:inp.surname+'아이',gender:inp.gender,solar:inp.solar,hour:inp.hour,cal:inp.cal,entered:inp.entered});
+  const sorted=[...ELS].sort((a,b)=>p.pct[b]-p.pct[a]);
+  const dayEl=GAN_EL[p.dayStem];
+  let yongsin=sorted[4];
+  if(p.pct[dayEl]<=p.pct[yongsin]+3) yongsin=dayEl;
+  const pool=NAME_DB[inp.gender][yongsin];
+  const seed=hash([inp.surname,inp.gender,inp.solar.y,inp.solar.m,inp.solar.d,inp.hour,inp.mood].join('|'));
+  const sinfo=SURNAMES[inp.surname]||null;
+  const suriUse=sinfo?sinfo.s:0;
+  const ranked=pool.map(n=>{
+    const total=suriUse+n.st[0]+n.st[1];
+    const suri=suriOf(total);
+    const moodHit=n.m.indexOf(inp.mood)>=0?1:0;
+    return {n:n.n,h:n.h,st:n.st,m:n.m,d:n.d,total,suri,moodHit,ord:hash(seed+'|'+n.n)};
+  }).sort((a,b)=>((b.moodHit*2+(b.suri.good?1:0))-(a.moodHit*2+(a.suri.good?1:0)))||(a.ord-b.ord));
+  const names=ranked.slice(0,5);
+  return {p,yongsin,dayEl,mood:inp.mood,names,surname:inp.surname,gender:inp.gender,sinfo};
+}
+function nameCardHTML(n,idx,nd){
+  const {surname,sinfo}=nd;
+  const full=surname+n.n;
+  const han=(sinfo?sinfo.h:'')+n.h;
+  const nameStroke=n.st[0]+n.st[1];
+  const total=sinfo?(sinfo.s+nameStroke):nameStroke;
+  const suri=suriOf(total);
+  const rank=['一','二','三','四','五'][idx];
+  const why=nameWhyText(n,nd);
+  return '<div class="name-item">'
+   +'<div class="ni-head"><span class="ni-rank">第'+rank+'</span><div><span class="ni-name">'+esc(full)+'</span><span class="ni-han">'+han+'</span></div></div>'
+   +'<p class="ni-mean">'+esc(n.d)+'</p>'
+   +'<div class="ni-meta"><span><b>총획</b>'+(sinfo?'성 포함 '+total+'획 (이름 '+nameStroke+'획)':'이름 두 글자 '+nameStroke+'획')+' · '+suri.txt+'</span>'
+   +'<span><b>음운</b>'+esc(phonNote(surname,n.n))+'</span></div>'
+   +'<p class="ni-why"><b>사주 보완 —</b>'+why+'</p>'
+   +'</div>';
+}
+function renderNaming(nd){
+  const {p,yongsin,names,mood,surname,sinfo}=nd;
+  const stage=$('#stageNaming');
+  const fullFirst=surname+names[0].n;
+  const firstHan=(sinfo?sinfo.h:'')+names[0].h;
+  const moodTxt=MOOD_LABEL[mood];
+  const plist=[
+    ['년주',p.yStem,p.yBranch,'그 해의 기운'],
+    ['월주',p.mStem,p.mBranch,'그 달의 기운'],
+    ['일주',p.dayStem,p.dayBranch,'아이 자신'],
+    p.hasHour?['시주',p.hStem,p.hBranch,'그 시각의 기운']:['시주',null,null,'모르는 자리']
+  ];
+  const pillars=plist.map((x,i)=>{
+    const known=x[1]!==null;
+    return '<div class="pillar'+(i===2?' day':'')+(known?'':' empty')+'">'
+      +'<div class="plabel">'+x[0]+'</div>'
+      +'<div class="han">'+(known?'<span class="hg">'+GAN_H[x[1]]+'</span><span class="hz">'+ZHI_H[x[2]]+'</span>':'<span class="hg">—</span><span class="hz">—</span>')+'</div>'
+      +'<div class="pmeta">'+(known?GAN[x[1]]+ZHI[x[2]]+' · '+GAN_EL[x[1]]+ZHI_EL[x[2]]:x[3])+'</div>'
+      +'</div>';
+  }).join('');
+  const bars=ELS.map(e=>{
+    const pct=p.pct[e];
+    const hot=e===p.strong?' hot':'';
+    return '<div class="bar-row"><span class="bar-name">'+e+'<i>'+EL[e].han+'</i></span>'
+      +'<span class="track"><span class="fill'+hot+'" data-w="'+pct+'"></span></span>'
+      +'<span class="bar-val">'+pct+'%</span></div>';
+  }).join('');
+  const hourLabel=p.hasHour?'태어난 시각 '+ZHI[p.hBranch]+'시':'태어난 시각 모름';
+  const yongTxt='사주 여덟 글자 가운데 '+yongsin+'('+EL[yongsin].han+') 기운이 '+p.pct[yongsin]+'%뿐이니, 이 아이에게는 '+yongsin+' 기운을 이름으로 불어넣어 주어야 하네. 가장 센 '+p.strong+' 기운('+p.pct[p.strong]+'%)이 자칫 치우치기 쉬운 그릇이라, '+EL[yongsin].lack+' 같은 것을 곁에 두고 '+EL[yongsin].help+'. 자네가 바라는 \''+moodTxt+'\'의 기운에 맞춰, 글자의 뜻과 울림을 그쪽으로 기울여 다섯 이름을 골랐구먼.';
+  const detailCards=names.map((n,i)=>nameCardHTML(n,i,nd)).join('');
+  const goodCount=names.filter(n=>suriOf(sinfo?(sinfo.s+n.st[0]+n.st[1]):(n.st[0]+n.st[1])).good).length;
+  const avoidHTML='<p>이 사주는 <span class="lk-strong">'+p.strong+' 기운이 '+p.pct[p.strong]+'%</span>로 넘치니, '+AVOID_TEXT[p.strong]+'은 이름에 넣지 말게. 넘치는 기운을 이름으로 또 더하면 아이가 제 기운에 눌려 답답해하네.</p>'
+   +'<p>또 성과 이름 첫소리가 같은 글자(김김·이이처럼)와, 뜻이 어두운 한자(死·病·苦 계열)는 피하게. 끝 글자에 받침이 무거운 글자(협·덕·복처럼 끝이 막히는 소리)는 성과 이어질 때 부르기 어려우니 한 번 소리 내어 불러 보고 정하게.</p>';
+  const summaryHTML='<p>자네 아이는 '+p.zodiac+'띠 해 '+GAN[p.dayStem]+'('+EL[GAN_EL[p.dayStem]].han+') 일간으로 태어났네. 오행은 '+withIga(p.strong)+' 세고 '+withIga(yongsin)+' 모자라니, 이름의 기둥을 '+yongsin+'에 세웠구먼. 바라는 기운 \''+moodTxt+'\'에 맞춰 다섯 이름을 골랐고, 그중 '+goodCount+'선은 성씨 획수까지 합친 수리도 길하게 서 있네.</p>'
+   +'<p>다만 이름이 아이의 길을 다 정하는 것은 아니일세. 이름은 부르는 사람의 소리가 먼저 만들어 주는 것이니, 다섯 중 가장 입에 붙고 마음이 가는 것을 골라 매일 다정하게 불러 주게. 그 소리가 이 아이의 평생 기운이 되네.</p>'
+   +'<p style="text-align:right;font-family:var(--serif);color:var(--gold);letter-spacing:.06em">— 담양 대숲, 묵암도사</p>';
+  const lockedBody='<p>'+esc(surname)+' 씨 가문에 '+p.zodiac+'띠 해에 태어난 아이, 사주는 '+withIga(p.strong)+' '+p.pct[p.strong]+'%, '+withIga(yongsin)+' '+p.pct[yongsin]+'%일세. 아래 다섯 이름은 모두 '+yongsin+' 기운을 불어넣고 \''+moodTxt+'\'의 울림을 살려 골랐네.</p>'
+   +'<div class="lk-sub">一 · 추천 이름 다섯 선 — 상세 풀이</div>'+detailCards
+   +'<div class="name-avoid"><div class="lk-sub">二 · 피해야 할 글자</div>'+avoidHTML+'</div>'
+   +'<div class="name-summary"><div class="lk-sub">三 · 묵암도사의 작명서 총평</div>'+summaryHTML+'</div>';
+  const lock=lockCard('namingFull','名 작명 · 命名書','추천 이름 다섯 선과 작명서 전체',
+    '이 아이에게 맞는 이름이 다섯 있네. 다만 <b>첫 이름의 속뜻과 나머지 네 선</b>은 작명서에 담아 두었구먼.',
+    lockedBody,{target:'naming', price:'50,000원', btn:'50,000원으로 작명서 전체 열기', lh:'묵암도사의 작명서', lp:'다섯 이름의 상세 풀이와 작명서 총평은 여기부터여.', lf:'한 번 열면 작명서 전체를 보게'});
+  const html='<div class="wrap">'
+   +'<div class="stage-head"><div>'
+   +'<div class="eyebrow"><span class="dot"></span>'+dateLabel(TODAY)+' '+weekdayKo(TODAY.y,TODAY.m,TODAY.d)+'요일 · 오늘은 '+TODAY.gz+'</div>'
+   +'<h2>아이의 이름을 지어 보았네</h2>'
+   +'<div class="who-line"><span>성씨 <b>'+esc(surname)+'</b></span>'
+   +'<span>'+genderKo(nd.gender)+'아이</span>'
+   +'<span>'+birthLabel(p)+'</span>'
+   +'<span>'+hourLabel+'</span>'
+   +'<span>바라는 기운 · <b>'+moodTxt+'</b></span></div>'
+   +'</div><button class="ghost-btn" id="namingAgain">다른 이름 보기</button></div>'
+
+   +'<div class="panel"><div class="panel-h"><span class="han">四柱</span><h3>아이의 사주 여덟 글자</h3><span class="aside">'+GAN[p.dayStem]+ZHI[p.dayBranch]+'일 · '+p.zodiac+'띠</span></div>'
+   +'<div class="pillars" style="margin-bottom:16px">'+pillars+'</div>'
+   +'<div class="panel-h"><span class="han">五行</span><h3>오행 분포</h3><span class="aside">'+p.strong+' '+p.pct[p.strong]+'% · '+yongsin+' '+p.pct[yongsin]+'%</span></div>'
+   +'<div class="bars">'+bars+'</div>'
+   +'<div class="el-note"><b>'+p.strong+' 기운 '+p.pct[p.strong]+'%</b>로 가장 세고, <b>'+yongsin+' 기운은 '+p.pct[yongsin]+'%</b>로 메말랐네. '+(p.hasHour?'여덟 글자':'여섯 글자(시주 모름)')+'로 본 분포일세.</div></div>'
+
+   +'<div class="panel" style="margin-top:12px"><div class="panel-h"><span class="han">用神</span><h3>이 사주에 채워야 할 기운</h3><span class="aside">보완 오행 · '+yongsin+'</span></div>'
+   +'<div class="ys-box"><div class="ys-badge"><span class="ys-han">'+EL[yongsin].han+'</span><span class="ys-ko">'+yongsin+' 기운</span></div><p>'+yongTxt+'</p></div></div>'
+
+   +'<div class="panel" style="margin-top:12px"><div class="panel-h"><span class="han">第一</span><h3>묵암도사의 첫 추천</h3><span class="aside">다섯 선 중 첫째</span></div>'
+   +'<div class="name-teaser"><div class="nt-kicker">묵암도사의 第一 추천</div><div class="nt-name">'+esc(fullFirst)+'</div><div class="nt-han">'+firstHan+'</div><div class="nt-mean">'+esc(names[0].d)+'</div><p class="nt-note">1번의 자세한 사주 보완 풀이와 나머지 네 이름은 아래 작명서에 있네.</p></div></div>'
+
+   +'<div class="lock-divider"><span>여기서부터는 묵암도사의 작명서 · 命名書</span></div>'
+   +'<div class="locks'+(unlockState.naming?' all-unlocked':'')+'" id="namingLockWrap">'+lock
+   +'<div class="unlocked-note">허허, 작명서를 펼쳤네. 이름은 불러 주는 소리가 먼저 아이를 빚는 법이라네. 다섯 중 입에 가장 붙는 이름을 골라 매일 다정하게 불러 주게.</div>'
+   +'</div>'
+   +'<p class="stage-fine">이름은 한평생 불려지는 첫 옷일세. 뜻이 좋아도 입에 안 붙으면 아이가 소리를 숨기게 되니, 다섯 이름을 세 번씩 소리 내어 불러 보고 가장 마음이 놓이는 것을 고르게.</p>'
+   +'</div>';
+  stage.innerHTML=html;
+  stage.dataset.mode='naming';
+  requestAnimationFrame(()=>{
+    $$('.fill',stage).forEach(el=>{el.style.width=el.dataset.w+'%';});
+  });
+  const ag=$('#namingAgain');
+  if(ag) ag.addEventListener('click',()=>{
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(()=>$('#nmSurname').focus({preventScroll:true}),420);
+  });
+}
+
+/* ---------- 궁합·작명 폼 ---------- */
+function fillDaysFor(dSel,y,m,keep){
+  const dim=new Date(Date.UTC(y,m,0)).getUTCDate();
+  let html='';
+  for(let d=1;d<=dim;d++) html+='<option value="'+d+'"'+(d===keep?' selected':'')+'>'+d+'일</option>';
+  dSel.innerHTML=html;
+}
+function setupBirthGroup(prefix,defY,defM,defD){
+  const ySel=$('#'+prefix+'Year'), mSel=$('#'+prefix+'Month'), dSel=$('#'+prefix+'Day'), hSel=$('#'+prefix+'Hour');
+  let html='';
+  for(let y=TODAY.y;y>=1930;y--) html+='<option value="'+y+'"'+(y===defY?' selected':'')+'>'+y+'년</option>';
+  ySel.innerHTML=html;
+  html='';
+  for(let m=1;m<=12;m++) html+='<option value="'+m+'"'+(m===defM?' selected':'')+'>'+m+'월</option>';
+  mSel.innerHTML=html;
+  fillDaysFor(dSel,defY,defM,defD);
+  html='';
+  HOURS.forEach(h=>{html+='<option value="'+h[0]+'">'+h[1]+'</option>';});
+  hSel.innerHTML=html;
+  const refresh=()=>fillDaysFor(dSel,+ySel.value,+mSel.value,+dSel.value);
+  ySel.addEventListener('change',refresh);
+  mSel.addEventListener('change',refresh);
+}
+function initChips(container){
+  $$('#'+container+' .chip').forEach(c=>{
+    c.addEventListener('click',()=>{$$('#'+container+' .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');});
+  });
+}
+function checkedVal(name,fallback){return ($$('input[name="'+name+'"]').find(i=>i.checked)||{}).value||fallback;}
+function readBirth(prefix,calName,err){
+  const cal=checkedVal(calName,'solar');
+  const y=+$('#'+prefix+'Year').value, m=+$('#'+prefix+'Month').value, d=+$('#'+prefix+'Day').value;
+  const hourRaw=$('#'+prefix+'Hour').value;
+  const hour=hourRaw==='unknown'?-1:+hourRaw;
+  if(cal==='lunar'){
+    if(y<1900||y>2050){err('음력은 1900년부터 2050년까지 볼 수 있네.');return null;}
+    if(d>lunarMonthDays(y,m)){err('음력 '+y+'년 '+m+'월에는 '+d+'일이 없구먼. 다시 보게.');return null;}
+  }
+  const solar=cal==='lunar'?lunarToSolar(y,m,d):{y,m,d};
+  if(Date.UTC(solar.y,solar.m-1,solar.d)>Date.UTC(TODAY.y,TODAY.m-1,TODAY.d)){err('아직 오지 않은 날일세. 태어난 날을 다시 보게.');return null;}
+  if(solar.y<1900){err('1900년 이후로만 볼 수 있네.');return null;}
+  return {cal,solar,hour,entered:{y,m,d}};
+}
+function initCompatForm(){
+  setupBirthGroup('cA',1995,11,10);
+  setupBirthGroup('cB',1996,5,20);
+  ['cAGenderChips','cBGenderChips','cACalChips','cBCalChips','cRelChips'].forEach(initChips);
+  $('#compatForm').addEventListener('submit',e=>{e.preventDefault();submitCompat();});
+}
+function initNamingForm(){
+  setupBirthGroup('nm',1995,11,10);
+  ['nmGenderChips','nmCalChips','nmMoodChips'].forEach(initChips);
+  const sel=$('#nmSurname');
+  sel.addEventListener('change',()=>{
+    const f=$('#nmSurnameCustomField');
+    if(sel.value==='__custom'){f.style.display='';$('#nmSurnameCustom').focus({preventScroll:true});}
+    else f.style.display='none';
+  });
+  $('#namingForm').addEventListener('submit',e=>{e.preventDefault();submitNaming();});
+}
+function submitCompat(){
+  const errEl=$('#compatErr'); errEl.classList.remove('on');
+  const show=t=>{errEl.textContent=t;errEl.classList.add('on');};
+  const aB=readBirth('cA','cACal',show); if(!aB) return;
+  const bB=readBirth('cB','cBCal',show); if(!bB) return;
+  const relKey=checkedVal('cRel','couple');
+  const aName=$('#cAName').value.trim(), bName=$('#cBName').value.trim();
+  const aGender=checkedVal('cAGender','male'), bGender=checkedVal('cBGender','male');
+  const pA=buildProfile({name:aName,gender:aGender,solar:aB.solar,hour:aB.hour,cal:aB.cal,entered:aB.entered});
+  const pB=buildProfile({name:bName,gender:bGender,solar:bB.solar,hour:bB.hour,cal:bB.cal,entered:bB.entered});
+  const co=computeCompat(pA,pB,relKey);
+  compatData={pA,pB,co,relKey};
+  hasCompatResult=true;
+  renderCompat(compatData);
+  const stage=$('#stageCompat'); stage.classList.add('on');
+  const top=stage.getBoundingClientRect().top+window.scrollY-76;
+  window.scrollTo({top:top,behavior:'smooth'});
+}
+function submitNaming(){
+  const errEl=$('#namingErr'); errEl.classList.remove('on');
+  const show=t=>{errEl.textContent=t;errEl.classList.add('on');};
+  let surname=$('#nmSurname').value;
+  if(surname==='__custom'){
+    surname=$('#nmSurnameCustom').value.trim();
+    if(!surname){show('성씨를 한 글자 적어 주게.');return;}
+  }
+  const bB=readBirth('nm','nmCal',show); if(!bB) return;
+  const gender=checkedVal('nmGender','male');
+  const mood=checkedVal('nmMood','T');
+  const nd=computeNaming({surname,gender,mood,solar:bB.solar,hour:bB.hour,cal:bB.cal,entered:bB.entered});
+  namingData=nd;
+  hasNamingResult=true;
+  renderNaming(nd);
+  const stage=$('#stageNaming'); stage.classList.add('on');
+  const top=stage.getBoundingClientRect().top+window.scrollY-76;
+  window.scrollTo({top:top,behavior:'smooth'});
 }
 
 /* ---------- 시작 ---------- */
@@ -1687,6 +2651,8 @@ initForm();
 initModal();
 initSticks();
 initZodiac();
+initCompatForm();
+initNamingForm();
 
 </script>
 </body>
