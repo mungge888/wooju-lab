@@ -2028,6 +2028,8 @@ function pillarsOf(p){
 function moneyElOf(p){return {목:'토',화:'금',토:'수',금:'목',수:'화'}[GAN_EL[p.dayStem]];}
 function withIga(w){const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&(c%28)!==0)?'이':'가');}
 function withGwa(w){const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&(c%28)!==0)?'과':'와');}
+function withEulReul(w){const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&(c%28)!==0)?'을':'를');}
+function withNeun(w){const c=w.charCodeAt(w.length-1)-0xAC00;return w+((c>=0&&(c%28)!==0)?'은':'는');}
 function complementScore(pa,pb){
   let fill=0;
   for(const e of ELS){
@@ -2125,13 +2127,13 @@ function complementNote(pA,pB,co,nmA,nmB){
   const A=esc(nmA), B=esc(nmB);
   const wA=pA.weak, wB=pB.weak;
   let t='';
-  if(pB.pct[wA]>=22) t+=B+'의 사주에 '+wA+' 기운이 '+pB.pct[wA]+'%로 넉넉해 '+A+'의 모자란 '+wA+'을 채워 주네. ';
+  if(pB.pct[wA]>=22) t+=B+'의 사주에 '+wA+' 기운이 '+pB.pct[wA]+'%로 넉넉해 '+A+'의 모자란 '+withEulReul(wA)+' 채워 주네. ';
   else if(pB.pct[wA]<12) t+=B+'도 '+wA+' 기운이 '+pB.pct[wA]+'%뿐이라 '+A+'의 빈자리를 다 채워 주지는 못하네. ';
   else t+=B+'의 '+wA+' 기운은 '+pB.pct[wA]+'%로 무난해 '+A+'의 빈자리를 반쯤 채워 주네. ';
   if(pA.pct[wB]>=22) t+=A+'의 '+wB+' 기운('+pA.pct[wB]+'%)이 '+B+'의 모자란 자리를 채워 주네. ';
   else if(pA.pct[wB]<12) t+=A+'도 '+wB+' 기운이 '+pA.pct[wB]+'%뿐이라 '+B+'의 빈자리도 채워 주지 못하네. ';
   else t+=A+'의 '+wB+' 기운은 '+pA.pct[wB]+'%로 '+B+'의 빈자리를 반쯤 채워 주네. ';
-  if(wA===wB) t+='두 사람 모두 '+wA+' 기운이 모자라니, '+EL[wA].lack+'을 함께 곁에 두는 것이 좋겠네.';
+  if(wA===wB) t+='두 사람 모두 '+wA+' 기운이 모자라니, '+withEulReul(EL[wA].lack)+' 함께 곁에 두는 것이 좋겠네.';
   else t+='부족한 기운이 서로 달라 둘이 있으면 빈자리를 맞물려 채울 수 있는 사이여.';
   return t;
 }
@@ -2157,7 +2159,7 @@ function compatDeepHTML(pA,pB,co,relKey,nmA,nmB){
   else if(relKey==='biz') love+=' 정보다 신뢰가 먼저 서야 하는 사이니, 감정의 기복을 일과 돈에 끌고오지 말게. 잘될 때는 나누고 틀어질 때는 말보다 기록으로 푸는 것이 이 둘의 법이네.';
   else love+=' 부부·연인으로 오래 가려면 서로의 다른 점을 고칠 대상이 아니라 읽을 대상으로 대해 주게.';
 
-  let money='<p>'+A+'의 재물은 <span class="lk-strong">'+mA+'('+EL[mA].han+')</span> 기운으로 들어오는 사주라 사주에 '+withIga(mA)+' '+pctMA+'% 서 있네. '+B+'는 '+GAN[pB.dayStem]+'('+eB+') 일간으로 재물이 <span class="lk-strong">'+mB+'('+EL[mB].han+')</span> 기운에서 열리고, '+withIga(mB)+' '+pctMB+'% 있구먼.</p>';
+  let money='<p>'+A+'의 재물은 <span class="lk-strong">'+mA+'('+EL[mA].han+')</span> 기운으로 들어오는 사주라 사주에 '+withIga(mA)+' '+pctMA+'% 서 있네. '+withNeun(B)+' '+GAN[pB.dayStem]+'('+eB+') 일간으로 재물이 <span class="lk-strong">'+mB+'('+EL[mB].han+')</span> 기운에서 열리고, '+withIga(mB)+' '+pctMB+'% 있구먼.</p>';
   if(mA===mB) money+='<p>두 사람은 돈그릇의 기운이 같아 쓰는 방식도 닮았네. 함께 돈을 모으는 데는 잘 맞지만, 같이 흥청망청 쓰는 날이 문제일세. 공동 통장은 한 사람이 맡되 큰 지출은 둘이 마주 앉아 정하게.</p>';
   else money+='<p>두 사람의 돈그릇이 서로 다른 기운에서 열리니, 얼굴을 맞대고 쓰는 방식도 갈릴 수 있네. 큰 지출은 미리 금액을 적어 두고 서로 확인하는 규칙 하나를 두게. 그 종이가 다툼의 절반을 막아 주네.</p>';
   money+='<p>'+A+'의 재물 결 — '+MONEY_STYLE[eA]+'</p><p>'+B+'의 재물 결 — '+MONEY_STYLE[eB]+'</p>';
@@ -2192,8 +2194,8 @@ function compatDeepHTML(pA,pB,co,relKey,nmA,nmB){
 
   const clashA=ZODIAC[(pA.dayBranch+6)%12], clashB=ZODIAC[(pB.dayBranch+6)%12];
   let presc='<p><span class="lk-strong">첫째, 다툼의 규칙.</span> 말이 날카로워졌다 싶으면 그 자리에서 결론을 내지 말게. "내일 아침에 다시 이야기하자"라는 말 한마디를 규칙으로 정해 두면, 조심해야 할 달도 절반은 무사히 넘기네.</p>'
-   +'<p><span class="lk-strong">둘째, 채워야 할 기운.</span> '+A+'는 '+pA.weak+'('+EL[pA.weak].han+') 기운이 '+pA.pct[pA.weak]+'%로 모자라고, '+B+'는 '+pB.weak+'('+EL[pB.weak].han+') 기운이 '+pB.pct[pB.weak]+'%로 모자라네. '+(pA.weak===pB.weak?'둘 다 같은 기운이 비어 있으니 '+EL[pA.weak].lack+'을 집 안에 함께 두게.':'서로의 빈자리가 다르니, '+EL[pA.weak].lack+'을 '+A+' 곁에, '+EL[pB.weak].lack+'을 '+B+' 곁에 두게.')+'</p>'
-   +'<p><span class="lk-strong">셋째, 피할 띠.</span> '+A+'의 일지와 정면으로 부딪히는 띠는 <span class="lk-strong">'+clashA+'띠</span>, '+B+'는 <span class="lk-strong">'+clashB+'띠</span>일세. 이 띠의 사람이 두 사람 사이에 중재자로 끼어들면 일이 오히려 꼬이니, 부탁은 두 사람끼리 직접 하게.</p>'
+   +'<p><span class="lk-strong">둘째, 채워야 할 기운.</span> '+withNeun(A)+' '+pA.weak+'('+EL[pA.weak].han+') 기운이 '+pA.pct[pA.weak]+'%로 모자라고, '+withNeun(B)+' '+pB.weak+'('+EL[pB.weak].han+') 기운이 '+pB.pct[pB.weak]+'%로 모자라네. '+(pA.weak===pB.weak?'둘 다 같은 기운이 비어 있으니 '+withEulReul(EL[pA.weak].lack)+' 집 안에 함께 두게.':'서로의 빈자리가 다르니, '+withEulReul(EL[pA.weak].lack)+' '+A+' 곁에, '+withEulReul(EL[pB.weak].lack)+' '+B+' 곁에 두게.')+'</p>'
+   +'<p><span class="lk-strong">셋째, 피할 띠.</span> '+A+'의 일지와 정면으로 부딪히는 띠는 <span class="lk-strong">'+clashA+'띠</span>, '+withNeun(B)+' <span class="lk-strong">'+clashB+'띠</span>일세. 이 띠의 사람이 두 사람 사이에 중재자로 끼어들면 일이 오히려 꼬이니, 부탁은 두 사람끼리 직접 하게.</p>'
    +'<p><span class="lk-strong">넷째, 한 달의 처방.</span> 한 달에 한 번, 두 사람이 함께 걸을 스무 분을 정해 두게. 그때는 돈 이야기, 집안 이야기, 일 이야기는 꺼내지 말게. 발걸음만 맞춰도 서로의 말투가 부드러워지네.</p>';
 
   return '<div class="lk-sub">一 · 속궁합과 감정의 결</div><p>'+love+'</p>'
@@ -2492,7 +2494,7 @@ function renderNaming(nd){
   const yongTxt='사주 여덟 글자 가운데 '+yongsin+'('+EL[yongsin].han+') 기운이 '+p.pct[yongsin]+'%뿐이니, 이 아이에게는 '+yongsin+' 기운을 이름으로 불어넣어 주어야 하네. 가장 센 '+p.strong+' 기운('+p.pct[p.strong]+'%)이 자칫 치우치기 쉬운 그릇이라, '+EL[yongsin].lack+' 같은 것을 곁에 두고 '+EL[yongsin].help+'. 자네가 바라는 \''+moodTxt+'\'의 기운에 맞춰, 글자의 뜻과 울림을 그쪽으로 기울여 다섯 이름을 골랐구먼.';
   const detailCards=names.map((n,i)=>nameCardHTML(n,i,nd)).join('');
   const goodCount=names.filter(n=>suriOf(sinfo?(sinfo.s+n.st[0]+n.st[1]):(n.st[0]+n.st[1])).good).length;
-  const avoidHTML='<p>이 사주는 <span class="lk-strong">'+p.strong+' 기운이 '+p.pct[p.strong]+'%</span>로 넘치니, '+AVOID_TEXT[p.strong]+'은 이름에 넣지 말게. 넘치는 기운을 이름으로 또 더하면 아이가 제 기운에 눌려 답답해하네.</p>'
+  const avoidHTML='<p>이 사주는 <span class="lk-strong">'+p.strong+' 기운이 '+p.pct[p.strong]+'%</span>로 넘치니, '+AVOID_TEXT[p.strong]+'는 이름에 넣지 말게. 넘치는 기운을 이름으로 또 더하면 아이가 제 기운에 눌려 답답해하네.</p>'
    +'<p>또 성과 이름 첫소리가 같은 글자(김김·이이처럼)와, 뜻이 어두운 한자(死·病·苦 계열)는 피하게. 끝 글자에 받침이 무거운 글자(협·덕·복처럼 끝이 막히는 소리)는 성과 이어질 때 부르기 어려우니 한 번 소리 내어 불러 보고 정하게.</p>';
   const summaryHTML='<p>자네 아이는 '+p.zodiac+'띠 해 '+GAN[p.dayStem]+'('+EL[GAN_EL[p.dayStem]].han+') 일간으로 태어났네. 오행은 '+withIga(p.strong)+' 세고 '+withIga(yongsin)+' 모자라니, 이름의 기둥을 '+yongsin+'에 세웠구먼. 바라는 기운 \''+moodTxt+'\'에 맞춰 다섯 이름을 골랐고, 그중 '+goodCount+'선은 성씨 획수까지 합친 수리도 길하게 서 있네.</p>'
    +'<p>다만 이름이 아이의 길을 다 정하는 것은 아니일세. 이름은 부르는 사람의 소리가 먼저 만들어 주는 것이니, 다섯 중 가장 입에 붙고 마음이 가는 것을 골라 매일 다정하게 불러 주게. 그 소리가 이 아이의 평생 기운이 되네.</p>'
